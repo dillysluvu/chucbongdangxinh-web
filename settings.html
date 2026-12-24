@@ -1192,12 +1192,40 @@
       <div class="settings-grid">
         <div class="card card-full">
           <h2>Hộp nhạc Giáng sinh</h2>
-          <p class="card-sub">Bản nhạc <em>We Wish You a Merry Christmas</em> tự phát khi người nhận bấm nút mở quà.</p>
-          <div class="toggle-list" style="max-width:640px;">
+          <p class="card-sub">Chọn một bản nhạc hộp nhạc có sẵn hoặc dán link / tải lên file nhạc riêng (MP3, OGG, M4A, WAV). Nhạc tự phát khi người nhận bấm nút “Mở quà”.</p>
+          <div class="toggle-list" style="max-width:720px;">
+            <div class="range-wrap">
+              <div class="form-field">
+                <label for="muTrack">Chọn bài nhạc</label>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                  <select id="muTrack" class="select" style="flex:1; min-width:220px;">
+                    <option value="wish">We Wish You a Merry Christmas (Hộp nhạc)</option>
+                    <option value="jingle">Jingle Bells (Hộp nhạc)</option>
+                    <option value="silent">Silent Night (Hộp nhạc)</option>
+                    <option value="deck">Deck the Halls (Hộp nhạc)</option>
+                    <option value="custom">Nhạc riêng (link MP3/OGG hoặc tải file)</option>
+                  </select>
+                  <button class="btn" id="btnPreviewMusic" type="button">▶ Nghe thử</button>
+                </div>
+              </div>
+              <div id="customMusicBox" style="display:none; margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">
+                <div class="form-field">
+                  <label for="muCustomUrl">Link nhạc trực tiếp (.mp3 / .ogg / .m4a / .wav)</label>
+                  <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                    <input id="muCustomUrl" class="input" style="flex:1; min-width:200px;" type="text" placeholder="https://example.com/song.mp3 hoặc assets/audio/song.mp3">
+                    <button class="btn" id="btnUploadAudio" type="button">Chọn file nhạc</button>
+                    <button class="btn btn-ghost" id="btnClearAudio" type="button">Xóa</button>
+                    <input id="fileAudio" type="file" accept="audio/*" hidden>
+                  </div>
+                  <span id="muCustomStatus" style="font-size:11.5px; color:var(--muted); margin-top:4px;">Gợi ý: file lớn hơn 2.5 MB nên dùng link trực tiếp để không làm đầy bộ nhớ trình duyệt.</span>
+                </div>
+              </div>
+            </div>
+
             <label class="toggle-row">
               <div class="toggle-info">
                 <strong>Tự động phát nhạc khi mở quà</strong>
-                <span>Bật nhạc nền hộp nhạc ngay khi bấm nút “Mở quà”</span>
+                <span>Bật nhạc nền ngay khi bấm nút “Mở quà”</span>
               </div>
               <span class="switch"><input id="muEnabled" type="checkbox"><span class="slider-pill"></span></span>
             </label>
@@ -1210,7 +1238,7 @@
             </label>
             <div class="range-wrap">
               <div class="form-field">
-                <label for="muVolume">Âm lượng hộp nhạc <span class="val-badge" id="valMuVolume">48%</span></label>
+                <label for="muVolume">Âm lượng nhạc <span class="val-badge" id="valMuVolume">48%</span></label>
                 <input id="muVolume" type="range" min="0" max="0.5" step="0.02">
               </div>
               <div class="range-hints"><span>Im lặng (0%)</span><span>Vừa (48%)</span><span>To (100%)</span></div>
@@ -1280,6 +1308,9 @@
         enabled: true,
         volume: 0.24,
         chime: true,
+        track: "wish",
+        customUrl: "",
+        customName: "",
       };
       const DEFAULT_META_EXTRA = {
         pageTitle: "Món quà Giáng sinh nhỏ",
@@ -1434,6 +1465,24 @@
         const vol = Number(mu.volume ?? 0.24);
         document.getElementById("muVolume").value = vol;
         document.getElementById("valMuVolume").textContent = Math.round((vol / 0.5) * 100) + "%";
+        const trackVal = mu.track || "wish";
+        document.getElementById("muTrack").value = trackVal;
+        document.getElementById("muCustomUrl").value = (mu.customUrl || "").startsWith("data:") ? "" : (mu.customUrl || "");
+        document.getElementById("customMusicBox").style.display = trackVal === "custom" ? "block" : "none";
+        updateCustomMusicStatus();
+      }
+
+      function updateCustomMusicStatus() {
+        const el = document.getElementById("muCustomStatus");
+        const mu = config.music || DEFAULT_MUSIC;
+        if (mu.customUrl && mu.customUrl.startsWith("data:")) {
+          const kb = Math.round((mu.customUrl.length * 0.75) / 1024);
+          el.textContent = "Đã đính kèm file: " + (mu.customName || "audio") + " (~" + kb + " KB).";
+        } else if (mu.customUrl) {
+          el.textContent = "Đang dùng link: " + mu.customUrl;
+        } else {
+          el.textContent = "Gợi ý: file lớn hơn 2.5 MB nên dùng link trực tiếp để không làm đầy bộ nhớ trình duyệt.";
+        }
       }
 
       function renderCoverThumb() {
@@ -1800,7 +1849,145 @@
         showToast("Đã đặt lại hiệu ứng về mặc định.");
       });
 
+      // Trình nghe thử nhạc ngay trong settings.html
+      const PREVIEW_MELODIES = {
+        wish: { beat: 0.48, seq: [[392, 1], [392, 0.5], [440, 0.5], [392, 0.5], [370, 0.5], [330, 1], [330, 1], [440, 1], [440, 0.5], [494, 0.5], [440, 0.5], [392, 0.5], [370, 1], [294, 1]] },
+        jingle: { beat: 0.36, seq: [[330, 1], [330, 1], [330, 2], [330, 1], [330, 1], [330, 2], [330, 1], [392, 1], [262, 1.5], [294, 0.5], [330, 3]] },
+        silent: { beat: 0.58, seq: [[392, 1.5], [440, 0.5], [392, 1], [330, 2.5], [392, 1.5], [440, 0.5], [392, 1], [330, 2.5], [587, 1.5], [587, 1], [494, 2]] },
+        deck: { beat: 0.38, seq: [[392, 1.5], [349, 0.5], [330, 1], [294, 1], [262, 1], [294, 1], [330, 1], [262, 1], [294, 0.5], [330, 0.5], [349, 0.5], [294, 0.5], [330, 1.5], [294, 0.5], [262, 1], [247, 1], [262, 2]] },
+      };
+      let previewAudioCtx = null;
+      let previewAudioEl = null;
+      let previewStopTimer = null;
+      let isPreviewing = false;
+
+      function stopMusicPreview() {
+        isPreviewing = false;
+        clearTimeout(previewStopTimer);
+        if (previewAudioEl) {
+          try { previewAudioEl.pause(); previewAudioEl.currentTime = 0; } catch (_) {}
+        }
+        if (previewAudioCtx) {
+          try { previewAudioCtx.close(); } catch (_) {}
+          previewAudioCtx = null;
+        }
+        const btn = document.getElementById("btnPreviewMusic");
+        if (btn) btn.textContent = "▶ Nghe thử";
+      }
+
+      async function toggleMusicPreview() {
+        if (isPreviewing) {
+          stopMusicPreview();
+          return;
+        }
+        const mu = config.music || DEFAULT_MUSIC;
+        const track = mu.track || "wish";
+        const btn = document.getElementById("btnPreviewMusic");
+        if (track === "custom") {
+          const url = (mu.customUrl || "").trim();
+          if (!url) {
+            showToast("Hãy nhập link nhạc hoặc chọn file trước khi nghe thử.");
+            return;
+          }
+          try {
+            if (!previewAudioEl) previewAudioEl = new Audio();
+            previewAudioEl.src = url;
+            previewAudioEl.volume = Math.max(0, Math.min(1, Number(mu.volume ?? 0.24) * 2));
+            previewAudioEl.onended = stopMusicPreview;
+            await previewAudioEl.play();
+            isPreviewing = true;
+            btn.textContent = "⏹ Dừng";
+          } catch (err) {
+            showToast("Không phát được file/link nhạc này.");
+            stopMusicPreview();
+          }
+          return;
+        }
+        const mel = PREVIEW_MELODIES[track] || PREVIEW_MELODIES.wish;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) {
+          showToast("Trình duyệt không hỗ trợ Web Audio để nghe thử.");
+          return;
+        }
+        previewAudioCtx = new AudioCtx();
+        const master = previewAudioCtx.createGain();
+        master.gain.value = Math.max(0.02, Math.min(0.45, Number(mu.volume ?? 0.24)));
+        master.connect(previewAudioCtx.destination);
+        let t = previewAudioCtx.currentTime + 0.05;
+        for (const [freq, beats] of mel.seq) {
+          const osc = previewAudioCtx.createOscillator();
+          const gain = previewAudioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.exponentialRampToValueAtTime(0.9, t + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + beats * mel.beat * 0.95);
+          osc.connect(gain);
+          gain.connect(master);
+          osc.start(t);
+          osc.stop(t + beats * mel.beat);
+          t += beats * mel.beat;
+        }
+        isPreviewing = true;
+        btn.textContent = "⏹ Dừng";
+        previewStopTimer = setTimeout(stopMusicPreview, Math.ceil((t - previewAudioCtx.currentTime + 0.1) * 1000));
+      }
+
       // Gắn sự kiện âm nhạc
+      document.getElementById("muTrack").addEventListener("change", (e) => {
+        stopMusicPreview();
+        if (!config.music) config.music = { ...DEFAULT_MUSIC };
+        config.music.track = e.target.value;
+        document.getElementById("customMusicBox").style.display = e.target.value === "custom" ? "block" : "none";
+        updateCustomMusicStatus();
+      });
+
+      document.getElementById("btnPreviewMusic").addEventListener("click", toggleMusicPreview);
+
+      document.getElementById("muCustomUrl").addEventListener("input", (e) => {
+        if (!config.music) config.music = { ...DEFAULT_MUSIC };
+        config.music.customUrl = e.target.value.trim();
+        config.music.customName = "";
+        updateCustomMusicStatus();
+      });
+
+      document.getElementById("btnUploadAudio").addEventListener("click", () => {
+        document.getElementById("fileAudio").click();
+      });
+
+      document.getElementById("fileAudio").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        if (file.size > 3.5 * 1024 * 1024) {
+          showToast("File quá lớn (> 3.5 MB). Hãy dùng link trực tiếp (.mp3/.ogg) để lưu ổn định.");
+          e.target.value = "";
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (!config.music) config.music = { ...DEFAULT_MUSIC };
+          config.music.track = "custom";
+          config.music.customUrl = String(reader.result || "");
+          config.music.customName = file.name;
+          document.getElementById("muTrack").value = "custom";
+          document.getElementById("muCustomUrl").value = "";
+          document.getElementById("customMusicBox").style.display = "block";
+          updateCustomMusicStatus();
+          showToast("Đã chọn file nhạc: " + file.name);
+        };
+        reader.readAsDataURL(file);
+        e.target.value = "";
+      });
+
+      document.getElementById("btnClearAudio").addEventListener("click", () => {
+        stopMusicPreview();
+        if (!config.music) config.music = { ...DEFAULT_MUSIC };
+        config.music.customUrl = "";
+        config.music.customName = "";
+        document.getElementById("muCustomUrl").value = "";
+        updateCustomMusicStatus();
+      });
+
       document.getElementById("muEnabled").addEventListener("change", (e) => {
         if (!config.music) config.music = { ...DEFAULT_MUSIC };
         config.music.enabled = e.target.checked;
@@ -1813,6 +2000,9 @@
         const v = Number(e.target.value);
         config.music.volume = v;
         document.getElementById("valMuVolume").textContent = Math.round((v / 0.5) * 100) + "%";
+        if (previewAudioEl && isPreviewing) {
+          previewAudioEl.volume = Math.max(0, Math.min(1, v * 2));
+        }
       });
 
       document.getElementById("inputImage").addEventListener("input", (e) => {
