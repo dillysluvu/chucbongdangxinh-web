@@ -252,7 +252,7 @@ warn "Chưa bật tự động Enforce HTTPS vì cần chờ DNS Name.com trỏ 
 # ------------------------------------------------------------------------------
 echo
 echo "=============================================================================="
-printf "${BOLD}${GREEN}HOÀN TẤT DEPLOY! CẤU HÌNH DNS TIẾP THEO TRÊN NAME.COM${RESET}\n"
+printf "${BOLD}${GREEN}🎉 HOÀN TẤT DEPLOY! CẤU HÌNH DNS TIẾP THEO TRÊN NAME.COM${RESET}\n"
 echo "=============================================================================="
 echo "Vào Name.com → My Domains → ${CUSTOM_DOMAIN} → Manage DNS Records"
 echo "Xóa các bản ghi A / CNAME mặc định (parking) bị trùng rồi thêm 5 bản ghi sau:"
@@ -278,3 +278,4 @@ echo "  • Pages gốc   : https://${GH_USER}.github.io/${REPO_NAME}/"
 echo "  • Custom URL  : https://${CUSTOM_DOMAIN}"
 echo "  • Trang cài đặt: https://${CUSTOM_DOMAIN}/settings.html"
 echo "=============================================================================="
+
