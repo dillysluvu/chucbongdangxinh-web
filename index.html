@@ -2055,10 +2055,16 @@
 
           // Vị trí 3 Hello Kitty bên trong cây thông (Star trên đỉnh, Heart trái, Glasses phải)
           this.treeKitties = [
-            { key: 'star',    col: 40, row: 8,  cols: 24, rows: 15, start: 2.8, crop: [30, 40, 300, 300] },
-            { key: 'heart',   col: 24, row: 33, cols: 26, rows: 16, start: 1.4, crop: [66, 76, 232, 232] },
-            { key: 'glasses', col: 54, row: 33, cols: 26, rows: 16, start: 2.1, crop: [18, 26, 326, 326] },
+            { key: 'star',    src: 'assets/images/kitty_star.png',    col: 40, row: 8,  cols: 24, rows: 15, start: 2.8, crop: [30, 40, 300, 300] },
+            { key: 'heart',   src: 'assets/images/kitty_heart.png',   col: 24, row: 33, cols: 26, rows: 16, start: 1.4, crop: [66, 76, 232, 232] },
+            { key: 'glasses', src: 'assets/images/kitty_glasses.png', col: 54, row: 33, cols: 26, rows: 16, start: 2.1, crop: [18, 26, 326, 326] },
           ];
+          this.spriteImgs = this.treeKitties.map((slot) => {
+            const img = new Image();
+            img.decoding = 'async';
+            img.src = slot.src;
+            return img;
+          });
           this.embedCache = this.treeKitties.map((slot) => {
             const cellCount = slot.cols * slot.rows;
             return {
@@ -2454,16 +2460,29 @@
             const destY = slot.row * CH - PAD_TOP;
             const actx = this.artCtx;
 
-            if (slot.key === 'star') this.drawStarKitty(actx, t, isGlow);
-            else if (slot.key === 'heart') this.drawHeartKitty(actx, t, isGlow);
-            else this.drawGlassesKitty(actx, t, isGlow);
+            const spImg = this.spriteImgs && this.spriteImgs[s];
+            const useSprite = spImg && spImg.complete && spImg.naturalWidth > 0;
+            let sx, sy, sw, sh;
+            if (useSprite) {
+              const S = this.artSize;
+              const bob = Math.sin(t * 2.1 + s * 0.85) * 6;
+              actx.clearRect(0, 0, S, S);
+              actx.imageSmoothingEnabled = true;
+              actx.imageSmoothingQuality = 'high';
+              actx.drawImage(spImg, 8, 8 + bob, S - 16, S - 16);
+              sx = 0; sy = 0; sw = S; sh = S;
+            } else {
+              if (slot.key === 'star') this.drawStarKitty(actx, t, isGlow);
+              else if (slot.key === 'heart') this.drawHeartKitty(actx, t, isGlow);
+              else this.drawGlassesKitty(actx, t, isGlow);
+              [sx, sy, sw, sh] = slot.crop;
+            }
 
             this.embedCanvas.width = w;
             this.embedCanvas.height = h;
             this.embedCtx.clearRect(0, 0, w, h);
             this.embedCtx.imageSmoothingEnabled = true;
             this.embedCtx.imageSmoothingQuality = 'high';
-            const [sx, sy, sw, sh] = slot.crop;
             this.embedCtx.drawImage(this.artCanvas, sx, sy, sw, sh, 0, 0, w, h);
             const px = this.embedCtx.getImageData(0, 0, w, h).data;
 
