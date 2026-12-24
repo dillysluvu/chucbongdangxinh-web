@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cài đặt nội dung 3 hộp quà • Christmas Gift</title>
+  <!-- Tailwind CSS cho bố cục gọn đẹp trên cả máy tính và điện thoại -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #f4f6fb;
+      background:
+        radial-gradient(ellipse 60% 45% at 15% 10%, rgba(255, 198, 120, 0.08) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 45% at 88% 85%, rgba(244, 114, 182, 0.09) 0%, transparent 65%),
+        #070a12;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .serif-font {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .panel {
+      background: rgba(16, 20, 32, 0.78);
+      border: 1px solid rgba(255, 232, 200, 0.14);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.42);
+    }
+
+    .field-input {
+      width: 100%;
+      background: rgba(7, 10, 18, 0.72);
+      border: 1px solid rgba(255, 235, 210, 0.14);
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field-input::placeholder {
+      color: rgba(148, 163, 184, 0.55);
+    }
+
+    .field-input:focus {
+      border-color: rgba(255, 207, 128, 0.55);
+      box-shadow: 0 0 0 3px rgba(255, 207, 128, 0.12);
+    }
+
+    .tab-btn {
+      border: 1px solid rgba(255, 232, 200, 0.12);
+      background: rgba(10, 13, 24, 0.65);
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: rgba(255, 232, 200, 0.28);
+    }
+
+    .tab-btn.is-active {
+      background: rgba(30, 36, 56, 0.92);
+      border-color: var(--tab-accent, #ffcf6e);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--tab-accent, #ffcf6e) 35%, transparent);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #fde3a7 0%, #f5b46e 52%, #f49ab5 100%);
+      color: #1f111c;
+      font-weight: 600;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(245, 172, 130, 0.28);
+    }
+
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 232, 200, 0.16);
+      color: #f4e9d8;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-soft:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 232, 200, 0.3);
+    }
+
+    .preview-card {
+      background: linear-gradient(168deg, rgba(16, 17, 29, 0.96) 0%, rgba(28, 15, 26, 0.96) 100%);
+      border: 1px solid rgba(255, 228, 190, 0.24);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+    }
+
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+  </style>
+</head>
+<body class="px-4 py-6 sm:px-6 sm:py-8">
+  <div class="max-w-6xl mx-auto space-y-6">
+
+    <!-- Thanh tiêu đề & hành động chính tối giản -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <h1 class="serif-font text-3xl sm:text-4xl font-semibold text-amber-50 leading-tight">
+          Cài đặt 3 hộp quà
+        </h1>
+        <p class="text-sm text-slate-400 mt-1">
+          Chỉnh nội dung dạng thư, chèn ảnh kỉ niệm và xem trước ngay bên cạnh.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-save" type="button" class="btn-primary px-5 py-2.5 rounded-xl text-sm">
+          Lưu thay đổi
+        </button>
+        <button id="btn-export-js" type="button" class="btn-soft px-4 py-2.5 rounded-xl text-sm font-medium">
+          Xuất gifts_config.js
+        </button>
+        <a href="index.html" target="_blank" rel="noopener" class="btn-soft px-4 py-2.5 rounded-xl text-sm font-medium inline-flex items-center gap-1.5">
+          Mở xem thiệp ↗
+        </a>
+      </div>
+    </header>
+
+    <!-- Bố cục 2 cột: Trình chỉnh sửa (trái) & Xem trước trực tiếp (phải) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- CỘT TRÁI: Chỉnh sửa -->
+      <section class="lg:col-span-7 space-y-5">
+
+        <div class="panel rounded-2xl p-5 sm:p-6 space-y-5">
+          <div class="grid grid-cols-3 gap-2.5">
+            <button type="button" class="tab-btn rounded-xl px-3 py-3 text-left" data-tab="0" style="--tab-accent: #ffcf6e;">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#ffcf6e] shrink-0"></span>
+                <span class="text-xs sm:text-sm font-semibold text-amber-50 truncate">Hộp 1</span>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-1 truncate">Vàng • Trái</p>
+            </button>
+
+            <button type="button" class="tab-btn rounded-xl px-3 py-3 text-left" data-tab="1" style="--tab-accent: #ff6f8d;">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#ff6f8d] shrink-0"></span>
+                <span class="text-xs sm:text-sm font-semibold text-amber-50 truncate">Hộp 2</span>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-1 truncate">Đỏ • Giữa</p>
+            </button>
+
+            <button type="button" class="tab-btn rounded-xl px-3 py-3 text-left" data-tab="2" style="--tab-accent: #4cd6a7;">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#4cd6a7] shrink-0"></span>
+                <span class="text-xs sm:text-sm font-semibold text-amber-50 truncate">Hộp 3</span>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-1 truncate">Xanh • Phải</p>
+            </button>
+          </div>
+
+          <div class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div>
+                <label for="input-tag" class="block text-xs font-medium text-slate-300 mb-1.5">Nhãn nhỏ</label>
+                <input id="input-tag" type="text" class="field-input" placeholder="Ví dụ: Hộp quà 1" />
+              </div>
+              <div class="sm:col-span-2">
+                <label for="input-title" class="block text-xs font-medium text-slate-300 mb-1.5">Tiêu đề thư</label>
+                <input id="input-title" type="text" class="field-input" placeholder="Lời nhắn đầu thư..." />
+              </div>
+            </div>
+
+            <div>
+              <label for="input-message" class="block text-xs font-medium text-slate-300 mb-1.5">Nội dung bức thư</label>
+              <textarea
+                id="input-message"
+                rows="6"
+                class="field-input resize-y leading-relaxed"
+                placeholder="Viết những điều anh muốn gửi đến em... (ấn Enter 2 lần để tách đoạn)"
+              ></textarea>
+            </div>
+
+            <div class="pt-3 border-t border-white/10 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-medium text-slate-300">Ảnh kỉ niệm (tùy chọn)</span>
+                <div class="flex items-center gap-2">
+                  <label for="input-file" class="btn-soft cursor-pointer px-3 py-1.5 rounded-lg text-xs font-medium">
+                    Chọn ảnh từ máy
+                  </label>
+                  <input id="input-file" type="file" accept="image/*" class="hidden" />
+                  <button id="btn-remove-img" type="button" class="text-xs text-rose-300/80 hover:text-rose-200 px-2 py-1.5 hidden">
+                    Xóa ảnh
+                  </button>
+                </div>
+              </div>
+
+              <input
+                id="input-image-url"
+                type="text"
+                class="field-input text-xs"
+                placeholder="Hoặc nhập đường dẫn ảnh: assets/images/gift1.jpg hoặc link https://..."
+              />
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="sm:col-span-2">
+                  <input id="input-caption" type="text" class="field-input text-xs" placeholder="Chú thích ngắn dưới ảnh (có thể để trống)" />
+                </div>
+                <select id="input-fit" class="field-input text-xs cursor-pointer">
+                  <option value="cover">Khung ảnh: Cắt đầy đẹp</option>
+                  <option value="contain">Khung ảnh: Hiện nguyên tấm</option>
+                </select>
+              </div>
+              <p class="text-[11px] text-slate-400 leading-relaxed">
+                Khi chọn ảnh từ máy, ảnh được tự động nén gọn (~880px) để lưu nhanh trong trình duyệt và xuất thẳng vào <code class="text-amber-200/90">data/gifts_config.js</code> khi bạn gửi web cho người ấy.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <details class="panel rounded-2xl overflow-hidden group">
+          <summary class="cursor-pointer list-none px-5 sm:px-6 py-4 flex items-center justify-between text-sm font-medium text-amber-50 hover:bg-white/[0.02]">
+            <span>Thông tin chung (tên người gửi, ngày, màn mở đầu)</span>
+            <span class="text-slate-400 text-xs group-open:rotate-180 transition-transform">▼</span>
+          </summary>
+          <div class="px-5 sm:px-6 pb-5 pt-2 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="meta-intro-title" class="block text-xs text-slate-400 mb-1">Tiêu đề màn mở quà</label>
+              <input id="meta-intro-title" type="text" class="field-input text-sm" />
+            </div>
+            <div>
+              <label for="meta-intro-sub" class="block text-xs text-slate-400 mb-1">Câu mô tả ngắn</label>
+              <input id="meta-intro-sub" type="text" class="field-input text-sm" />
+            </div>
+            <div>
+              <label for="meta-date" class="block text-xs text-slate-400 mb-1">Ngày kỷ niệm / Giáng sinh</label>
+              <input id="meta-date" type="text" class="field-input text-sm" />
+            </div>
+            <div>
+              <label for="meta-open-btn" class="block text-xs text-slate-400 mb-1">Chữ trên nút mở quà</label>
+              <input id="meta-open-btn" type="text" class="field-input text-sm" />
+            </div>
+            <div>
+              <label for="meta-signoff" class="block text-xs text-slate-400 mb-1">Lời ký</label>
+              <input id="meta-signoff" type="text" class="field-input text-sm" placeholder="Yêu em," />
+            </div>
+            <div>
+              <label for="meta-sender" class="block text-xs text-slate-400 mb-1">Tên người gửi</label>
+              <input id="meta-sender" type="text" class="field-input text-sm" placeholder="Anh" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="meta-hint" class="block text-xs text-slate-400 mb-1">Gợi ý dưới cây thông</label>
+              <input id="meta-hint" type="text" class="field-input text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="meta-dedication" class="block text-xs text-slate-400 mb-1">Dòng đề tặng sau khi mở hết 3 quà</label>
+              <input id="meta-dedication" type="text" class="field-input text-sm" />
+            </div>
+          </div>
+        </details>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 px-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="input-import" class="btn-soft cursor-pointer px-3.5 py-2 rounded-xl text-xs font-medium">
+              Nhập file .js / .json
+            </label>
+            <input id="input-import" type="file" accept=".js,.json" class="hidden" />
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="btn-reset" type="button" class="text-xs text-slate-400 hover:text-rose-300 px-2.5 py-2 transition-colors">
+              Đặt lại mặc định
+            </button>
+            <div id="reset-confirm-bar" class="hidden items-center gap-2 bg-rose-500/10 border border-rose-400/30 rounded-xl px-3 py-1.5">
+              <span class="text-xs text-rose-200">Khôi phục mẫu gốc?</span>
+              <button id="btn-reset-yes" type="button" class="text-xs font-semibold text-rose-200 hover:text-white">Có</button>
+              <button id="btn-reset-no" type="button" class="text-xs text-slate-300 hover:text-white">Hủy</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CỘT PHẢI: Xem trước trực tiếp đúng giao diện thẻ quà trong index.html -->
+      <aside class="lg:col-span-5 lg:sticky lg:top-6 space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <span class="text-xs uppercase tracking-[0.2em] text-amber-100/50">Xem trước hộp quà</span>
+          <span id="dirty-indicator" class="text-[11px] text-emerald-300/80">Đã đồng bộ</span>
+        </div>
+
+        <div class="preview-card rounded-[26px] overflow-hidden">
+          <div id="pv-accent" class="h-1 w-full"></div>
+          <div class="px-6 py-6 sm:px-7 sm:py-7">
+            <div class="flex items-center gap-2 mb-4">
+              <span id="pv-dot" class="w-2 h-2 rounded-full"></span>
+              <span id="pv-tag" class="text-[11px] uppercase tracking-[0.2em] text-amber-100/70"></span>
+            </div>
+
+            <figure id="pv-figure" class="hidden mb-5 rounded-2xl overflow-hidden bg-black/50 border border-white/15">
+              <img id="pv-img" src="" alt="Xem trước ảnh kỉ niệm" class="w-full max-h-60 object-cover block" />
+              <figcaption id="pv-caption" class="hidden px-3.5 py-2 text-xs italic text-amber-100/70 text-center bg-black/30"></figcaption>
+            </figure>
+
+            <h2 id="pv-title" class="serif-font text-2xl sm:text-[26px] font-semibold text-amber-50 leading-snug mb-3"></h2>
+            <div id="pv-body" class="serif-font text-[18px] leading-[1.68] text-slate-100/90 space-y-3"></div>
+
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-end justify-between">
+              <p id="pv-date" class="text-[10px] uppercase tracking-[0.2em] text-amber-100/45"></p>
+              <p class="serif-font text-base sm:text-lg text-amber-100/85">
+                <span id="pv-signoff" class="italic text-amber-100/65"></span>
+                <span id="pv-sender" class="font-semibold text-amber-200 ml-1"></span>
+              </p>
+            </div>
+          </div>
+        </div>
+        <p class="text-[11px] text-slate-400/90 px-1 leading-relaxed">
+          Mẹo: Nhấn <strong class="text-amber-100/80">Lưu thay đổi</strong> để áp dụng ngay khi mở cùng thư mục; khi muốn gửi folder hoặc đăng web cho người yêu, hãy nhấn <strong class="text-amber-100/80">Xuất gifts_config.js</strong> rồi chép đè vào <code class="text-amber-200/80">data/gifts_config.js</code>.
+        </p>
+      </aside>
+    </div>
+  </div>
+
+  <div id="toast" class="pointer-events-none opacity-0 translate-y-2 fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-900/95 border border-amber-200/25 text-amber-100 text-xs font-medium shadow-xl"></div>
+
+  <!-- Tải cấu hình mặc định trong folder nếu có -->
+  <script src="data/gifts_config.js"></script>
+  <script>
+    (() => {
+      'use strict';
+
+      const STORAGE_KEY = 'xmas_gifts_config_v1';
+
+      const DEFAULT_DATA = {
+        meta: {
+          introTitle: 'Merry Christmas',
+          introSubtitle: 'Món quà nhỏ gửi riêng đến em',
+          openButton: 'Mở quà',
+          hintText: 'Chạm vào 3 hộp quà dưới gốc cây để mở',
+          dedicationLine: 'Gửi tặng em • Giáng sinh 2026',
+          dateLabel: '24 • 12 • 2026',
+          signOff: 'Yêu em,',
+          senderName: 'Anh',
+        },
+        gifts: [
+          {
+            id: 'gold',
+            tag: 'Hộp quà 1',
+            title: 'Cảm ơn em đã đến bên anh',
+            message: 'Cảm ơn em vì đã biến những ngày bình thường nhất của anh trở nên thật ấm áp.\n\nChỉ cần có nụ cười của em, mùa đông năm nay tự nhiên dịu dàng hẳn đi.',
+            image: '',
+            caption: '',
+            imageFit: 'cover',
+            accent: '#ffcf6e',
+          },
+          {
+            id: 'red',
+            tag: 'Hộp quà 2',
+            title: 'Chúc em một Giáng sinh bình an',
+            message: 'Anh gói gọn cả cây thông lấp lánh, 3 bạn Hello Kitty thật xinh cùng những điều dịu dàng nhất vào hộp quà này.\n\nChúc em luôn rạng rỡ, mạnh khỏe và mỗi ngày trôi qua đều tràn ngập niềm vui.',
+            image: '',
+            caption: '',
+            imageFit: 'cover',
+            accent: '#ff6f8d',
+          },
+          {
+            id: 'green',
+            tag: 'Hộp quà 3',
+            title: 'Hẹn em thêm nhiều mùa đông nữa',
+            message: 'Nếu có một điều ước đêm nay, anh chỉ mong mùa đông này và thật nhiều mùa đông sau nữa, mình vẫn nắm tay nhau đi dưới những ánh đèn như thế.\n\nMerry Christmas, cô gái nhỏ của anh.',
+            image: '',
+            caption: '',
+            imageFit: 'cover',
+            accent: '#4cd6a7',
+          },
+        ],
+      };
+
+      function cloneData(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function normalizeData(raw) {
+        const meta = { ...DEFAULT_DATA.meta, ...(raw && raw.meta ? raw.meta : {}) };
+        const gifts = DEFAULT_DATA.gifts.map((def, i) => {
+          const item = raw && Array.isArray(raw.gifts) ? raw.gifts[i] : null;
+          return item && typeof item === 'object' ? { ...def, ...item } : { ...def };
+        });
+        return { meta, gifts };
+      }
+
+      function loadInitialData() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) return normalizeData(JSON.parse(saved));
+        } catch (err) {
+          // Tiếp tục fallback nếu localStorage trống hoặc lỗi
+        }
+        if (window.GIFT_DATA) return normalizeData(window.GIFT_DATA);
+        return cloneData(DEFAULT_DATA);
+      }
+
+      const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+      const inputTag = document.getElementById('input-tag');
+      const inputTitle = document.getElementById('input-title');
+      const inputMessage = document.getElementById('input-message');
+      const inputFile = document.getElementById('input-file');
+      const inputImageUrl = document.getElementById('input-image-url');
+      const inputCaption = document.getElementById('input-caption');
+      const inputFit = document.getElementById('input-fit');
+      const btnRemoveImg = document.getElementById('btn-remove-img');
+
+      const metaIntroTitle = document.getElementById('meta-intro-title');
+      const metaIntroSub = document.getElementById('meta-intro-sub');
+      const metaDate = document.getElementById('meta-date');
+      const metaOpenBtn = document.getElementById('meta-open-btn');
+      const metaSignOff = document.getElementById('meta-signoff');
+      const metaSender = document.getElementById('meta-sender');
+      const metaHint = document.getElementById('meta-hint');
+      const metaDedication = document.getElementById('meta-dedication');
+
+      const pvAccent = document.getElementById('pv-accent');
+      const pvDot = document.getElementById('pv-dot');
+      const pvTag = document.getElementById('pv-tag');
+      const pvFigure = document.getElementById('pv-figure');
+      const pvImg = document.getElementById('pv-img');
+      const pvCaption = document.getElementById('pv-caption');
+      const pvTitle = document.getElementById('pv-title');
+      const pvBody = document.getElementById('pv-body');
+      const pvDate = document.getElementById('pv-date');
+      const pvSignOff = document.getElementById('pv-signoff');
+      const pvSender = document.getElementById('pv-sender');
+
+      const dirtyIndicator = document.getElementById('dirty-indicator');
+      const btnSave = document.getElementById('btn-save');
+      const btnExportJs = document.getElementById('btn-export-js');
+      const inputImport = document.getElementById('input-import');
+      const btnReset = document.getElementById('btn-reset');
+      const resetConfirmBar = document.getElementById('reset-confirm-bar');
+      const btnResetYes = document.getElementById('btn-reset-yes');
+      const btnResetNo = document.getElementById('btn-reset-no');
+      const toastEl = document.getElementById('toast');
+
+      let state = loadInitialData();
+      let activeTab = 0;
+      let toastTimer = null;
+
+      pvImg.addEventListener('error', () => {
+        if (!pvImg.dataset.fallbackUsed) {
+          pvImg.dataset.fallbackUsed = '1';
+          pvImg.src = 'https://placehold.co/640x400/1a1426/ffe0b2?text=Ch%C6%B0a+t%E1%BA%A3i+%C4%91%C6%B0%E1%BB%A3c+%E1%BA%A3nh';
+        }
+      });
+
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.remove('opacity-0', 'translate-y-2');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+          toastEl.classList.add('opacity-0', 'translate-y-2');
+        }, 2300);
+      }
+
+      function markDirty(isDirty) {
+        dirtyIndicator.textContent = isDirty ? 'Chưa lưu' : 'Đã lưu cục bộ';
+        dirtyIndicator.className = isDirty
+          ? 'text-[11px] text-amber-300/90'
+          : 'text-[11px] text-emerald-300/80';
+      }
+
+      function fillMetaForm() {
+        metaIntroTitle.value = state.meta.introTitle;
+        metaIntroSub.value = state.meta.introSubtitle;
+        metaDate.value = state.meta.dateLabel;
+        metaOpenBtn.value = state.meta.openButton;
+        metaSignOff.value = state.meta.signOff;
+        metaSender.value = state.meta.senderName;
+        metaHint.value = state.meta.hintText;
+        metaDedication.value = state.meta.dedicationLine;
+      }
+
+      function fillGiftForm() {
+        const g = state.gifts[activeTab];
+        tabButtons.forEach((btn, i) => btn.classList.toggle('is-active', i === activeTab));
+        inputTag.value = g.tag || '';
+        inputTitle.value = g.title || '';
+        inputMessage.value = g.message || '';
+        inputImageUrl.value = (g.image || '').startsWith('data:') ? '' : (g.image || '');
+        inputImageUrl.placeholder = (g.image || '').startsWith('data:')
+          ? 'Đang dùng ảnh tải từ máy (dán link mới nếu muốn thay thế)'
+          : 'Hoặc nhập đường dẫn ảnh: assets/images/gift1.jpg hoặc link https://...';
+        inputCaption.value = g.caption || '';
+        inputFit.value = g.imageFit === 'contain' ? 'contain' : 'cover';
+        btnRemoveImg.classList.toggle('hidden', !g.image);
+      }
+
+      function renderPreview() {
+        const g = state.gifts[activeTab];
+        const accent = g.accent || '#ffcf6e';
+        pvAccent.style.background = `linear-gradient(90deg, transparent 0%, ${accent} 50%, transparent 100%)`;
+        pvDot.style.backgroundColor = accent;
+        pvDot.style.boxShadow = `0 0 10px ${accent}`;
+        pvTag.textContent = g.tag || `Hộp quà ${activeTab + 1}`;
+        pvTitle.textContent = g.title || 'Tiêu đề thư...';
+
+        const src = (g.image || '').trim();
+        if (src) {
+          pvImg.dataset.fallbackUsed = '';
+          pvImg.src = src;
+          pvImg.className = g.imageFit === 'contain'
+            ? 'w-full max-h-64 object-contain bg-black/40 block'
+            : 'w-full max-h-60 object-cover block';
+          pvFigure.classList.remove('hidden');
+          const cap = (g.caption || '').trim();
+          pvCaption.textContent = cap;
+          pvCaption.classList.toggle('hidden', !cap);
+        } else {
+          pvImg.removeAttribute('src');
+          pvFigure.classList.add('hidden');
+          pvCaption.classList.add('hidden');
+        }
+
+        pvBody.innerHTML = '';
+        const parts = String(g.message || '').split(/\n\s*\n/);
+        if (!parts.some((s) => s.trim())) {
+          const p = document.createElement('p');
+          p.className = 'italic text-slate-400';
+          p.textContent = 'Nội dung bức thư sẽ hiển thị ở đây...';
+          pvBody.appendChild(p);
+        } else {
+          parts.forEach((part) => {
+            const t = part.trim();
+            if (!t) return;
+            const p = document.createElement('p');
+            p.style.whiteSpace = 'pre-line';
+            p.textContent = t;
+            pvBody.appendChild(p);
+          });
+        }
+
+        pvDate.textContent = state.meta.dateLabel || '';
+        pvSignOff.textContent = state.meta.signOff || '';
+        pvSender.textContent = state.meta.senderName || '';
+      }
+
+      function compressImageFile(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('Không đọc được file ảnh.'));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('File ảnh không hợp lệ.'));
+            img.onload = () => {
+              const maxSide = 880;
+              let w = img.naturalWidth || img.width;
+              let h = img.naturalHeight || img.height;
+              if (w > maxSide || h > maxSide) {
+                const ratio = Math.min(maxSide / w, maxSide / h);
+                w = Math.round(w * ratio);
+                h = Math.round(h * ratio);
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL('image/jpeg', 0.80));
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function saveToLocal() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          markDirty(false);
+          showToast('Đã lưu! Tải lại trang thiệp để xem ngay.');
+        } catch (err) {
+          showToast('Ảnh hơi lớn cho trình duyệt — hãy dùng nút "Xuất gifts_config.js" nhé.');
+        }
+      }
+
+      function exportConfigJs() {
+        const content =
+          '// File cấu hình 3 hộp quà (tự tạo từ settings.html)\n' +
+          '// Chép file này vào thư mục data/gifts_config.js rồi gửi cả folder hoặc đăng web.\n' +
+          'window.GIFT_DATA = ' + JSON.stringify(state, null, 2) + ';\n';
+        const blob = new Blob([content], { type: 'application/javascript;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'gifts_config.js';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Đã tải xuống gifts_config.js — chép đè vào thư mục data/');
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTab = Number(btn.dataset.tab);
+          fillGiftForm();
+          renderPreview();
+        });
+      });
+
+      const bindGiftField = (el, key) => {
+        el.addEventListener('input', () => {
+          state.gifts[activeTab][key] = el.value;
+          markDirty(true);
+          renderPreview();
+        });
+      };
+      bindGiftField(inputTag, 'tag');
+      bindGiftField(inputTitle, 'title');
+      bindGiftField(inputMessage, 'message');
+      bindGiftField(inputCaption, 'caption');
+      inputFit.addEventListener('change', () => {
+        state.gifts[activeTab].imageFit = inputFit.value;
+        markDirty(true);
+        renderPreview();
+      });
+
+      inputImageUrl.addEventListener('input', () => {
+        const val = inputImageUrl.value.trim();
+        if (val) {
+          state.gifts[activeTab].image = val;
+        } else if (!(state.gifts[activeTab].image || '').startsWith('data:')) {
+          state.gifts[activeTab].image = '';
+        }
+        btnRemoveImg.classList.toggle('hidden', !state.gifts[activeTab].image);
+        markDirty(true);
+        renderPreview();
+      });
+
+      inputFile.addEventListener('change', async () => {
+        const file = inputFile.files && inputFile.files[0];
+        if (!file) return;
+        try {
+          const dataUrl = await compressImageFile(file);
+          state.gifts[activeTab].image = dataUrl;
+          fillGiftForm();
+          renderPreview();
+          markDirty(true);
+          showToast('Đã chèn ảnh vào ' + (state.gifts[activeTab].tag || 'hộp quà'));
+        } catch (err) {
+          showToast('Không thể đọc ảnh này, bạn thử ảnh khác nhé.');
+        } finally {
+          inputFile.value = '';
+        }
+      });
+
+      btnRemoveImg.addEventListener('click', () => {
+        state.gifts[activeTab].image = '';
+        fillGiftForm();
+        renderPreview();
+        markDirty(true);
+        showToast('Đã gỡ ảnh khỏi hộp quà');
+      });
+
+      const bindMeta = (el, key) => {
+        el.addEventListener('input', () => {
+          state.meta[key] = el.value;
+          markDirty(true);
+          renderPreview();
+        });
+      };
+      bindMeta(metaIntroTitle, 'introTitle');
+      bindMeta(metaIntroSub, 'introSubtitle');
+      bindMeta(metaDate, 'dateLabel');
+      bindMeta(metaOpenBtn, 'openButton');
+      bindMeta(metaSignOff, 'signOff');
+      bindMeta(metaSender, 'senderName');
+      bindMeta(metaHint, 'hintText');
+      bindMeta(metaDedication, 'dedicationLine');
+
+      btnSave.addEventListener('click', saveToLocal);
+      btnExportJs.addEventListener('click', exportConfigJs);
+
+      inputImport.addEventListener('change', () => {
+        const file = inputImport.files && inputImport.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            let text = String(reader.result || '').trim();
+            const match = text.match(/window\.GIFT_DATA\s*=\s*([\s\S]*);?\s*$/);
+            if (match) text = match[1].replace(/;\s*$/, '');
+            const parsed = JSON.parse(text);
+            state = normalizeData(parsed);
+            fillMetaForm();
+            fillGiftForm();
+            renderPreview();
+            markDirty(true);
+            showToast('Đã nạp dữ liệu! Nhấn "Lưu thay đổi" để áp dụng.');
+          } catch (err) {
+            showToast('File không đúng định dạng gifts_config.js hoặc JSON.');
+          } finally {
+            inputImport.value = '';
+          }
+        };
+        reader.readAsText(file, 'utf-8');
+      });
+
+      btnReset.addEventListener('click', () => {
+        btnReset.classList.add('hidden');
+        resetConfirmBar.classList.remove('hidden');
+        resetConfirmBar.classList.add('flex');
+      });
+      btnResetNo.addEventListener('click', () => {
+        resetConfirmBar.classList.add('hidden');
+        resetConfirmBar.classList.remove('flex');
+        btnReset.classList.remove('hidden');
+      });
+      btnResetYes.addEventListener('click', () => {
+        state = cloneData(DEFAULT_DATA);
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (err) {
+          // Bỏ qua nếu không xóa được localStorage
+        }
+        fillMetaForm();
+        fillGiftForm();
+        renderPreview();
+        markDirty(false);
+        resetConfirmBar.classList.add('hidden');
+        resetConfirmBar.classList.remove('flex');
+        btnReset.classList.remove('hidden');
+        showToast('Đã khôi phục nội dung mẫu mặc định');
+      });
+
+      fillMetaForm();
+      fillGiftForm();
+      renderPreview();
+      markDirty(false);
+    })();
+  </script>
+</body>
+</html>

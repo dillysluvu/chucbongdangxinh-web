@@ -1,0 +1,345 @@
+/* Phong cách thư Markdown - tự thích ứng nền tối / nền sáng */
+.md-doc {
+  font-family: "Be Vietnam Pro", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.75;
+  letter-spacing: 0.005em;
+  white-space: normal !important;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.md-theme-dark {
+  --md-text: rgba(247, 244, 239, 0.92);
+  --md-muted: rgba(226, 222, 214, 0.68);
+  --md-heading: #fff5df;
+  --md-accent: #f3c46b;
+  --md-rose: #ff9ab5;
+  --md-border: rgba(255, 232, 185, 0.22);
+  --md-soft-bg: rgba(255, 255, 255, 0.06);
+  --md-quote-bg: rgba(255, 198, 128, 0.07);
+  --md-mark-bg: rgba(243, 196, 107, 0.28);
+  --md-mark-text: #fff7df;
+  --md-code-bg: rgba(255, 255, 255, 0.1);
+}
+
+.md-theme-light {
+  --md-text: #31282b;
+  --md-muted: #6c5d61;
+  --md-heading: #4b1f2c;
+  --md-accent: #b85b35;
+  --md-rose: #c74a6f;
+  --md-border: rgba(135, 86, 74, 0.22);
+  --md-soft-bg: rgba(90, 52, 58, 0.055);
+  --md-quote-bg: rgba(199, 74, 111, 0.06);
+  --md-mark-bg: rgba(255, 218, 130, 0.62);
+  --md-mark-text: #3b2218;
+  --md-code-bg: rgba(75, 31, 44, 0.08);
+}
+
+.md-doc {
+  color: var(--md-text);
+}
+
+.md-doc > :first-child {
+  margin-top: 0 !important;
+}
+
+.md-doc > :last-child {
+  margin-bottom: 0 !important;
+}
+
+.md-doc .md-h1,
+.md-doc .md-h2,
+.md-doc .md-h3,
+.md-doc .md-h4,
+.md-doc .md-h5,
+.md-doc .md-h6 {
+  font-family: "Playfair Display", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  color: var(--md-heading);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.md-doc .md-h1 {
+  font-size: clamp(1.5rem, 3.2vw, 1.95rem);
+  margin: 1.15em 0 0.5em;
+}
+
+.md-doc .md-h2 {
+  font-size: clamp(1.26rem, 2.5vw, 1.52rem);
+  margin: 1.05em 0 0.45em;
+}
+
+.md-doc .md-h3 {
+  font-size: 1.15rem;
+  margin: 0.95em 0 0.4em;
+  color: var(--md-accent);
+}
+
+.md-doc .md-h4,
+.md-doc .md-h5,
+.md-doc .md-h6 {
+  font-size: 1rem;
+  font-family: inherit;
+  margin: 0.85em 0 0.35em;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--md-muted);
+}
+
+.md-doc .md-p {
+  margin: 0 0 0.9em;
+}
+
+.md-doc .md-spacer {
+  height: 1.1em;
+  width: 100%;
+}
+
+.md-doc strong {
+  color: var(--md-heading);
+  font-weight: 700;
+}
+
+.md-doc em {
+  font-style: italic;
+}
+
+.md-doc del {
+  opacity: 0.65;
+  text-decoration: line-through;
+}
+
+.md-doc .md-mark {
+  background: var(--md-mark-bg);
+  color: var(--md-mark-text);
+  padding: 0.08em 0.35em;
+  border-radius: 5px;
+}
+
+.md-doc .md-link {
+  color: var(--md-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: opacity 0.2s ease;
+}
+
+.md-doc .md-link:hover {
+  opacity: 0.8;
+}
+
+.md-doc .md-quote {
+  margin: 0.95em 0;
+  padding: 0.7em 1em;
+  border-left: 3px solid var(--md-rose);
+  background: var(--md-quote-bg);
+  border-radius: 0 10px 10px 0;
+  font-style: italic;
+  color: var(--md-muted);
+}
+
+.md-doc .md-quote > :first-child {
+  margin-top: 0;
+}
+
+.md-doc .md-quote > :last-child {
+  margin-bottom: 0;
+}
+
+.md-doc .md-list {
+  margin: 0.65em 0 0.95em;
+  padding-left: 1.45em;
+}
+
+.md-doc .md-list li {
+  margin: 0.32em 0;
+}
+
+.md-doc .md-list li.md-task {
+  list-style: none;
+  margin-left: -1.35em;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5em;
+}
+
+.md-doc .md-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.1em;
+  height: 1.1em;
+  margin-top: 0.28em;
+  border: 1.5px solid var(--md-border);
+  border-radius: 4px;
+  font-size: 0.75em;
+  flex-shrink: 0;
+}
+
+.md-doc .md-check.is-done {
+  background: var(--md-rose);
+  border-color: var(--md-rose);
+  color: #fff;
+}
+
+.md-doc .md-hr {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  margin: 1.25em 0;
+  color: var(--md-accent);
+  font-size: 0.85em;
+  opacity: 0.8;
+}
+
+.md-doc .md-hr::before,
+.md-doc .md-hr::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--md-border);
+}
+
+.md-doc .md-code {
+  font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+  font-size: 0.86em;
+  background: var(--md-code-bg);
+  padding: 0.14em 0.4em;
+  border-radius: 5px;
+}
+
+.md-doc .md-pre {
+  margin: 0.9em 0;
+  padding: 0.85em 1em;
+  background: var(--md-soft-bg);
+  border: 1px solid var(--md-border);
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+.md-doc .md-pre code {
+  font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+  font-size: 0.86em;
+  line-height: 1.55;
+  white-space: pre;
+}
+
+.md-doc .md-figure {
+  margin: 1.1em auto;
+  text-align: center;
+}
+
+.md-doc .md-figure img {
+  max-width: 100%;
+  max-height: 360px;
+  width: auto;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--md-border);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+  cursor: zoom-in;
+  display: block;
+  margin: 0 auto;
+}
+
+.md-doc .md-figure figcaption {
+  margin-top: 0.45em;
+  font-size: 0.84em;
+  font-style: italic;
+  color: var(--md-muted);
+}
+
+.md-doc .md-inline-img {
+  max-width: 100%;
+  max-height: 220px;
+  border-radius: 8px;
+  vertical-align: middle;
+  cursor: zoom-in;
+}
+
+.md-doc .md-align-center {
+  text-align: center;
+}
+
+.md-doc .md-align-right {
+  text-align: right;
+}
+
+.md-doc .md-align-left {
+  text-align: left;
+}
+
+.md-doc .md-callout {
+  margin: 1em 0;
+  padding: 0.85em 1em;
+  border: 1px solid var(--md-border);
+  background: var(--md-soft-bg);
+  border-radius: 12px;
+}
+
+.md-doc .md-callout > :first-child {
+  margin-top: 0;
+}
+
+.md-doc .md-callout > :last-child {
+  margin-bottom: 0;
+}
+
+.md-doc .md-table-wrap {
+  margin: 1em 0;
+  overflow-x: auto;
+}
+
+.md-doc .md-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92em;
+}
+
+.md-doc .md-table th,
+.md-doc .md-table td {
+  border: 1px solid var(--md-border);
+  padding: 0.45em 0.65em;
+  text-align: left;
+}
+
+.md-doc .md-table th {
+  background: var(--md-soft-bg);
+  color: var(--md-heading);
+  font-weight: 600;
+}
+
+.md-letter-host {
+  white-space: normal !important;
+}
+
+/* Hộp phóng to ảnh trong thư */
+.md-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(8, 10, 18, 0.88);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  cursor: zoom-out;
+  animation: mdFadeIn 0.18s ease;
+}
+
+.md-lightbox img {
+  max-width: 92vw;
+  max-height: 88vh;
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+}
+
+@keyframes mdFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

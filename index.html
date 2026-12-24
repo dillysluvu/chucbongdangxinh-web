@@ -1,0 +1,3363 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Merry Christmas • Món Quà Nhỏ Gửi Em</title>
+  <!-- Tailwind CSS cho bố cục thích ứng hoàn hảo trên cả điện thoại lẫn máy tính -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tone.js để tạo giai điệu hộp nhạc Giáng sinh êm dịu không cần file âm thanh ngoài -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
+  <!-- Phông chữ Serif lãng mạn (hỗ trợ đầy đủ tiếng Việt), Sans sạch và Mono sắc nét cho ASCII -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      min-height: 100vh;
+      background-color: #03050a;
+      color: #f8fafc;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Nền bầu trời đêm mùa đông với ánh cực quang xanh - hồng dịu mắt */
+    .winter-backdrop {
+      background:
+        radial-gradient(ellipse 68% 48% at 50% 42%, rgba(21, 74, 88, 0.28) 0%, transparent 70%),
+        radial-gradient(ellipse 52% 40% at 18% 82%, rgba(168, 52, 98, 0.16) 0%, transparent 65%),
+        radial-gradient(ellipse 52% 38% at 84% 18%, rgba(212, 160, 82, 0.10) 0%, transparent 65%),
+        linear-gradient(180deg, #02040a 0%, #050914 55%, #070510 100%);
+    }
+
+    .serif-font {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Khung thiệp chính nổi bật êm ái, hòa vào không gian đêm */
+    .gift-stage {
+      border-radius: 28px;
+      border: 1px solid rgba(255, 224, 178, 0.18);
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.88),
+        0 0 60px rgba(24, 92, 102, 0.22),
+        0 0 90px rgba(244, 114, 182, 0.08),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.0s ease, filter 1.0s ease;
+    }
+
+    .gift-stage-waiting {
+      filter: brightness(0.72) saturate(0.92);
+      transform: scale(0.97);
+    }
+
+    /* Nút icon nổi tối giản góc trên phải */
+    .glass-icon-btn {
+      background: rgba(15, 23, 42, 0.42);
+      border: 1px solid rgba(255, 232, 200, 0.18);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: rgba(255, 244, 224, 0.82);
+      transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.25s ease, box-shadow 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .glass-icon-btn:hover {
+      background: rgba(30, 41, 59, 0.68);
+      border-color: rgba(255, 214, 150, 0.45);
+      color: #fff6df;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .glass-icon-btn:active {
+      transform: scale(0.93);
+    }
+
+    /* Lớp mở quà lãng mạn dạng kính mờ */
+    .gift-envelope {
+      background: linear-gradient(155deg, rgba(16, 20, 34, 0.72) 0%, rgba(28, 13, 25, 0.68) 100%);
+      border: 1px solid rgba(255, 222, 173, 0.28);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow:
+        0 24px 70px rgba(0, 0, 0, 0.68),
+        0 0 48px rgba(244, 114, 182, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .open-btn {
+      background: linear-gradient(135deg, #fde6ab 0%, #f7be6d 45%, #f59bb7 100%);
+      color: #21101d;
+      box-shadow:
+        0 8px 28px rgba(245, 176, 120, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+      position: relative;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .open-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.48) 50%, transparent 75%);
+      transform: translateX(-120%);
+      animation: shimmerSweep 3.4s ease-in-out infinite;
+    }
+
+    .open-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 34px rgba(245, 165, 145, 0.5);
+    }
+
+    .open-btn:active {
+      transform: scale(0.97);
+    }
+
+    @keyframes shimmerSweep {
+      0%, 60% { transform: translateX(-120%); }
+      100% { transform: translateX(120%); }
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .float-soft {
+      animation: gentleFloat 4.2s ease-in-out infinite;
+    }
+
+    /* Vùng bấm vô hình khớp chính xác với 3 hộp quà dưới gốc cây thông */
+    .gift-hotspot {
+      position: absolute;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+      border-radius: 14px;
+      transition: transform 0.2s ease;
+    }
+
+    .gift-hotspot:focus-visible {
+      box-shadow: 0 0 0 2px rgba(255, 224, 160, 0.75);
+    }
+
+    .gift-hotspot.is-hidden {
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    /* Thẻ nội dung mở ra từ mỗi hộp quà (tối giản, hỗ trợ kèm ảnh kỉ niệm) */
+    .gift-modal-card {
+      background: linear-gradient(168deg, rgba(16, 17, 29, 0.95) 0%, rgba(28, 15, 26, 0.95) 100%);
+      border: 1px solid rgba(255, 228, 190, 0.24);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.86),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      max-height: 88vh;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 214, 165, 0.28) transparent;
+    }
+
+    .gift-modal-card::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .gift-modal-card::-webkit-scrollbar-thumb {
+      background: rgba(255, 214, 165, 0.28);
+      border-radius: 999px;
+    }
+
+    .gift-photo-frame {
+      background: rgba(6, 8, 16, 0.65);
+      border: 1px solid rgba(255, 232, 200, 0.16);
+    }
+
+    /* Hiệu ứng mở / đóng mượt cho overlay */
+    .fade-layer {
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
+    }
+
+    .fade-layer.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .modal-layer {
+      transition: opacity 0.38s ease, visibility 0.38s ease;
+    }
+
+    .modal-layer.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .modal-layer .gift-modal-card {
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .modal-layer.is-hidden .gift-modal-card {
+      transform: translateY(18px) scale(0.96);
+      opacity: 0;
+    }
+
+    #toast-msg {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    @media (max-width: 640px) {
+      .gift-stage {
+        border-radius: 22px;
+      }
+    }
+  </style>
+  <!-- GIFT_MD_CSS_START -->
+  <link rel="stylesheet" href="assets/markdown-letter.css">
+  <!-- GIFT_MD_CSS_END -->
+</head>
+<body class="winter-backdrop relative flex items-center justify-center select-none">
+
+  <!-- Lớp nền tuyết bokeh, sao lấp lánh và hạt trái tim/sao khi chạm -->
+  <canvas id="ambientCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- 2 nút icon kính mờ tối giản góc trên phải (nhạc & xem lại) -->
+  <nav id="mini-actions" class="fixed top-3.5 right-3.5 sm:top-5 sm:right-5 z-30 flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-1000">
+    <!-- Bật / tắt nhạc hộp -->
+    <button
+      id="btn-music"
+      type="button"
+      class="glass-icon-btn w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center"
+      aria-label="Bật hoặc tắt nhạc Giáng sinh"
+      title="Nhạc hộp Giáng sinh"
+    >
+      <svg id="icon-sound-on" class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+      </svg>
+      <svg id="icon-sound-off" class="w-4 h-4 sm:w-[18px] sm:h-[18px] hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+        <line x1="3" y1="3" x2="21" y2="21"></line>
+      </svg>
+    </button>
+
+    <!-- Xem lại từ đầu -->
+    <button
+      id="btn-replay"
+      type="button"
+      class="glass-icon-btn w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center"
+      aria-label="Xem lại từ đầu"
+      title="Xem lại"
+    >
+      <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+        <path d="M3 3v5h5"></path>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Không gian trình diễn chính: cây thông + 3 Hello Kitty + 3 hộp quà mở được -->
+  <main class="relative z-10 flex flex-col items-center justify-center w-full h-full px-3 py-4 sm:px-6 sm:py-5 gap-2.5">
+    <div id="stage-wrapper" class="relative inline-block leading-none">
+      <canvas
+        id="sceneCanvas"
+        class="gift-stage gift-stage-waiting block bg-[#03050a] cursor-pointer"
+        aria-label="Cây thông Giáng sinh ASCII 3D"
+      ></canvas>
+
+      <!-- 3 vùng bấm đặt đúng vị trí 3 hộp quà: Trái (Vàng), Giữa (Đỏ), Phải (Xanh) -->
+      <button
+        type="button"
+        class="gift-hotspot is-hidden"
+        data-gift-index="0"
+        style="left: 34.8%; top: 88.2%; width: 8.3%; height: 10.6%;"
+        aria-label="Mở hộp quà bên trái"
+        title="Mở hộp quà 1"
+      ></button>
+      <button
+        type="button"
+        class="gift-hotspot is-hidden"
+        data-gift-index="1"
+        style="left: 43.1%; top: 85.8%; width: 7.6%; height: 12.6%;"
+        aria-label="Mở hộp quà ở giữa"
+        title="Mở hộp quà 2"
+      ></button>
+      <button
+        type="button"
+        class="gift-hotspot is-hidden"
+        data-gift-index="2"
+        style="left: 50.7%; top: 87.2%; width: 9.0%; height: 11.4%;"
+        aria-label="Mở hộp quà bên phải"
+        title="Mở hộp quà 3"
+      ></button>
+    </div>
+
+    <!-- Dòng gợi ý mảnh mai bên dưới thiệp -->
+    <p
+      id="dedication-line"
+      class="serif-font italic text-[13px] sm:text-sm tracking-[0.10em] text-amber-100/60 opacity-0 transition-opacity duration-1000 text-center"
+    >
+      Chạm vào 3 hộp quà dưới gốc cây để mở
+    </p>
+  </main>
+
+  <!-- Thông báo nổi siêu nhỏ khi bật/tắt nhạc hoặc xem lại -->
+  <div
+    id="toast-msg"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none opacity-0 translate-y-1 fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-1.5 rounded-full bg-slate-900/90 border border-amber-200/25 text-amber-100 text-xs font-medium shadow-xl backdrop-blur-md"
+  ></div>
+
+  <!-- Màn hình mở quà tinh giản (giữ bất ngờ và mở khóa âm thanh hộp nhạc) -->
+  <div id="gift-overlay" class="fade-layer fixed inset-0 z-40 flex items-center justify-center px-5 bg-[#03050a]/30 backdrop-blur-[4px]">
+    <div class="gift-envelope w-full max-w-[330px] rounded-[28px] px-7 py-8 sm:py-9 flex flex-col items-center text-center">
+      <div class="float-soft mb-4 flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-br from-rose-300/20 to-amber-200/20 border border-amber-200/30">
+        <svg class="w-7 h-7 text-amber-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="8" width="18" height="4" rx="1"></rect>
+          <path d="M12 8v13"></path>
+          <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
+          <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path>
+        </svg>
+      </div>
+
+      <h1 id="intro-title" class="serif-font text-[38px] sm:text-[42px] font-semibold leading-tight text-amber-50">
+        Merry Christmas
+      </h1>
+      <p id="intro-subtitle" class="mt-2 mb-6 text-sm font-light text-slate-200/80 leading-relaxed">
+        Món quà nhỏ gửi riêng đến em
+      </p>
+
+      <button
+        id="btn-open-gift"
+        type="button"
+        class="open-btn px-8 py-2.5 rounded-full text-sm font-medium tracking-wide flex items-center gap-2"
+      >
+        <span id="open-btn-label">Mở quà</span>
+        <span aria-hidden="true">✦</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Hộp nội dung mở ra từ từng hộp quà (thư + ảnh kỉ niệm tùy chọn) -->
+  <div id="gift-modal" class="modal-layer is-hidden fixed inset-0 z-50 flex items-center justify-center px-4 py-6 bg-[#02040a]/70 backdrop-blur-md">
+    <div id="gift-modal-card" class="gift-modal-card relative w-full max-w-[440px] rounded-[26px] overflow-hidden">
+      <!-- Dải màu nhỏ trên đỉnh thẻ đổi theo đúng màu hộp quà (Vàng / Đỏ / Xanh) -->
+      <div id="gift-modal-accent" class="h-1 w-full bg-gradient-to-r from-amber-300 via-rose-300 to-amber-300"></div>
+
+      <div class="px-6 py-6 sm:px-8 sm:py-7 text-left">
+        <!-- Header nhỏ: nhãn hộp quà + nút đóng -->
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <span id="gift-modal-tag" class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-amber-100/70">
+            <span id="gift-modal-dot" class="w-2 h-2 rounded-full bg-amber-300"></span>
+            <span id="gift-modal-tag-text">Món quà 1</span>
+          </span>
+          <button
+            id="btn-close-gift"
+            type="button"
+            class="w-8 h-8 rounded-full flex items-center justify-center text-amber-100/60 hover:text-amber-100 hover:bg-white/10 transition-colors"
+            aria-label="Đóng hộp quà"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Khung ảnh kỉ niệm (tự ẩn nếu hộp quà không đính kèm ảnh) -->
+        <figure id="gift-modal-figure" class="gift-photo-frame hidden mb-5 rounded-2xl overflow-hidden">
+          <img
+            id="gift-modal-img"
+            src=""
+            alt="Ảnh kỉ niệm Giáng sinh"
+            class="w-full max-h-60 sm:max-h-64 object-cover block"
+          />
+          <figcaption id="gift-modal-caption" class="hidden px-3.5 py-2 text-xs italic text-amber-100/70 text-center bg-black/25"></figcaption>
+        </figure>
+
+        <!-- Tiêu đề & nội dung bức thư -->
+        <h2 id="gift-modal-title" class="serif-font text-2xl sm:text-[27px] font-semibold text-amber-50 leading-snug mb-3"></h2>
+        <div id="gift-modal-body" class="serif-font text-[18px] sm:text-[19px] leading-[1.68] text-slate-100/90 space-y-3"></div>
+
+        <!-- Chữ ký & chuyển nhanh giữa 3 hộp quà -->
+        <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+          <div>
+            <p id="gift-modal-date" class="text-[10px] uppercase tracking-[0.2em] text-amber-100/45"></p>
+            <p class="serif-font text-base sm:text-lg text-amber-100/85 leading-tight mt-0.5">
+              <span id="gift-modal-signoff" class="italic text-amber-100/65"></span>
+              <span id="gift-modal-sender" class="font-semibold text-amber-200 ml-1"></span>
+            </p>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button
+              id="btn-prev-gift"
+              type="button"
+              class="glass-icon-btn w-8 h-8 rounded-full flex items-center justify-center"
+              aria-label="Hộp quà trước"
+              title="Hộp trước"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 18-6-6 6-6"></path>
+              </svg>
+            </button>
+            <span id="gift-modal-counter" class="text-[11px] text-amber-100/60 min-w-[2.2rem] text-center">1/3</span>
+            <button
+              id="btn-next-gift"
+              type="button"
+              class="glass-icon-btn w-8 h-8 rounded-full flex items-center justify-center"
+              aria-label="Hộp quà tiếp theo"
+              title="Hộp tiếp"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 18 6-6-6-6"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nạp dữ liệu 3 hộp quà từ data/gifts_config.js -->
+  <script src="data/gifts_config.js"></script>
+  <script>
+    (() => {
+      'use strict';
+
+      // =========================================================================
+      // 0. DỮ LIỆU MẶC ĐỊNH CHO 3 HỘP QUÀ (ƯU TIÊN localStorage > data/gifts_config.js > MẶC ĐỊNH)
+      // =========================================================================
+      const STORAGE_KEY = 'xmas_gifts_config_v1';
+
+      const DEFAULT_GIFT_DATA = {
+        meta: {
+          introTitle: 'Merry Christmas',
+          introSubtitle: 'Món quà nhỏ gửi riêng đến em',
+          openButton: 'Mở quà',
+          hintText: 'Chạm vào 3 hộp quà dưới gốc cây để mở',
+          dedicationLine: 'Gửi tặng em • Giáng sinh 2026',
+          dateLabel: '24 • 12 • 2026',
+          signOff: 'Yêu em,',
+          senderName: 'Anh',
+        },
+        gifts: [
+          {
+            id: 'gold',
+            tag: 'Hộp quà 1',
+            title: 'Cảm ơn em đã đến bên anh',
+            message: 'Cảm ơn em vì đã biến những ngày bình thường nhất của anh trở nên thật ấm áp.\n\nChỉ cần có nụ cười của em, mùa đông năm nay tự nhiên dịu dàng hẳn đi.',
+            image: '',
+            caption: '',
+            imageFit: 'cover',
+            accent: '#ffcf6e',
+          },
+          {
+            id: 'red',
+            tag: 'Hộp quà 2',
+            title: 'Chúc em một Giáng sinh bình an',
+            message: 'Anh gói gọn cả cây thông lấp lánh, 3 bạn Hello Kitty thật xinh cùng những điều dịu dàng nhất vào hộp quà này.\n\nChúc em luôn rạng rỡ, mạnh khỏe và mỗi ngày trôi qua đều tràn ngập niềm vui.',
+            image: '',
+            caption: '',
+            imageFit: 'cover',
+            accent: '#ff6f8d',
+          },
+          {
+            id: 'green',
+            tag: 'Hộp quà 3',
+            title: 'Hẹn em thêm nhiều mùa đông nữa',
+            message: 'Nếu có một điều ước đêm nay, anh chỉ mong mùa đông này và thật nhiều mùa đông sau nữa, mình vẫn nắm tay nhau đi dưới những ánh đèn như thế.\n\nMerry Christmas, cô gái nhỏ của anh.',
+            image: '',
+            caption: '',
+            imageFit: 'cover',
+            accent: '#4cd6a7',
+          },
+        ],
+      };
+
+      // Gộp dữ liệu cấu hình an toàn theo thứ tự: localStorage > window.GIFT_DATA > mặc định
+      function loadGiftData() {
+        let external = null;
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) external = JSON.parse(saved);
+        } catch (err) {
+          external = null;
+        }
+        if (!external && window.GIFT_DATA && typeof window.GIFT_DATA === 'object') {
+          external = window.GIFT_DATA;
+        }
+        if (!external) return DEFAULT_GIFT_DATA;
+
+        const mergedMeta = { ...DEFAULT_GIFT_DATA.meta, ...(external.meta || {}) };
+        const mergedGifts = DEFAULT_GIFT_DATA.gifts.map((def, idx) => {
+          const incoming = Array.isArray(external.gifts) ? external.gifts[idx] : null;
+          return incoming && typeof incoming === 'object' ? { ...def, ...incoming } : { ...def };
+        });
+        return { meta: mergedMeta, gifts: mergedGifts };
+      }
+
+      // Trạng thái tương tác của 3 hộp quà (ánh xạ: present[0]=Đỏ/Giữa, [1]=Vàng/Trái, [2]=Xanh/Phải)
+      const PRESENT_TO_GIFT = [1, 0, 2];
+      const giftState = {
+        hovered: -1,
+        opened: [false, false, false],
+      };
+
+      // =========================================================================
+      // 1. CẤU HÌNH CHUNG (GIỮ ĐÚNG HẰNG SỐ TRONG Christmas.py)
+      // =========================================================================
+      const CONFIG = {
+        fps: 30,
+        showCode: true,
+        rotation: 0.43,
+        snowCount: 510,
+        seed: 2412,
+      };
+
+      const COLS = 103;
+      const ROWS = 66;
+      const PAD_TOP = 7;
+      const PAD_BOTTOM = 10;
+      const TOTAL_ROWS = ROWS + PAD_TOP + PAD_BOTTOM;
+      const CW = 7;
+      const CH = 11;
+      const WIDTH = 720;
+      const CARD_HEIGHT = 900;
+      const CENTER = Math.floor(COLS / 2);
+      const WHITE = [248, 252, 255];
+      const TAU = 2 * Math.PI;
+
+      const TREE_SPEED = 1.65;
+      const GIFT_START = [0.35, 1.05, 1.75];
+      const TITLE_START = 7.8;
+      const BUNNY_START = [10.85, 11.37, 11.89];
+      const SANTA_START = 12.41;
+      const BUNNY_DURATION = 3.25;
+      const SANTA_DURATION = 3.85;
+
+      // Các mẫu quả châu (được tính 1 lần)
+      const ORNAMENT_SMALL = [];
+      const ORNAMENT_LARGE = [];
+      for (let j = -1; j <= 1; j++) {
+        for (let k = -1; k <= 1; k++) {
+          if (Math.abs(j) + Math.abs(k) !== 2) ORNAMENT_SMALL.push([j, k]);
+          if (Math.abs(j) + Math.abs(k) !== 2 || k <= 0) ORNAMENT_LARGE.push([j, k]);
+        }
+      }
+
+      // Bộ sinh số ngẫu nhiên xác định theo seed (Mulberry32)
+      class SeededRNG {
+        constructor(seed) {
+          this.state = seed >>> 0;
+          this.spareNormal = null;
+        }
+        random() {
+          let t = (this.state += 0x6D2B79F5);
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        }
+        uniform(min, max) {
+          return min + (max - min) * this.random();
+        }
+        normal(mean = 0, std = 1) {
+          if (this.spareNormal !== null) {
+            const v = this.spareNormal;
+            this.spareNormal = null;
+            return mean + std * v;
+          }
+          let u = 0, v = 0;
+          while (u === 0) u = this.random();
+          while (v === 0) v = this.random();
+          const mag = Math.sqrt(-2.0 * Math.log(u));
+          const z0 = mag * Math.cos(TAU * v);
+          this.spareNormal = mag * Math.sin(TAU * v);
+          return mean + std * z0;
+        }
+        choiceChar(str) {
+          return str.charCodeAt(Math.floor(this.random() * str.length));
+        }
+        choiceWeighted(probs) {
+          const r = this.random();
+          let acc = 0;
+          for (let i = 0; i < probs.length; i++) {
+            acc += probs[i];
+            if (r < acc) return i;
+          }
+          return probs.length - 1;
+        }
+      }
+
+      function smooth(x) {
+        if (x <= 0) return 0;
+        if (x >= 1) return 1;
+        return x * x * (3 - 2 * x);
+      }
+
+      function interp(x, xp, fp) {
+        if (x <= xp[0]) return fp[0];
+        const last = xp.length - 1;
+        if (x >= xp[last]) return fp[last];
+        for (let i = 0; i < last; i++) {
+          if (x >= xp[i] && x <= xp[i + 1]) {
+            const t = (x - xp[i]) / (xp[i + 1] - xp[i]);
+            return fp[i] + t * (fp[i + 1] - fp[i]);
+          }
+        }
+        return fp[last];
+      }
+
+      function hexToRgb(hex) {
+        if (!hex) return null;
+        if (hex === 'white') return [255, 255, 255];
+        if (hex === 'black') return [0, 0, 0];
+        const clean = hex.replace('#', '');
+        const num = parseInt(clean, 16);
+        return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+      }
+
+      function rint(v) {
+        return Math.round(v);
+      }
+
+      function modPos(a, n) {
+        return ((a % n) + n) % n;
+      }
+
+      // =========================================================================
+      // 2. BỘ VẼ PIXEL SẮC NÉT (MÔ PHỎNG ImageDraw CỦA PILLOW KHÔNG KHỬ RĂNG CƯA)
+      // =========================================================================
+      class PixelCanvas {
+        constructor(width, height) {
+          this.w = width;
+          this.h = height;
+          this.data = new Uint8ClampedArray(width * height * 4);
+        }
+
+        setPixel(x, y, rgb, a = 255) {
+          x |= 0;
+          y |= 0;
+          if (x < 0 || x >= this.w || y < 0 || y >= this.h || !rgb) return;
+          const idx = (y * this.w + x) * 4;
+          this.data[idx] = rgb[0];
+          this.data[idx + 1] = rgb[1];
+          this.data[idx + 2] = rgb[2];
+          this.data[idx + 3] = a;
+        }
+
+        point(xy, color) {
+          const rgb = typeof color === 'string' ? hexToRgb(color) : color;
+          this.setPixel(Math.round(xy[0]), Math.round(xy[1]), rgb, 255);
+        }
+
+        rect(box, fill, outline = null, width = 1) {
+          const x0 = Math.round(Math.min(box[0], box[2]));
+          const y0 = Math.round(Math.min(box[1], box[3]));
+          const x1 = Math.round(Math.max(box[0], box[2]));
+          const y1 = Math.round(Math.max(box[1], box[3]));
+          const fRgb = fill ? (typeof fill === 'string' ? hexToRgb(fill) : fill) : null;
+          const oRgb = outline ? (typeof outline === 'string' ? hexToRgb(outline) : outline) : null;
+          for (let y = y0; y <= y1; y++) {
+            for (let x = x0; x <= x1; x++) {
+              const onBorder =
+                x < x0 + width || x > x1 - width || y < y0 + width || y > y1 - width;
+              if (oRgb && onBorder) {
+                this.setPixel(x, y, oRgb);
+              } else if (fRgb) {
+                this.setPixel(x, y, fRgb);
+              }
+            }
+          }
+        }
+
+        roundedRect(box, radius, fill, outline = null, width = 1) {
+          const x0 = Math.round(box[0]);
+          const y0 = Math.round(box[1]);
+          const x1 = Math.round(box[2]);
+          const y1 = Math.round(box[3]);
+          const r = Math.min(radius, (x1 - x0) / 2, (y1 - y0) / 2);
+          const fRgb = fill ? (typeof fill === 'string' ? hexToRgb(fill) : fill) : null;
+          const oRgb = outline ? (typeof outline === 'string' ? hexToRgb(outline) : outline) : null;
+
+          const inside = (px, py, pad = 0) => {
+            const lx0 = x0 + pad;
+            const ly0 = y0 + pad;
+            const lx1 = x1 - pad;
+            const ly1 = y1 - pad;
+            if (px < lx0 || px > lx1 || py < ly0 || py > ly1) return false;
+            const lr = Math.max(0, r - pad);
+            if (lr <= 0) return true;
+            let cx = px;
+            let cy = py;
+            if (px < lx0 + lr) cx = lx0 + lr;
+            else if (px > lx1 - lr) cx = lx1 - lr;
+            if (py < ly0 + lr) cy = ly0 + lr;
+            else if (py > ly1 - lr) cy = ly1 - lr;
+            const dx = px - cx;
+            const dy = py - cy;
+            return dx * dx + dy * dy <= lr * lr + 0.05;
+          };
+
+          for (let y = y0; y <= y1; y++) {
+            for (let x = x0; x <= x1; x++) {
+              if (!inside(x, y, 0)) continue;
+              if (oRgb && !inside(x, y, width)) {
+                this.setPixel(x, y, oRgb);
+              } else if (fRgb) {
+                this.setPixel(x, y, fRgb);
+              }
+            }
+          }
+        }
+
+        ellipse(box, fill, outline = null, width = 1) {
+          const x0 = Math.round(box[0]);
+          const y0 = Math.round(box[1]);
+          const x1 = Math.round(box[2]);
+          const y1 = Math.round(box[3]);
+          const cx = (x0 + x1) / 2;
+          const cy = (y0 + y1) / 2;
+          const rx = Math.max(0.5, (x1 - x0) / 2 + 0.35);
+          const ry = Math.max(0.5, (y1 - y0) / 2 + 0.35);
+          const fRgb = fill ? (typeof fill === 'string' ? hexToRgb(fill) : fill) : null;
+          const oRgb = outline ? (typeof outline === 'string' ? hexToRgb(outline) : outline) : null;
+
+          const inside = (x, y, rxv, ryv) => {
+            const dx = (x - cx) / rxv;
+            const dy = (y - cy) / ryv;
+            return dx * dx + dy * dy <= 1.0;
+          };
+
+          for (let y = y0; y <= y1; y++) {
+            for (let x = x0; x <= x1; x++) {
+              if (!inside(x, y, rx, ry)) continue;
+              const isEdge =
+                !inside(x - width, y, rx, ry) ||
+                !inside(x + width, y, rx, ry) ||
+                !inside(x, y - width, rx, ry) ||
+                !inside(x, y + width, rx, ry);
+              if (oRgb && isEdge) {
+                this.setPixel(x, y, oRgb);
+              } else if (fRgb) {
+                this.setPixel(x, y, fRgb);
+              }
+            }
+          }
+        }
+
+        arc(box, startDeg, endDeg, color, width = 1) {
+          const x0 = box[0], y0 = box[1], x1 = box[2], y1 = box[3];
+          const cx = (x0 + x1) / 2;
+          const cy = (y0 + y1) / 2;
+          const rx = (x1 - x0) / 2;
+          const ry = (y1 - y0) / 2;
+          const rgb = typeof color === 'string' ? hexToRgb(color) : color;
+          const steps = 180;
+          for (let i = 0; i <= steps; i++) {
+            const deg = startDeg + ((endDeg - startDeg) * i) / steps;
+            const rad = (deg * Math.PI) / 180;
+            const px = Math.round(cx + rx * Math.cos(rad));
+            const py = Math.round(cy + ry * Math.sin(rad));
+            if (width <= 1) {
+              this.setPixel(px, py, rgb);
+            } else {
+              const hr = Math.floor(width / 2);
+              for (let dy = -hr; dy <= hr; dy++) {
+                for (let dx = -hr; dx <= hr; dx++) {
+                  if (dx * dx + dy * dy <= hr * hr + 0.5) {
+                    this.setPixel(px + dx, py + dy, rgb);
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        lineSegment(x0, y0, x1, y1, rgb, width = 1) {
+          x0 = Math.round(x0); y0 = Math.round(y0);
+          x1 = Math.round(x1); y1 = Math.round(y1);
+          const dx = Math.abs(x1 - x0);
+          const dy = Math.abs(y1 - y0);
+          const sx = x0 < x1 ? 1 : -1;
+          const sy = y0 < y1 ? 1 : -1;
+          let err = dx - dy;
+          const r = (width - 1) / 2;
+
+          while (true) {
+            if (width <= 1) {
+              this.setPixel(x0, y0, rgb);
+            } else {
+              const ir = Math.ceil(r);
+              for (let oy = -ir; oy <= ir; oy++) {
+                for (let ox = -ir; ox <= ir; ox++) {
+                  if (ox * ox + oy * oy <= r * r + 0.35) {
+                    this.setPixel(x0 + ox, y0 + oy, rgb);
+                  }
+                }
+              }
+            }
+            if (x0 === x1 && y0 === y1) break;
+            const e2 = 2 * err;
+            if (e2 > -dy) { err -= dy; x0 += sx; }
+            if (e2 < dx) { err += dx; y0 += sy; }
+          }
+        }
+
+        line(coords, color, width = 1) {
+          const rgb = typeof color === 'string' ? hexToRgb(color) : color;
+          if (typeof coords[0] === 'number') {
+            this.lineSegment(coords[0], coords[1], coords[2], coords[3], rgb, width);
+          } else {
+            for (let i = 0; i < coords.length - 1; i++) {
+              this.lineSegment(coords[i][0], coords[i][1], coords[i + 1][0], coords[i + 1][1], rgb, width);
+            }
+          }
+        }
+
+        polygon(pts, fill, outline = null) {
+          const fRgb = fill ? (typeof fill === 'string' ? hexToRgb(fill) : fill) : null;
+          const oRgb = outline ? (typeof outline === 'string' ? hexToRgb(outline) : outline) : null;
+          let minY = this.h, maxY = 0;
+          for (const p of pts) {
+            if (p[1] < minY) minY = p[1];
+            if (p[1] > maxY) maxY = p[1];
+          }
+          minY = Math.max(0, Math.floor(minY));
+          maxY = Math.min(this.h - 1, Math.ceil(maxY));
+
+          if (fRgb) {
+            for (let y = minY; y <= maxY; y++) {
+              const py = y + 0.5;
+              const nodes = [];
+              let j = pts.length - 1;
+              for (let i = 0; i < pts.length; i++) {
+                const yi = pts[i][1], yj = pts[j][1];
+                if ((yi < py && yj >= py) || (yj < py && yi >= py)) {
+                  nodes.push(pts[i][0] + ((py - yi) / (yj - yi)) * (pts[j][0] - pts[i][0]));
+                }
+                j = i;
+              }
+              nodes.sort((a, b) => a - b);
+              for (let k = 0; k < nodes.length; k += 2) {
+                if (k + 1 >= nodes.length) break;
+                const sx = Math.max(0, Math.round(nodes[k]));
+                const ex = Math.min(this.w - 1, Math.round(nodes[k + 1]));
+                for (let x = sx; x <= ex; x++) this.setPixel(x, y, fRgb);
+              }
+            }
+          }
+          if (oRgb) {
+            for (let i = 0; i < pts.length; i++) {
+              const p1 = pts[i];
+              const p2 = pts[(i + 1) % pts.length];
+              this.lineSegment(p1[0], p1[1], p2[0], p2[1], oRgb, 1);
+            }
+          }
+        }
+
+        toScaledSprite(scale, flipX = false) {
+          const sw = this.w * scale;
+          const sh = this.h * scale;
+          const out = new Uint8ClampedArray(sw * sh * 4);
+          for (let y = 0; y < this.h; y++) {
+            for (let x = 0; x < this.w; x++) {
+              const srcX = flipX ? this.w - 1 - x : x;
+              const si = (y * this.w + srcX) * 4;
+              const a = this.data[si + 3];
+              if (a === 0) continue;
+              const r = this.data[si], g = this.data[si + 1], b = this.data[si + 2];
+              for (let dy = 0; dy < scale; dy++) {
+                const ty = y * scale + dy;
+                for (let dx = 0; dx < scale; dx++) {
+                  const ti = (ty * sw + x * scale + dx) * 4;
+                  out[ti] = r;
+                  out[ti + 1] = g;
+                  out[ti + 2] = b;
+                  out[ti + 3] = a;
+                }
+              }
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = sw;
+          canvas.height = sh;
+          const ctx = canvas.getContext('2d');
+          ctx.putImageData(new ImageData(out, sw, sh), 0, 0);
+          return { w: sw, h: sh, data: out, canvas };
+        }
+      }
+
+      // =========================================================================
+      // 3. TẠO SẴN MẶT NẠ KÝ TỰ ASCII (GIỐNG alphabet() TRONG Christmas.py)
+      // =========================================================================
+      function buildAlphabetMasks() {
+        const masks = new Uint8Array(128 * CH * CW);
+        const tile = document.createElement('canvas');
+        tile.width = CW * 3;
+        tile.height = CH * 3;
+        const ctx = tile.getContext('2d', { willReadFrequently: true });
+
+        const small = document.createElement('canvas');
+        small.width = CW;
+        small.height = CH;
+        const sctx = small.getContext('2d', { willReadFrequently: true });
+
+        for (let code = 33; code < 127; code++) {
+          ctx.clearRect(0, 0, tile.width, tile.height);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 23px "JetBrains Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'alphabetic';
+          ctx.fillText(String.fromCharCode(code), CW * 1.5, 25);
+
+          sctx.clearRect(0, 0, CW, CH);
+          sctx.imageSmoothingEnabled = true;
+          sctx.imageSmoothingQuality = 'high';
+          sctx.drawImage(tile, 0, 0, CW, CH);
+          const pixels = sctx.getImageData(0, 0, CW, CH).data;
+          const base = code * CH * CW;
+          for (let i = 0; i < CH * CW; i++) {
+            const val = pixels[i * 4 + 3] * 1.37;
+            masks[base + i] = val > 255 ? 255 : val;
+          }
+        }
+        return masks;
+      }
+
+      // =========================================================================
+      // 4. BỘ LỌC BLUR GAUSSIAN 1D TÁCH BIỆT
+      // =========================================================================
+      function makeGaussianKernel(sigma) {
+        const radius = Math.ceil(sigma * 3);
+        const size = radius * 2 + 1;
+        const kernel = new Float32Array(size);
+        let sum = 0;
+        for (let i = -radius; i <= radius; i++) {
+          const w = Math.exp(-(i * i) / (2 * sigma * sigma));
+          kernel[i + radius] = w;
+          sum += w;
+        }
+        for (let i = 0; i < size; i++) kernel[i] /= sum;
+        return { kernel, radius };
+      }
+
+      function blurRgbGrid(src, w, h, sigmaObj, tmp, dst) {
+        const { kernel, radius } = sigmaObj;
+        for (let y = 0; y < h; y++) {
+          const rowOff = y * w * 3;
+          for (let x = 0; x < w; x++) {
+            let r = 0, g = 0, b = 0;
+            for (let k = -radius; k <= radius; k++) {
+              const cx = x + k < 0 ? 0 : x + k >= w ? w - 1 : x + k;
+              const si = rowOff + cx * 3;
+              const wt = kernel[k + radius];
+              r += src[si] * wt;
+              g += src[si + 1] * wt;
+              b += src[si + 2] * wt;
+            }
+            const di = rowOff + x * 3;
+            tmp[di] = r;
+            tmp[di + 1] = g;
+            tmp[di + 2] = b;
+          }
+        }
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            let r = 0, g = 0, b = 0;
+            for (let k = -radius; k <= radius; k++) {
+              const cy = y + k < 0 ? 0 : y + k >= h ? h - 1 : y + k;
+              const si = (cy * w + x) * 3;
+              const wt = kernel[k + radius];
+              r += tmp[si] * wt;
+              g += tmp[si + 1] * wt;
+              b += tmp[si + 2] * wt;
+            }
+            const di = (y * w + x) * 3;
+            dst[di] += r;
+            dst[di + 1] += g;
+            dst[di + 2] += b;
+          }
+        }
+      }
+
+      // =========================================================================
+      // 5. HIỆU ỨNG TAN TUYẾT (frost_reveal)
+      // =========================================================================
+      const revealCache = new Map();
+      function getRevealGeometry(w, h, duration) {
+        const key = `${w},${h},${duration}`;
+        if (revealCache.has(key)) return revealCache.get(key);
+        const gw = (w + 1) >> 1;
+        const gh = (h + 1) >> 1;
+        const born = new Float32Array(gw * gh);
+        for (let yy = 0; yy < gh; yy++) {
+          for (let xx = 0; xx < gw; xx++) {
+            const edge = 1.6 * Math.sin(0.33 * xx) + 1.1 * Math.sin(0.61 * xx + 0.14 * yy);
+            const grain = (((xx * 31 + yy * 13 + xx * yy * 7) % 23) + 23) % 23 / 23;
+            const level = ((h >> 1) - 1) - yy + edge + 2.8 * grain;
+            born[yy * gw + xx] = 0.05 + ((level + 3) / ((h >> 1) + 8)) * (duration - 0.55);
+          }
+        }
+        const res = { gw, gh, born };
+        revealCache.set(key, res);
+        return res;
+      }
+
+      const frostCanvas = document.createElement('canvas');
+      const frostCtx = frostCanvas.getContext('2d');
+      const haloSmallCanvas = document.createElement('canvas');
+      const haloSmallCtx = haloSmallCanvas.getContext('2d');
+      const haloBlurKernel = makeGaussianKernel(1.8);
+
+      function frostReveal(sceneCtx, sprite, posX, posY, age, duration, shadow) {
+        if (age <= 0) return;
+        const [left, top, right, bottom] = shadow;
+        const rx = (right - left) / 2;
+        const ry = (bottom - top) / 2;
+        const cx = (left + right) / 2;
+        const cy = (top + bottom) / 2;
+
+        sceneCtx.save();
+        if (age < 0.34) {
+          sceneCtx.globalAlpha = smooth(age / 0.34);
+        }
+        sceneCtx.fillStyle = '#17283d';
+        sceneCtx.beginPath();
+        sceneCtx.ellipse(cx, cy, Math.max(1, rx), Math.max(1, ry), 0, 0, TAU);
+        sceneCtx.fill();
+
+        const midY = (top + bottom) / 2;
+        sceneCtx.strokeStyle = '#495f7a';
+        sceneCtx.lineWidth = 2;
+        sceneCtx.beginPath();
+        sceneCtx.moveTo(left + 8, midY);
+        sceneCtx.lineTo(right - 8, midY);
+        sceneCtx.stroke();
+        sceneCtx.restore();
+
+        if (age >= duration) {
+          sceneCtx.drawImage(sprite.canvas, posX, posY);
+          return;
+        }
+
+        const { w, h, data } = sprite;
+        const { gw, gh, born } = getRevealGeometry(w, h, duration);
+
+        frostCanvas.width = w;
+        frostCanvas.height = h;
+        const outImg = frostCtx.createImageData(w, h);
+        const outData = outImg.data;
+
+        const haloRaw = new Float32Array(gw * gh * 3);
+        const sparkles = [];
+
+        for (let yy = 0; yy < gh; yy++) {
+          const sy = yy * 2;
+          for (let xx = 0; xx < gw; xx++) {
+            const sx = xx * 2;
+            const si = (sy * w + sx) * 4;
+            const solid = data[si + 3] > 0;
+            if (!solid) continue;
+
+            const elapsed = age - born[yy * gw + xx];
+            const op = smooth(elapsed / 0.09);
+            const snow = 1 - smooth((elapsed - 0.04) / 0.43);
+
+            const r = data[si] * (1 - snow) + WHITE[0] * snow;
+            const g = data[si + 1] * (1 - snow) + WHITE[1] * snow;
+            const b = data[si + 2] * (1 - snow) + WHITE[2] * snow;
+            const a = op * 255;
+
+            for (let dy = 0; dy < 2 && sy + dy < h; dy++) {
+              for (let dx = 0; dx < 2 && sx + dx < w; dx++) {
+                const di = ((sy + dy) * w + (sx + dx)) * 4;
+                outData[di] = r;
+                outData[di + 1] = g;
+                outData[di + 2] = b;
+                outData[di + 3] = a;
+              }
+            }
+
+            const band = snow * op * 180;
+            const hi = (yy * gw + xx) * 3;
+            haloRaw[hi] = band * 0.7;
+            haloRaw[hi + 1] = band;
+            haloRaw[hi + 2] = band;
+
+            if (elapsed >= -0.16 && elapsed < 0.03 && xx % 4 === 0 && yy % 4 === 0) {
+              sparkles.push([posX + sx, posY + sy, elapsed > -0.09]);
+            }
+          }
+        }
+
+        const haloTmp = new Float32Array(gw * gh * 3);
+        const haloOut = new Float32Array(gw * gh * 3);
+        blurRgbGrid(haloRaw, gw, gh, haloBlurKernel, haloTmp, haloOut);
+        haloSmallCanvas.width = gw;
+        haloSmallCanvas.height = gh;
+        const hImg = haloSmallCtx.createImageData(gw, gh);
+        for (let i = 0; i < gw * gh; i++) {
+          hImg.data[i * 4] = Math.min(255, haloOut[i * 3]);
+          hImg.data[i * 4 + 1] = Math.min(255, haloOut[i * 3 + 1]);
+          hImg.data[i * 4 + 2] = Math.min(255, haloOut[i * 3 + 2]);
+          hImg.data[i * 4 + 3] = 255;
+        }
+        haloSmallCtx.putImageData(hImg, 0, 0);
+
+        sceneCtx.save();
+        sceneCtx.globalCompositeOperation = 'lighter';
+        sceneCtx.imageSmoothingEnabled = true;
+        sceneCtx.drawImage(haloSmallCanvas, posX, posY, w, h);
+        sceneCtx.restore();
+
+        frostCtx.putImageData(outImg, 0, 0);
+        sceneCtx.drawImage(frostCanvas, posX, posY);
+
+        for (let i = 0; i < sparkles.length; i++) {
+          const [px, py, lit] = sparkles[i];
+          sceneCtx.fillStyle = lit ? '#f1fcff' : '#91b7d0';
+          sceneCtx.fillRect(px - 1, py - 3, 1, 7);
+          sceneCtx.fillRect(px + 1, py - 3, 1, 7);
+          sceneCtx.fillRect(px - 2, py - 1, 5, 1);
+          sceneCtx.fillRect(px - 2, py + 1, 5, 1);
+        }
+      }
+
+      // =========================================================================
+      // 6. LỚP Winter (BẦU TRỜI, TUYẾT RƠI, NỀN ĐẤT BĂNG)
+      // =========================================================================
+      class Winter {
+        constructor(rng) {
+          this.x = new Float32Array(CONFIG.snowCount);
+          this.y = new Float32Array(CONFIG.snowCount);
+          this.phase = new Float32Array(CONFIG.snowCount);
+          this.speed = new Float32Array(CONFIG.snowCount);
+          this.symbol = new Uint8Array(CONFIG.snowCount);
+
+          for (let i = 0; i < CONFIG.snowCount; i++) {
+            this.x[i] = rng.random();
+            this.y[i] = rng.random();
+            this.phase[i] = rng.random();
+            this.speed[i] = rng.random();
+            this.symbol[i] = rng.choiceChar('..+**+..*');
+          }
+
+          const skySmall = document.createElement('canvas');
+          skySmall.width = COLS;
+          skySmall.height = ROWS;
+          const sctx = skySmall.getContext('2d');
+          const img = sctx.createImageData(COLS, ROWS);
+          for (let yy = 0; yy < ROWS; yy++) {
+            for (let xx = 0; xx < COLS; xx++) {
+              const sky = Math.exp(-(((xx - CENTER) / 40) ** 2) - (((yy - 37) / 35) ** 2));
+              const idx = (yy * COLS + xx) * 4;
+              img.data[idx] = Math.min(255, Math.floor(3 + sky * 2));
+              img.data[idx + 1] = Math.min(255, Math.floor(5 + sky * 10));
+              img.data[idx + 2] = Math.min(255, Math.floor(10 + sky * 13));
+              img.data[idx + 3] = 255;
+            }
+          }
+          sctx.putImageData(img, 0, 0);
+
+          this.bgCanvas = document.createElement('canvas');
+          this.bgCanvas.width = WIDTH;
+          this.bgCanvas.height = CARD_HEIGHT;
+          const bctx = this.bgCanvas.getContext('2d');
+          bctx.imageSmoothingEnabled = true;
+          bctx.drawImage(skySmall, 0, 0, WIDTH, CARD_HEIGHT);
+
+          const gx = [], gy = [], gr = [], gg = [], gb = [];
+          for (let yy = 0; yy < ROWS; yy++) {
+            for (let xx = 0; xx < COLS; xx++) {
+              if (yy >= 36 && rng.random() > 0.10) {
+                const ice = rng.uniform(0.17, 0.64);
+                gy.push(yy);
+                gx.push(xx);
+                gr.push(ice * 91);
+                gg.push(ice * 131);
+                gb.push(ice * 179);
+              }
+            }
+          }
+          this.groundY = new Uint8Array(gy);
+          this.groundX = new Uint8Array(gx);
+          this.groundR = new Float32Array(gr);
+          this.groundG = new Float32Array(gg);
+          this.groundB = new Float32Array(gb);
+        }
+
+        snowfall(t, chars, ink, glow) {
+          const pad = PAD_TOP * COLS;
+          for (let i = 0; i < this.groundY.length; i++) {
+            const ci = pad + this.groundY[i] * COLS + this.groundX[i];
+            chars[ci] = 46;
+            const c3 = ci * 3;
+            ink[c3] = this.groundR[i];
+            ink[c3 + 1] = this.groundG[i];
+            ink[c3 + 2] = this.groundB[i];
+          }
+          for (let i = 0; i < CONFIG.snowCount; i++) {
+            const ph = TAU * this.phase[i];
+            const wind = Math.sin(1.1 * t + ph);
+            const x = Math.floor(modPos(COLS * this.x[i] + wind * 1.7 + t * 0.68, COLS));
+            const y = Math.floor(modPos(ROWS * this.y[i] + t * (1.1 + 4 * this.speed[i]), ROWS));
+            const pulse = 0.76 + 0.24 * Math.sin(2 * t + ph);
+            const shade = (0.32 + 0.64 * this.speed[i]) * pulse;
+            const ci = pad + y * COLS + x;
+            chars[ci] = this.symbol[i];
+            const c3 = ci * 3;
+            ink[c3] = shade * 222;
+            ink[c3 + 1] = shade * 237;
+            ink[c3 + 2] = shade * 255;
+            glow[c3] = shade * 12;
+            glow[c3 + 1] = shade * 17;
+            glow[c3 + 2] = shade * 23;
+          }
+        }
+      }
+
+      // =========================================================================
+      // 7. LỚP Pine (CÂY THÔNG ASCII 3D, ĐÈN XOẮN ỐC, QUẢ CHÂU, NGÔI SAO)
+      // =========================================================================
+      class Pine {
+        constructor(rng) {
+          const hStart = 12, hStop = 55.1, hStep = 0.48;
+          const aCount = 360;
+          const hVals = [];
+          for (let hv = hStart; hv < hStop - 1e-9; hv += hStep) hVals.push(hv);
+
+          const total = hVals.length * aCount;
+          this.x = new Float32Array(total);
+          this.z = new Float32Array(total);
+          this.y = new Float32Array(total);
+          this.born = new Float32Array(total);
+          this.letters = new Uint8Array(total);
+          this.tint = new Float32Array(total);
+          this.theta = new Float32Array(total);
+
+          const xp = [12, 19, 23, 25, 32, 34, 42, 44, 52, 55];
+          const fp = [2, 7, 11, 9, 17, 15, 25, 22, 32, 30];
+          const leafChars = 'vxVxXvVxW%&*+';
+
+          let idx = 0;
+          for (let hi = 0; hi < hVals.length; hi++) {
+            const h = hVals[hi];
+            const radius = interp(h, xp, fp);
+            const yShift = 1.8 * ((h / 55) ** 4);
+            for (let ai = 0; ai < aCount; ai++) {
+              const a = (TAU * ai) / (aCount - 1);
+              let r = radius * (1 + 0.056 * Math.cos(8 * a + h * 0.18) + 0.034 * Math.sin(13 * a - h * 0.14));
+              r += 0.47 * Math.cos(17 * a + h * 0.4) + rng.normal(0, 0.23);
+              this.x[idx] = r * Math.sin(a);
+              this.z[idx] = r * Math.cos(a);
+              this.y[idx] = h + (0.41 * Math.sin(9 * a + h * 0.25) + 0.33 * Math.cos(4 * a)) * (h / 50) - yShift;
+              this.born[idx] = 1.48 + (55 - h) * 0.104 + 0.10 * Math.sin(5 * a + h * 0.17);
+              this.letters[idx] = rng.choiceChar(leafChars);
+              this.tint[idx] = rng.uniform(0.48, 1.12) * (0.88 + 0.12 * Math.cos(8 * a + h * 0.18));
+              this.theta[idx] = a;
+              idx++;
+            }
+          }
+          this.count = total;
+
+          this.depth = new Float32Array(ROWS * COLS);
+          this.winnerId = new Int32Array(ROWS * COLS);
+
+          const wCount = 670;
+          this.wire = new Float32Array(wCount);
+          this.wy = new Float32Array(wCount);
+          this.wr = new Float32Array(wCount);
+          this.lag = new Float32Array(wCount);
+          this.lightBirth = new Float32Array(wCount);
+          this.bulbMask = new Uint8Array(wCount);
+          for (let i = 0; i < wCount; i++) {
+            const ang = (4.15 * TAU * i) / (wCount - 1);
+            const wy = 51 - (8.55 * ang) / TAU + 0.68 * Math.sin(3 * ang);
+            this.wire[i] = ang;
+            this.wy[i] = wy;
+            this.wr[i] = (wy - 10) * 0.73 + 1.1;
+            this.lag[i] = rng.random() * TAU;
+            this.lightBirth[i] = (5.35 + 0.135 * ang) / TREE_SPEED;
+            this.bulbMask[i] = i % 7 === 0 ? 1 : 0;
+          }
+
+          this.ornamentColors = [
+            [255, 37, 75],
+            [255, 191, 55],
+            [205, 235, 255],
+            [255, 87, 99],
+          ];
+          this.baubles = [];
+          const layers = [[18, 4], [24, 6], [30, 8], [36, 10], [42, 12], [49, 14]];
+          for (const [row, count] of layers) {
+            for (let j = 0; j < count; j++) {
+              const a = TAU * (j / count + row * 0.057);
+              const y = row + rng.uniform(-1.45, 1.45);
+              const r = 0.74 * (y - 10) + 0.35;
+              const which = rng.choiceWeighted([0.49, 0.21, 0.19, 0.11]);
+              this.baubles.push({ a, r, y, which });
+            }
+          }
+
+          this.star = [
+            '      *      ',
+            '     ***     ',
+            '    **#**    ',
+            '*****###*****',
+            ' **##@@@##** ',
+            '   *##@##*   ',
+            '  **#####**  ',
+            '  ***   ***  ',
+          ];
+        }
+
+        foliage(t, chars, ink, glow) {
+          const spin = CONFIG.rotation * t;
+          const cosS = Math.cos(spin);
+          const sinS = Math.sin(spin);
+          const depth = this.depth;
+          const winner = this.winnerId;
+          depth.fill(-Infinity);
+          winner.fill(-1);
+
+          for (let i = 0; i < this.count; i++) {
+            const px = this.x[i];
+            const pz = this.z[i];
+            const z = pz * cosS - px * sinS;
+            if (z <= -1) continue;
+            const born = (this.born[i] - 0.031 * z) / TREE_SPEED;
+            if (t < born) continue;
+
+            const x = px * cosS + pz * sinS;
+            const row = rint(this.y[i] + 0.107 * z);
+            const col = CENTER + rint(x);
+            if (row < 0 || row >= ROWS || col < 0 || col >= COLS) continue;
+
+            const cell = row * COLS + col;
+            if (z >= depth[cell]) {
+              depth[cell] = z;
+              winner[cell] = i;
+            }
+          }
+
+          const pad = PAD_TOP * COLS;
+          for (let cell = 0; cell < ROWS * COLS; cell++) {
+            const id = winner[cell];
+            if (id === -1) continue;
+            const z = depth[cell];
+            const born = (this.born[id] - 0.031 * z) / TREE_SPEED;
+            const age = t - born;
+            const light = Math.cos(this.theta[id] + spin + 0.54);
+            const shade = (0.51 + 0.58 * light) * this.tint[id];
+            const fresh = 1 - smooth(age / 0.52);
+
+            let cr = shade * 63 + 3;
+            let cg = shade * 201 + 21;
+            let cb = shade * 109 + 12;
+            cr += (WHITE[0] - cr) * fresh;
+            cg += (WHITE[1] - cg) * fresh;
+            cb += (WHITE[2] - cb) * fresh;
+
+            const ci = pad + cell;
+            chars[ci] = fresh > 0.45 ? 35 : this.letters[id];
+            const c3 = ci * 3;
+            ink[c3] = cr;
+            ink[c3 + 1] = cg;
+            ink[c3 + 2] = cb;
+            const gmul = 0.067 + 0.23 * fresh;
+            glow[c3] = cr * gmul;
+            glow[c3 + 1] = cg * gmul;
+            glow[c3 + 2] = cb * gmul;
+          }
+          return depth;
+        }
+
+        lights(t, depth, chars, ink, glow) {
+          const spin = CONFIG.rotation * t;
+          const pad = PAD_TOP * COLS;
+          for (let pass = 0; pass < 2; pass++) {
+            for (let i = 0; i < this.wire.length; i++) {
+              const lit = this.bulbMask[i];
+              if (lit !== pass) continue;
+              if (t < this.lightBirth[i]) continue;
+              const a = this.wire[i] + spin;
+              const z = this.wr[i] * Math.cos(a);
+              if (z <= -1) continue;
+              const x = CENTER + rint(this.wr[i] * Math.sin(a));
+              const y = rint(this.wy[i] + 0.107 * z);
+              if (y < 0 || y >= ROWS || x < 0 || x >= COLS) continue;
+              const cell = y * COLS + x;
+              if (z < depth[cell] - 3.2) continue;
+
+              const p = Math.pow(0.5 + 0.5 * Math.cos(4.2 * t + this.lag[i]), 3);
+              const ci = pad + cell;
+              chars[ci] = lit ? (p > 0.52 ? 64 : 111) : (i % 3 ? 43 : 42);
+              const tone = lit * 0.38 + 0.61 + 0.28 * p;
+              const halo = 0.13 + lit * (0.26 + p * 1.46);
+              const c3 = ci * 3;
+              ink[c3] = tone * 255;
+              ink[c3 + 1] = tone * 232;
+              ink[c3 + 2] = tone * 159;
+              glow[c3] = halo * 255;
+              glow[c3 + 1] = halo * 189;
+              glow[c3 + 2] = halo * 89;
+            }
+          }
+        }
+
+        ornaments(t, depth, chars, ink, glow) {
+          const spin = CONFIG.rotation * t;
+          const pad = PAD_TOP * COLS;
+          for (let i = 0; i < this.baubles.length; i++) {
+            const b = this.baubles[i];
+            const born = (8.35 + (51 - b.y) * 0.077) / TREE_SPEED;
+            if (t < born) continue;
+            const a = b.a + spin;
+            const z = b.r * Math.cos(a);
+            if (z < -1) continue;
+            const x = CENTER + Math.round(b.r * Math.sin(a));
+            const y = Math.round(b.y + 0.107 * z);
+            if (y < 0 || y >= ROWS || x < 0 || x >= COLS) continue;
+            if (depth[y * COLS + x] > z + 1.8) continue;
+
+            const c = this.ornamentColors[b.which];
+            const shine = 0.83 + 0.16 * Math.cos(i + 2 * t);
+            const offsets = b.y < 30 ? ORNAMENT_SMALL : ORNAMENT_LARGE;
+            for (let oi = 0; oi < offsets.length; oi++) {
+              const dy = offsets[oi][0];
+              const dx = offsets[oi][1];
+              const ty = y + dy;
+              const tx = x + dx;
+              if (ty < 0 || ty >= ROWS || tx < 0 || tx >= COLS) continue;
+              const s = shine - 0.10 * (dy + dx);
+              const br = dy === -1 && dx === 0 ? 0.57 : 0;
+              const br0 = c[0] * s, br1 = c[1] * s, br2 = c[2] * s;
+              const ci = pad + ty * COLS + tx;
+              chars[ci] = dy <= 0 ? 64 : 79;
+              const c3 = ci * 3;
+              ink[c3] = br0 + br * (WHITE[0] - br0);
+              ink[c3 + 1] = br1 + br * (WHITE[1] - br1);
+              ink[c3 + 2] = br2 + br * (WHITE[2] - br2);
+              glow[c3] = br0 * 0.24;
+              glow[c3 + 1] = br1 * 0.24;
+              glow[c3 + 2] = br2 * 0.24;
+            }
+          }
+        }
+      }
+
+      // =========================================================================
+      // 8. LỚP Bunny (THỎ PIXEL DỄ THƯƠNG NHẢY MÚA & THẢ TIM)
+      // =========================================================================
+      class Bunny {
+        constructor(style, scale, flip, palette) {
+          this.style = style;
+          this.scale = scale;
+          this.flip = flip;
+          this.palette = palette;
+          this.poses = new Map();
+
+          const hp = new PixelCanvas(9, 8);
+          const widths = [2, 4, 9, 9, 7, 5, 3, 1];
+          for (let y = 0; y < widths.length; y++) {
+            const w = widths[y];
+            if (y < 2) {
+              for (const x of [2, 7]) {
+                hp.line([x - (w >> 1), y, x + (w >> 1) - 1, y], '#ff799a');
+              }
+            } else {
+              hp.line([4 - (w >> 1), y, 4 + (w >> 1), y], '#ff466b');
+            }
+          }
+          hp.point([2, 1], 'white');
+          hp.point([1, 2], '#ffd0d9');
+          this.heartRaw = hp;
+          this.heartScaled = {
+            1: hp.toScaledSprite(1),
+            2: hp.toScaledSprite(2),
+          };
+        }
+
+        pose(blink, ears, rise, floating) {
+          const key = `${blink ? 1 : 0},${ears},${rise},${floating ? 1 : 0}`;
+          if (this.poses.has(key)) return this.poses.get(key);
+
+          const pen = new PixelCanvas(48, 60);
+          const edge = '#24213b';
+          const [fur, shadow, red, ruby, trim] = this.palette;
+          const rose = '#ff91a5', pink = '#ffb6bf', gold = '#ffce50';
+          const oval = (x, y, rx, ry, fill, line = edge) =>
+            pen.ellipse([x - rx, y - ry, x + rx, y + ry], fill, line);
+
+          oval(36, 48, 4, 4, shadow);
+          oval(36, 47, 3, 3, fur, null);
+          oval(24, 46, 11, 10, shadow);
+          oval(22, 46, 9, 9, fur, null);
+          for (const x of [17, 30]) {
+            const y = 54 + (floating ? 1 : 0);
+            oval(x, y, 5, 3, shadow);
+            oval(x, y - 1, 4, 2, fur, null);
+            pen.line([x - 2, y + 1, x, y + 1], pink);
+          }
+
+          pen.polygon([[29, 40], [39, 43], [37, 48], [29, 45]], red, edge);
+          pen.line([35, 43, 34, 46], gold);
+          pen.roundedRect([12, 36, 34, 42], 3, ruby, edge);
+          pen.roundedRect([13, 37, 33, 40], 2, red);
+          oval(21, 42, 2, 2, gold, ruby);
+          pen.point([20, 41], fur);
+          for (const x of [16, 29]) {
+            if (floating) {
+              oval(x + (x < 20 ? -6 : 6), 41, 3, 4, fur);
+            } else {
+              oval(x, 46, 3, 3, fur);
+            }
+          }
+
+          const h = rise;
+          for (const sign of [-1, 1]) {
+            const x = 22 + sign * 6;
+            const lean = sign * (4 + ears);
+            const y = h + (sign === 1 ? 1 : 0);
+            const passes = [[4, edge, 0], [3, fur, 1], [1, pink, 4]];
+            for (const [width, color, inset] of passes) {
+              for (let j = inset; j < 20; j++) {
+                const cx = x + Math.round(lean * (1 - j / 20));
+                const w = width > 1 ? width - Math.max(0, 2 - (j - inset)) : width;
+                pen.line([cx - w, y + j, cx + w, y + j], color);
+              }
+            }
+          }
+
+          let y = 29 + h;
+          oval(22, y, 14, 11, shadow);
+          oval(21, y - 1, 12, 10, fur, null);
+          for (const x of [15, 26]) {
+            if (blink) {
+              pen.line([x - 1, y + 1, x + 1, y + 1], edge);
+            } else {
+              oval(x, y, 1, 2, edge);
+              pen.point([x, y - 1], 'white');
+            }
+          }
+          for (const x of [12, 29]) {
+            oval(x, y + 3, 2, 1, rose, null);
+            pen.point([x - 1, y + 3], pink);
+          }
+          pen.line([19, y + 1, 21, y + 1], '#c45369');
+          pen.point([20, y + 2], '#c45369');
+          pen.line([[18, y + 3], [19, y + 4], [20, y + 3], [21, y + 4], [22, y + 3]], edge);
+
+          y = 19 + h;
+          if (this.style === 'santa') {
+            pen.polygon([
+              [14, y], [19, y - 7], [26, y - 10], [33, y - 9],
+              [38, y - 4], [40, y + 1], [33, y], [33, y + 3],
+            ], ruby, edge);
+            pen.polygon([
+              [16, y], [21, y - 7], [27, y - 9], [33, y - 8],
+              [36, y - 5], [30, y - 6], [32, y + 1],
+            ], red);
+            pen.line([20, y - 4, 24, y - 7], trim);
+            pen.roundedRect([11, y - 2, 35, y + 3], 2, shadow, edge);
+            pen.roundedRect([12, y - 1, 34, y + 1], 1, fur);
+            oval(39, y + 1, 3, 3, shadow);
+            oval(38, y, 2, 2, fur, null);
+          } else if (this.style === 'bow') {
+            for (const sign of [-1, 1]) {
+              oval(28 + sign * 4, 16 + h, 4, 4, red);
+              pen.line([28 + sign * 3, 15 + h, 28 + sign * 5, 14 + h], trim);
+            }
+            oval(28, 16 + h, 2, 2, gold);
+          } else if (this.style === 'winter') {
+            pen.arc([7, 14 + h, 37, 39 + h], 180, 359, edge, 3);
+            pen.arc([8, 15 + h, 36, 38 + h], 180, 359, red, 2);
+            for (const x of [8, 36]) {
+              oval(x, 28 + h, 4, 5, ruby);
+              oval(x, 27 + h, 3, 4, red, null);
+              pen.line([x - 1, 25 + h, x, 25 + h], trim);
+            }
+          }
+
+          const sprite = pen.toScaledSprite(this.scale, this.flip);
+          this.poses.set(key, sprite);
+          return sprite;
+        }
+
+        draw(sceneCtx, t, index, x, ground) {
+          const age = t - BUNNY_START[index];
+          if (age <= 0) return;
+          const phase = index * 0.31;
+          let lift = 0;
+
+          const hops = [
+            [14.35 + index * 0.52, 26],
+            [16.55, 29],
+            [18.60 + phase * 0.65, 17],
+          ];
+          for (const [start, high] of hops) {
+            const u = (t - start) / (0.48 + 0.042 * this.scale);
+            if (u > 0 && u < 1) lift = 3 * high * u * (1 - u);
+          }
+          if (t >= 21.8 + phase) {
+            const u = modPos(t - 21.8 - phase, 4.3) / 0.56;
+            if (u < 1) lift = 76 * u * (1 - u);
+          }
+
+          const blink = modPos(t + phase * 2, 3.1 + 0.08 * index) < 0.14;
+          const ears = (lift > 10 ? 1 : 0) + (modPos(t + phase, 3.7) < 0.25 ? 1 : 0);
+          const rise = Math.cos(3 * t + index) > 0.3 && lift === 0 ? 1 : 0;
+
+          const sprite = age < BUNNY_DURATION
+            ? this.pose(false, 0, 0, false)
+            : this.pose(blink, ears, rise, lift > 4);
+
+          const w = 16 * this.scale - Math.round(lift * 0.33);
+          const left = x - 24 * this.scale;
+          const top = ground - 58 * this.scale - Math.round(lift);
+          const shadow = [x - w, ground - 5, x + w, ground + 6];
+          frostReveal(sceneCtx, sprite, left, top, age, BUNNY_DURATION, shadow);
+
+          if (t >= 16.72) {
+            const u = modPos(t - 16.72 - 0.11 * index, 4.3);
+            if (u < 1.95) {
+              const sc = 1 + Math.min(1, Math.floor(9 * u));
+              const hSprite = this.heartScaled[sc];
+              const alpha = u > 1.4 ? Math.max(0, (1.95 - u) / 0.55) : 1;
+              const px = x - 4 * sc + Math.round(5 * Math.sin(4 * u + index));
+              const py = ground - 58 * this.scale - 23 - Math.round(8 * u);
+              sceneCtx.save();
+              sceneCtx.globalAlpha = alpha;
+              sceneCtx.drawImage(hSprite.canvas, px, py);
+              sceneCtx.restore();
+            }
+          }
+        }
+      }
+
+      // =========================================================================
+      // 9. LỚP Santa (ÔNG GIÀ NOEL VẪY TAY CHÀO)
+      // =========================================================================
+      class Santa {
+        constructor() {
+          this.frames = new Map();
+        }
+
+        pose(wave, blink, bob) {
+          const key = `${wave},${blink ? 1 : 0},${bob}`;
+          if (this.frames.has(key)) return this.frames.get(key);
+
+          const d = new PixelCanvas(68, 74);
+          const dark = '#221d38', red = '#fb3046', wine = '#ac1738';
+          const cream = '#fffdf1', ice = '#c9dbef', gold = '#ffd05a', skin = '#ffc495';
+          const oval = (x, y, rx, ry, color, border = dark) =>
+            d.ellipse([x - rx, y - ry, x + rx, y + ry], color, border);
+          const box = (x, y, w, h, color, r = 2, border = dark) =>
+            d.roundedRect([x, y, x + w - 1, y + h - 1], r, color, border);
+
+          oval(53, 51, 12, 14, '#b9693f');
+          d.polygon([[48, 40], [49, 33], [60, 35], [56, 42]], '#d08b4a', dark);
+          box(47, 38, 11, 4, gold);
+          for (const x of [23, 39]) {
+            box(x, 59, 11, 10, wine);
+            box(x - 2, 65, 15, 7, dark);
+            box(x, 66, 9, 2, '#68526b', 1, null);
+          }
+
+          let y = 37 + bob;
+          box(19, y, 33, 28, wine, 8);
+          box(21, y + 1, 27, 25, red, 7, null);
+          box(19, y + 23, 33, 5, cream);
+          box(20, y + 15, 31, 6, dark, 1);
+          box(30, y + 14, 10, 8, gold, 1);
+          box(33, y + 16, 4, 4, dark, 0);
+          oval(51, y + 10, 5, 8, wine);
+          oval(51, y + 15, 5, 4, cream);
+          oval(51, y + 18, 4, 4, '#178d77');
+
+          const x0 = 23, y0 = y + 9;
+          const x1 = 11 + wave, y1 = y - 2 + Math.floor(Math.abs(wave) / 2);
+          d.line([x0, y0, x1, y1], dark, 11);
+          d.line([x0, y0, x1, y1], red, 9);
+          oval(x1 + 1, y1 + 1, 5, 4, cream);
+          oval(x1 - 1, y1 - 4, 5, 6, '#178d77');
+          oval(x1 + 3, y1 - 3, 2, 3, '#21b391', null);
+          d.line([x1 - 3, y1 - 7, x1 - 1, y1 - 8], '#6be2ba');
+
+          y = 29 + bob;
+          oval(35, y + 3, 17, 16, ice);
+          oval(34, y + 4, 15, 15, cream, null);
+          oval(34, y - 2, 14, 11, skin);
+          for (const x of [25, 42]) oval(x, y + 2, 3, 2, '#ff8f83', null);
+          for (const x of [28, 39]) {
+            box(x - 3, y - 5, 6, 2, cream, 1, null);
+            if (blink) {
+              d.line([x - 1, y, x + 1, y], dark);
+            } else {
+              oval(x, y - 1, 1, 2, dark);
+              d.point([x, y - 2], 'white');
+            }
+          }
+          oval(34, y + 8, 4, 3, wine);
+          d.line([32, y + 9, 36, y + 9], '#ff8086');
+          for (const x of [28, 40]) oval(x, y + 6, 6, 3, cream, ice);
+          oval(34, y + 3, 3, 2, '#f48870', '#cf5250');
+          d.point([33, y + 2], cream);
+
+          y = 17 + bob;
+          d.polygon([
+            [18, y + 1], [22, y - 8], [30, y - 14], [40, y - 15],
+            [50, y - 11], [56, y - 1], [50, y + 1], [44, y - 4], [49, y + 2],
+          ], wine, dark);
+          d.polygon([
+            [20, y], [24, y - 8], [31, y - 13], [40, y - 14],
+            [49, y - 10], [51, y - 6], [43, y - 9], [42, y - 4], [45, y + 1],
+          ], red);
+          d.line([25, y - 7, 31, y - 11], '#ff9892', 2);
+          box(16, y - 2, 36, 8, ice, 3);
+          box(17, y - 1, 34, 5, cream, 2, null);
+          oval(55, y + 1, 4, 4, ice);
+          oval(54, y, 3, 3, cream, null);
+
+          const sprite = d.toScaledSprite(2, false);
+          this.frames.set(key, sprite);
+          return sprite;
+        }
+
+        draw(sceneCtx, t) {
+          const age = t - SANTA_START;
+          if (age <= 0) return;
+          const motion = Math.max(0, age - SANTA_DURATION);
+          const amplitude = 0.62 + 0.38 * Math.cos(1.4 * motion);
+          const wave = Math.round(3 * Math.sin(6 * motion) * amplitude);
+          const blink = modPos(motion + 1.8, 3.84) < 0.15;
+          const bob = Math.sin(motion * 3.4) > 0 ? 1 : 0;
+          const sprite = this.pose(wave, blink, bob);
+          frostReveal(sceneCtx, sprite, 561, 711, age, SANTA_DURATION, [582, 847, 683, 861]);
+        }
+      }
+
+      // =========================================================================
+      // 10. LỚP Postcard (CHỮ MERRY CHRISTMAS, 3 HỘP QUÀ, 3 THỎ, SANTA)
+      // =========================================================================
+      class Postcard {
+        constructor() {
+          this.letters = {
+            M: [17, 27, 21, 21, 17, 17, 17], E: [31, 16, 16, 30, 16, 16, 31],
+            R: [30, 17, 17, 30, 20, 18, 17], Y: [17, 17, 10, 4, 4, 4, 4],
+            C: [14, 17, 16, 16, 16, 17, 14], H: [17, 17, 17, 31, 17, 17, 17],
+            I: [31, 4, 4, 4, 4, 4, 31],     S: [15, 16, 16, 14, 1, 1, 30],
+            T: [31, 4, 4, 4, 4, 4, 4],       A: [14, 17, 17, 31, 17, 17, 17],
+          };
+          const greeting = 'MERRY CHRISTMAS';
+          const palette = ['#fff0a6', '#ffe078', '#ffc04f', '#ff9a3d', '#f45b36', '#df3038', '#b81735'];
+          this.title = [];
+          let cursor = 0;
+
+          for (const ch of greeting) {
+            if (ch === ' ') {
+              cursor += 25;
+              continue;
+            }
+            const tile = new PixelCanvas(40, 54);
+            for (const offset of [6, 3, 0]) {
+              const rows = this.letters[ch];
+              for (let y = 0; y < 7; y++) {
+                const bits = rows[y];
+                for (let x = 0; x < 5; x++) {
+                  if (bits & (16 >> x)) {
+                    const a = 2 + x * 6;
+                    const b = 2 + y * 6 + offset;
+                    const col = offset === 6 ? '#713022' : offset === 3 ? '#a94727' : palette[y];
+                    tile.rect([a, b, a + 5, b + 5], col);
+                  }
+                }
+              }
+            }
+            this.title.push({ offset: cursor, sprite: tile.toScaledSprite(1) });
+            cursor += 40;
+          }
+          this.margin = Math.floor((WIDTH - cursor + 10) / 2);
+
+          this.letterCanvas = document.createElement('canvas');
+          this.letterCanvas.width = 40;
+          this.letterCanvas.height = 54;
+          this.letterCtx = this.letterCanvas.getContext('2d');
+
+          this.santa = new Santa();
+          const snow = '#fffdf2', blue = '#c6d8ee';
+          const cream = '#ffe3bf', tan = '#dfab88';
+          const pink = '#ffeaf1', rose = '#e9c4dc';
+          this.friends = [
+            { bunny: new Bunny('santa', 2, true, [snow, blue, '#f02746', '#a31236', '#ff8790']), x: 74, y: 843 },
+            { bunny: new Bunny('winter', 2, true, [cream, tan, '#18b893', '#087969', '#9cf9cf']), x: 177, y: 863 },
+            { bunny: new Bunny('bow', 2, false, [pink, rose, '#fc467e', '#b11c58', '#ffbacf']), x: 510, y: 863 },
+          ];
+
+          this.presents = [
+            [335, 853, 56, '#fa3857', '#a01c42', '#ffdb6c'],
+            [285, 864, 37, '#ffcd68', '#dc7f42', '#ff4264'],
+            [394, 859, 48, '#21b48b', '#107575', '#ffefae'],
+          ].map(([x, y, n, c, shade, ribbon]) => {
+            const tile = new PixelCanvas(72, 72);
+            Postcard.drawGift(tile, 36, 68, n, c, shade, ribbon);
+            return { sprite: tile.toScaledSprite(1), x, y, n };
+          });
+        }
+
+        static drawGift(d, x, bottom, size, color, shade, ribbon) {
+          const a = x - Math.floor(size / 2);
+          const y = bottom - size + 8;
+          const dark = '#201931';
+          d.rect([a, y, a + size, bottom], shade, dark, 3);
+          d.rect([a + 3, y + 4, a + size - 8, bottom - 6], color);
+          d.rect([a - 3, y - 3, a + size + 3, y + 10], color, dark, 3);
+          d.rect([x - 5, y, x + 5, bottom - 3], ribbon);
+          for (const s of [-1, 1]) {
+            const p = x + 9 * s;
+            d.rect([p - 7, y - 13, p + 7, y - 3], ribbon, dark, 2);
+            d.rect([p - 3, y - 9, p + 2, y - 7], shade);
+          }
+          d.rect([x - 4, y - 10, x + 4, y - 2], ribbon, dark, 2);
+        }
+
+        heading(sceneCtx, t) {
+          const elapsed = t - TITLE_START;
+          if (elapsed <= 0) return;
+
+          for (let i = 0; i < this.title.length; i++) {
+            const item = this.title[i];
+            const age = elapsed - i * 0.14 - (i >= 5 ? 0.21 : 0);
+            if (age <= 0) break;
+            const y = 14 + Math.round(2 * Math.sin(t * 2.4 - i * 0.42));
+            const px = this.margin + item.offset - 2;
+
+            if (age >= 0.78) {
+              sceneCtx.drawImage(item.sprite.canvas, px, y);
+            } else {
+              const img = this.letterCtx.createImageData(40, 54);
+              const out = img.data;
+              const src = item.sprite.data;
+              for (let yy = 0; yy < 54; yy++) {
+                const step = age - (50 - yy) * 0.009;
+                const str = smooth(step / 0.17);
+                const gleam = 1 - smooth(step / 0.29);
+                for (let xx = 0; xx < 40; xx++) {
+                  const idx = (yy * 40 + xx) * 4;
+                  const sa = src[idx + 3];
+                  if (sa === 0) continue;
+                  out[idx] = src[idx] + (255 - src[idx]) * gleam;
+                  out[idx + 1] = src[idx + 1] + (189 - src[idx + 1]) * gleam;
+                  out[idx + 2] = src[idx + 2] + (161 - src[idx + 2]) * gleam;
+                  out[idx + 3] = sa * str;
+                }
+              }
+              this.letterCtx.putImageData(img, 0, 0);
+              sceneCtx.drawImage(this.letterCanvas, px, y);
+            }
+          }
+
+          for (const [sx, delay] of [[33, 0], [687, 2.13]]) {
+            const f = smooth((elapsed - delay) / 0.45);
+            const n = Math.round(f * (10 + 4 * Math.sin(4 * t)));
+            if (n <= 0) continue;
+            sceneCtx.fillStyle = '#ffce6a';
+            for (let k = -n; k <= n; k++) {
+              const w = Math.round(f * 7 * ((1 - Math.abs(k) / n) ** 3));
+              sceneCtx.fillRect(sx - w, 39 + k, w * 2 + 1, 1);
+            }
+            sceneCtx.fillStyle = '#fffce2';
+            sceneCtx.fillRect(sx - 2, 37, 5, 5);
+          }
+        }
+
+        draw(sceneCtx, t) {
+          for (let i = 0; i < this.presents.length; i++) {
+            const p = this.presents[i];
+            const gIdx = PRESENT_TO_GIFT[i];
+            const age = t - GIFT_START[i];
+            const isHovered = giftState.hovered === gIdx && age >= 2.0;
+            const isOpened = giftState.opened[gIdx];
+            const lift = isHovered ? -5 : 0;
+            const half = Math.floor(p.n / 2);
+            const shade = [p.x - half, p.y - 3, p.x + half, p.y + 3];
+
+            if (age >= 2.2) {
+              const pulse = 0.5 + 0.5 * Math.sin(t * 3.0 + gIdx * 1.6);
+              const haloR = isHovered ? p.n * 0.92 : p.n * 0.68;
+              const haloAlpha = isHovered ? 0.42 : isOpened ? 0.12 : 0.16 + 0.12 * pulse;
+              const haloCol = gIdx === 0 ? '255, 207, 110' : gIdx === 1 ? '255, 108, 140' : '76, 214, 167';
+              sceneCtx.save();
+              sceneCtx.globalCompositeOperation = 'lighter';
+              const g = sceneCtx.createRadialGradient(p.x, p.y - p.n * 0.36 + lift, 4, p.x, p.y - p.n * 0.36 + lift, haloR);
+              g.addColorStop(0, `rgba(${haloCol}, ${haloAlpha})`);
+              g.addColorStop(1, `rgba(${haloCol}, 0)`);
+              sceneCtx.fillStyle = g;
+              sceneCtx.beginPath();
+              sceneCtx.arc(p.x, p.y - p.n * 0.36 + lift, haloR, 0, TAU);
+              sceneCtx.fill();
+              sceneCtx.restore();
+            }
+
+            frostReveal(sceneCtx, p.sprite, p.x - 36, p.y - 68 + lift, age, 2.4, shade);
+
+            if (age >= 2.5 && !isOpened) {
+              const bob = Math.sin(t * 3.6 + gIdx * 1.9) * 2.5;
+              const sy = p.y - p.n - 8 + lift + bob;
+              const sAlpha = 0.55 + 0.45 * Math.sin(t * 4.2 + gIdx * 1.4);
+              sceneCtx.save();
+              sceneCtx.globalAlpha = sAlpha;
+              sceneCtx.fillStyle = '#fff3d1';
+              sceneCtx.font = 'bold 12px "JetBrains Mono", monospace';
+              sceneCtx.textAlign = 'center';
+              sceneCtx.textBaseline = 'middle';
+              sceneCtx.fillText('✦', p.x, sy);
+              sceneCtx.restore();
+            }
+          }
+          this.heading(sceneCtx, t);
+          this.santa.draw(sceneCtx, t);
+          for (let i = 0; i < this.friends.length; i++) {
+            const f = this.friends[i];
+            f.bunny.draw(sceneCtx, t, i, f.x, f.y);
+          }
+        }
+      }
+
+      // =========================================================================
+      // 11. BỘ VẼ & NHÚNG 3 HÌNH HELLO KITTY DẠNG ASCII VÀO BÊN TRONG CÂY THÔNG
+      // =========================================================================
+      function traceRoundedStar(ctx, cx, cy, outerR, innerR, pts, rot, roundFactor = 0.42) {
+        const verts = [];
+        for (let i = 0; i < pts * 2; i++) {
+          const r = i % 2 === 0 ? outerR : innerR;
+          const a = rot + (i * Math.PI) / pts;
+          verts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+        }
+        ctx.beginPath();
+        for (let i = 0; i < verts.length; i++) {
+          const p0 = verts[(i - 1 + verts.length) % verts.length];
+          const p1 = verts[i];
+          const p2 = verts[(i + 1) % verts.length];
+          const sx = p1[0] + (p0[0] - p1[0]) * roundFactor;
+          const sy = p1[1] + (p0[1] - p1[1]) * roundFactor;
+          const ex = p1[0] + (p2[0] - p1[0]) * roundFactor;
+          const ey = p1[1] + (p2[1] - p1[1]) * roundFactor;
+          if (i === 0) ctx.moveTo(sx, sy);
+          else ctx.lineTo(sx, sy);
+          ctx.quadraticCurveTo(p1[0], p1[1], ex, ey);
+        }
+        ctx.closePath();
+      }
+
+      function traceHeart(ctx, cx, cy, size) {
+        ctx.beginPath();
+        ctx.moveTo(cx, cy + size * 0.48);
+        ctx.bezierCurveTo(cx - size * 0.62, cy + size * 0.08, cx - size * 0.68, cy - size * 0.56, cx, cy - size * 0.22);
+        ctx.bezierCurveTo(cx + size * 0.68, cy - size * 0.56, cx + size * 0.62, cy + size * 0.08, cx, cy + size * 0.48);
+        ctx.closePath();
+      }
+
+      function drawClassicBow(ctx, cx, cy, scale, rot, fill, stroke, lineW, withDots = false) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(rot);
+        ctx.scale(scale, scale);
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+
+        const drawLobe = (sign) => {
+          ctx.beginPath();
+          ctx.moveTo(sign * 10, -8);
+          ctx.bezierCurveTo(sign * 46, -42, sign * 64, 8, sign * 48, 28);
+          ctx.bezierCurveTo(sign * 34, 42, sign * 14, 24, sign * 10, 12);
+          ctx.closePath();
+          ctx.fillStyle = fill;
+          ctx.fill();
+          if (withDots) {
+            ctx.save();
+            ctx.clip();
+            ctx.fillStyle = '#fff5f8';
+            for (const [dx, dy, r] of [[24, -12, 5.5], [40, 2, 6], [28, 18, 5], [16, 4, 4.2]]) {
+              ctx.beginPath();
+              ctx.arc(sign * dx, dy, r, 0, TAU);
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+          if (stroke) {
+            ctx.strokeStyle = stroke;
+            ctx.lineWidth = lineW;
+            ctx.stroke();
+          }
+        };
+
+        drawLobe(-1);
+        drawLobe(1);
+
+        ctx.beginPath();
+        ctx.ellipse(0, 2, 16, 15, 0, 0, TAU);
+        ctx.fillStyle = fill;
+        ctx.fill();
+        if (withDots) {
+          ctx.fillStyle = '#fff5f8';
+          ctx.beginPath();
+          ctx.arc(4, -3, 4.8, 0, TAU);
+          ctx.fill();
+        }
+        if (stroke) {
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = lineW;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      class KittyAsciiEngine {
+        constructor(masks) {
+          this.masks = masks;
+          this.artSize = 360;
+          this.artCanvas = document.createElement('canvas');
+          this.artCanvas.width = this.artSize;
+          this.artCanvas.height = this.artSize;
+          this.artCtx = this.artCanvas.getContext('2d');
+
+          this.embedCanvas = document.createElement('canvas');
+          this.embedCtx = this.embedCanvas.getContext('2d', { willReadFrequently: true });
+          this.embedGlowCanvas = document.createElement('canvas');
+          this.embedGlowCtx = this.embedGlowCanvas.getContext('2d');
+          this.embedFgCanvas = document.createElement('canvas');
+          this.embedFgCtx = this.embedFgCanvas.getContext('2d');
+          this.embedBlurKernel = makeGaussianKernel(1.1);
+
+          // Vị trí 3 Hello Kitty bên trong cây thông (Star trên đỉnh, Heart trái, Glasses phải)
+          this.treeKitties = [
+            { key: 'star',    col: 40, row: 8,  cols: 24, rows: 15, start: 2.8, crop: [30, 40, 300, 300] },
+            { key: 'heart',   col: 24, row: 33, cols: 26, rows: 16, start: 1.4, crop: [66, 76, 232, 232] },
+            { key: 'glasses', col: 54, row: 33, cols: 26, rows: 16, start: 2.1, crop: [18, 26, 326, 326] },
+          ];
+          this.embedCache = this.treeKitties.map((slot) => {
+            const cellCount = slot.cols * slot.rows;
+            return {
+              lum: new Float32Array(cellCount),
+              glowRaw: new Float32Array(cellCount * 3),
+              glowTmp: new Float32Array(cellCount * 3),
+              glowOut: new Float32Array(cellCount * 3),
+              glowImg: this.embedGlowCtx.createImageData(slot.cols, slot.rows),
+              fgImg: this.embedFgCtx.createImageData(slot.cols * CW, slot.rows * CH),
+            };
+          });
+        }
+
+        drawStarKitty(ctx, t, isGlow) {
+          const S = this.artSize;
+          ctx.clearRect(0, 0, S, S);
+          const bob = Math.sin(t * 2.1) * 5;
+          const blink = modPos(t, 3.4) < 0.14;
+          ctx.save();
+          ctx.translate(0, bob);
+
+          ctx.save();
+          ctx.shadowColor = isGlow ? '#ff9fc7' : '#ffbed8';
+          ctx.shadowBlur = isGlow ? 16 : 22;
+          traceRoundedStar(ctx, 180, 192, 146, 102, 5, -Math.PI / 2 + 0.03, 0.44);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.restore();
+
+          for (const bx of [132, 224]) {
+            const bl = ctx.createRadialGradient(bx, 214, 4, bx, 214, 29);
+            bl.addColorStop(0, '#ffadc8');
+            bl.addColorStop(0.65, 'rgba(255, 190, 215, 0.55)');
+            bl.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            ctx.fillStyle = bl;
+            ctx.beginPath();
+            ctx.arc(bx, 214, 29, 0, TAU);
+            ctx.fill();
+          }
+
+          drawClassicBow(ctx, 228, 134, 0.88, 0.34 + Math.sin(t * 2.7) * 0.05, '#ff8eb6', null, 0, false);
+
+          ctx.fillStyle = isGlow ? '#140c10' : '#3d332f';
+          for (const ex of [143, 223]) {
+            ctx.beginPath();
+            if (blink) ctx.roundRect(ex - 11, 189, 22, 6, 3);
+            else ctx.ellipse(ex, 191, 11.5, 14.5, 0, 0, TAU);
+            ctx.fill();
+          }
+
+          ctx.fillStyle = '#ffe169';
+          ctx.beginPath();
+          ctx.ellipse(183, 206, 10.5, 7.5, 0, 0, TAU);
+          ctx.fill();
+
+          ctx.strokeStyle = isGlow ? '#1a0f14' : '#4a403a';
+          ctx.lineWidth = 7.5;
+          ctx.lineCap = 'round';
+          for (const [x1, y1, x2, y2] of [
+            [95, 185, 118, 190], [97, 207, 119, 203],
+            [247, 188, 270, 183], [247, 205, 268, 209],
+          ]) {
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        drawHeartKitty(ctx, t, isGlow) {
+          const S = this.artSize;
+          ctx.clearRect(0, 0, S, S);
+          const bob = Math.sin(t * 2.2) * 3.5;
+          const beat = 1 + 0.065 * Math.pow(Math.abs(Math.sin(t * 2.9)), 2);
+          const blink = modPos(t + 1.1, 3.6) < 0.14;
+          const lineCol = isGlow ? '#b69098' : '#9d8786';
+
+          ctx.save();
+          ctx.translate(0, bob);
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+
+          ctx.beginPath();
+          ctx.moveTo(92, 146);
+          ctx.quadraticCurveTo(84, 96, 128, 102);
+          ctx.quadraticCurveTo(180, 114, 224, 100);
+          ctx.quadraticCurveTo(268, 92, 268, 144);
+          ctx.bezierCurveTo(286, 182, 282, 226, 240, 240);
+          ctx.quadraticCurveTo(180, 254, 120, 240);
+          ctx.bezierCurveTo(78, 226, 74, 182, 92, 146);
+          ctx.closePath();
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.strokeStyle = lineCol;
+          ctx.lineWidth = 10.5;
+          ctx.stroke();
+
+          drawClassicBow(ctx, 232, 126, 0.92, 0.50, '#f8b2ca', lineCol, 10.5, false);
+
+          ctx.fillStyle = '#fab4cc';
+          for (const cx of [131, 227]) {
+            ctx.beginPath();
+            ctx.ellipse(cx, 193, 13.5, 8.5, 0, 0, TAU);
+            ctx.fill();
+          }
+
+          ctx.fillStyle = isGlow ? '#190e13' : '#6c5a57';
+          for (const ex of [146, 212]) {
+            ctx.beginPath();
+            if (blink) ctx.roundRect(ex - 8, 183, 16, 5, 2.5);
+            else ctx.ellipse(ex, 185, 7.5, 9, 0, 0, TAU);
+            ctx.fill();
+          }
+          ctx.fillStyle = '#f7adc4';
+          ctx.beginPath();
+          ctx.ellipse(179, 186, 6.5, 4.5, 0, 0, TAU);
+          ctx.fill();
+
+          ctx.strokeStyle = isGlow ? '#472a34' : '#a99795';
+          ctx.lineWidth = 5.5;
+          for (const [x1, y1, x2, y2] of [
+            [97, 190, 117, 192], [99, 205, 118, 200],
+            [241, 193, 261, 190], [240, 207, 260, 211],
+          ]) {
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+          }
+
+          ctx.save();
+          ctx.translate(180, 248);
+          ctx.scale(beat, beat);
+          traceHeart(ctx, 0, 0, 96);
+          ctx.fillStyle = '#ffc7dc';
+          ctx.fill();
+          ctx.strokeStyle = lineCol;
+          ctx.lineWidth = 10.5;
+          ctx.stroke();
+          ctx.restore();
+
+          for (const [px, py] of [[128, 236], [232, 234]]) {
+            ctx.beginPath();
+            ctx.arc(px, py, 21, 0, TAU);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+            ctx.strokeStyle = lineCol;
+            ctx.lineWidth = 10;
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        drawGlassesKitty(ctx, t, isGlow) {
+          const S = this.artSize;
+          ctx.clearRect(0, 0, S, S);
+          const bob = Math.sin(t * 2.4) * 3.5;
+          const blink = modPos(t + 0.6, 3.8) < 0.13;
+          const outline = isGlow ? '#c08ca1' : '#4d3338';
+
+          ctx.save();
+          ctx.translate(0, bob);
+          ctx.lineJoin = 'round';
+          ctx.lineCap = 'round';
+
+          const drawStickerBody = (strokeWhiteOnly) => {
+            if (strokeWhiteOnly) {
+              ctx.strokeStyle = '#ffffff';
+              ctx.lineWidth = 22;
+            }
+            for (const sx of [170, 206]) {
+              ctx.beginPath();
+              ctx.ellipse(sx, 306, 17, 13, 0, 0, TAU);
+              ctx.fillStyle = '#f57ba4';
+              if (strokeWhiteOnly) ctx.stroke();
+              else {
+                ctx.fill();
+                ctx.strokeStyle = outline;
+                ctx.lineWidth = 6.5;
+                ctx.stroke();
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 2.8;
+                ctx.beginPath();
+                ctx.moveTo(sx - 6, 300); ctx.lineTo(sx + 6, 307);
+                ctx.moveTo(sx + 6, 300); ctx.lineTo(sx - 6, 307);
+                ctx.stroke();
+              }
+            }
+
+            ctx.beginPath();
+            ctx.moveTo(148, 256);
+            ctx.lineTo(226, 256);
+            ctx.quadraticCurveTo(240, 286, 224, 294);
+            ctx.quadraticCurveTo(188, 306, 146, 294);
+            ctx.quadraticCurveTo(132, 286, 148, 256);
+            ctx.closePath();
+            if (strokeWhiteOnly) ctx.stroke();
+            else {
+              ctx.fillStyle = '#f9a3c0';
+              ctx.fill();
+              ctx.strokeStyle = outline;
+              ctx.lineWidth = 6.5;
+              ctx.stroke();
+              ctx.strokeStyle = '#fff3f7';
+              ctx.lineWidth = 4;
+              ctx.beginPath();
+              ctx.moveTo(145, 282);
+              ctx.quadraticCurveTo(186, 294, 228, 282);
+              ctx.stroke();
+            }
+
+            ctx.beginPath();
+            ctx.moveTo(50, 146);
+            ctx.quadraticCurveTo(38, 86, 86, 76);
+            ctx.quadraticCurveTo(126, 68, 152, 66);
+            ctx.quadraticCurveTo(220, 56, 270, 52);
+            ctx.quadraticCurveTo(318, 52, 322, 114);
+            ctx.bezierCurveTo(334, 178, 314, 232, 236, 256);
+            ctx.quadraticCurveTo(160, 278, 80, 240);
+            ctx.bezierCurveTo(32, 214, 34, 172, 50, 146);
+            ctx.closePath();
+            if (strokeWhiteOnly) {
+              ctx.stroke();
+              ctx.fillStyle = '#ffffff';
+              ctx.fill();
+            } else {
+              ctx.fillStyle = '#ffffff';
+              ctx.fill();
+              ctx.strokeStyle = outline;
+              ctx.lineWidth = 7.5;
+              ctx.stroke();
+            }
+          };
+
+          drawStickerBody(true);
+          drawStickerBody(false);
+
+          ctx.save();
+          ctx.translate(102, 108);
+          ctx.rotate(-0.18);
+          ctx.beginPath();
+          ctx.moveTo(-20, -6);
+          ctx.quadraticCurveTo(-22, 24, 0, 26);
+          ctx.quadraticCurveTo(22, 24, 20, -6);
+          ctx.closePath();
+          ctx.fillStyle = '#f87ba3';
+          ctx.fill();
+          ctx.strokeStyle = outline;
+          ctx.lineWidth = 5.5;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(-22, -6);
+          ctx.quadraticCurveTo(-8, -24, 0, -18);
+          ctx.quadraticCurveTo(8, -24, 22, -6);
+          ctx.quadraticCurveTo(8, 2, -22, -6);
+          ctx.closePath();
+          ctx.fillStyle = '#75bd5e';
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#fff3f7';
+          for (const [dx, dy] of [[-8, 6], [6, 5], [-2, 15], [10, 14]]) {
+            ctx.beginPath();
+            ctx.arc(dx, dy, 2.2, 0, TAU);
+            ctx.fill();
+          }
+          ctx.restore();
+
+          ctx.save();
+          ctx.translate(72, 142);
+          ctx.rotate(-0.22 + Math.sin(t * 3.1) * 0.08);
+          traceRoundedStar(ctx, 0, 0, 20, 10, 5, -Math.PI / 2, 0.25);
+          ctx.fillStyle = '#ffea73';
+          ctx.fill();
+          ctx.strokeStyle = outline;
+          ctx.lineWidth = 5;
+          ctx.stroke();
+          ctx.restore();
+
+          drawClassicBow(ctx, 258, 104, 1.32, 0.44, '#fa8eb5', outline, 6.5, true);
+
+          ctx.save();
+          ctx.translate(182, 212);
+          ctx.rotate(-0.10);
+
+          ctx.fillStyle = '#fac1d4';
+          ctx.strokeStyle = outline;
+          ctx.lineWidth = 7.5;
+          ctx.beginPath();
+          ctx.ellipse(-70, 6, 68, 42, 0.14, 0, TAU);
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.ellipse(68, 6, 66, 40, -0.14, 0, TAU);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#fac1d4';
+          ctx.fillRect(-14, -10, 28, 16);
+          ctx.beginPath();
+          ctx.moveTo(-16, -9); ctx.lineTo(16, -9);
+          ctx.moveTo(-16, 6); ctx.lineTo(16, 6);
+          ctx.stroke();
+
+          const drawLens = (cx, tilt, ex) => {
+            ctx.save();
+            ctx.translate(cx, 6);
+            ctx.rotate(tilt);
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 53, 30, 0, 0, TAU);
+            ctx.fillStyle = '#fffafb';
+            ctx.fill();
+            ctx.strokeStyle = outline;
+            ctx.lineWidth = 5.5;
+            ctx.stroke();
+
+            ctx.save();
+            ctx.clip();
+            const sheenX = ((t * 55) % 180) - 90;
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+            ctx.beginPath();
+            ctx.moveTo(sheenX - 18, -36);
+            ctx.lineTo(sheenX + 6, -36);
+            ctx.lineTo(sheenX - 24, 36);
+            ctx.lineTo(sheenX - 48, 36);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+
+            ctx.fillStyle = isGlow ? '#160b10' : '#432e31';
+            ctx.beginPath();
+            if (blink) ctx.roundRect(ex - 11, -3, 22, 6, 3);
+            else ctx.ellipse(ex, 2, 11.5, 13.5, 0, 0, TAU);
+            ctx.fill();
+            ctx.restore();
+          };
+          drawLens(-70, 0.14, 10);
+          drawLens(68, -0.14, -8);
+
+          ctx.fillStyle = '#ffe97d';
+          ctx.beginPath();
+          ctx.ellipse(0, 28, 10, 7, 0, 0, TAU);
+          ctx.fill();
+          ctx.restore();
+          ctx.restore();
+        }
+
+        renderEmbeddedKitties(sceneCtx, t, styleMode) {
+          const isGlow = styleMode === 'glow';
+          const ramp = isGlow ? ' .:-=+*oO#%@' : ' .,:;~=+*xX#@';
+          const rampMax = ramp.length - 1;
+
+          const starAge = t - this.treeKitties[0].start;
+          if (starAge > 0) {
+            const fade = smooth(starAge / 1.1);
+            const cx = (40 + 12) * CW;
+            const cy = (8 + 7.5) * CH - PAD_TOP;
+            sceneCtx.save();
+            sceneCtx.globalCompositeOperation = 'lighter';
+            sceneCtx.globalAlpha = fade * (0.45 + 0.14 * Math.sin(t * 2.8));
+            const crownGlow = sceneCtx.createRadialGradient(cx, cy, 12, cx, cy, 118);
+            crownGlow.addColorStop(0, '#ffe89a');
+            crownGlow.addColorStop(0.45, '#ff9ec8');
+            crownGlow.addColorStop(1, 'rgba(0,0,0,0)');
+            sceneCtx.fillStyle = crownGlow;
+            sceneCtx.beginPath();
+            sceneCtx.arc(cx, cy, 118, 0, TAU);
+            sceneCtx.fill();
+
+            sceneCtx.font = 'bold 13px "JetBrains Mono", monospace';
+            sceneCtx.textAlign = 'center';
+            sceneCtx.textBaseline = 'middle';
+            for (let i = 0; i < 8; i++) {
+              const ang = (i * TAU) / 8 + t * 0.25;
+              const dist = 76 + 10 * Math.sin(t * 3.1 + i * 1.3);
+              sceneCtx.fillStyle = i % 2 === 0 ? '#ffe994' : '#ffc2dd';
+              sceneCtx.fillText(i % 2 === 0 ? '★' : '✦', cx + Math.cos(ang) * dist, cy + Math.sin(ang) * dist * 0.85);
+            }
+            sceneCtx.restore();
+          }
+
+          for (let s = 0; s < this.treeKitties.length; s++) {
+            const slot = this.treeKitties[s];
+            const age = t - slot.start;
+            if (age <= 0) continue;
+
+            const cache = this.embedCache[s];
+            const w = slot.cols;
+            const h = slot.rows;
+            const pxW = w * CW;
+            const pxH = h * CH;
+            const destX = slot.col * CW;
+            const destY = slot.row * CH - PAD_TOP;
+            const actx = this.artCtx;
+
+            if (slot.key === 'star') this.drawStarKitty(actx, t, isGlow);
+            else if (slot.key === 'heart') this.drawHeartKitty(actx, t, isGlow);
+            else this.drawGlassesKitty(actx, t, isGlow);
+
+            this.embedCanvas.width = w;
+            this.embedCanvas.height = h;
+            this.embedCtx.clearRect(0, 0, w, h);
+            this.embedCtx.imageSmoothingEnabled = true;
+            this.embedCtx.imageSmoothingQuality = 'high';
+            const [sx, sy, sw, sh] = slot.crop;
+            this.embedCtx.drawImage(this.artCanvas, sx, sy, sw, sh, 0, 0, w, h);
+            const px = this.embedCtx.getImageData(0, 0, w, h).data;
+
+            const lum = cache.lum;
+            for (let i = 0; i < w * h; i++) {
+              const p = i * 4;
+              lum[i] = (0.299 * px[p] + 0.587 * px[p + 1] + 0.114 * px[p + 2]) * (px[p + 3] / 255);
+            }
+
+            const glowRaw = cache.glowRaw;
+            glowRaw.fill(0);
+            const fgData = cache.fgImg.data;
+            fgData.fill(0);
+            const revealed = age >= 1.9;
+
+            for (let y = 0; y < h; y++) {
+              for (let x = 0; x < w; x++) {
+                const i = y * w + x;
+                const p = i * 4;
+                if (px[p + 3] < 105) continue;
+
+                let fresh = 0;
+                if (!revealed) {
+                  const wave = 0.08 * Math.sin(x * 0.45);
+                  const born = ((h - y) / h) * 1.15 + wave;
+                  const cellAge = age - born;
+                  if (cellAge < 0) continue;
+                  fresh = 1 - smooth(cellAge / 0.42);
+                }
+
+                const r = px[p], g = px[p + 1], b = px[p + 2];
+                const l = lum[i] / 255;
+                const lx = x > 0 ? lum[i - 1] : lum[i];
+                const rx = x < w - 1 ? lum[i + 1] : lum[i];
+                const uy = y > 0 ? lum[i - w] : lum[i];
+                const dy = y < h - 1 ? lum[i + w] : lum[i];
+                const gx = (rx - lx) / 255;
+                const gy = (dy - uy) / 255;
+                const edge = Math.hypot(gx, gy);
+
+                const isDarkFeature = l < 0.34;
+                const bgR = isDarkFeature ? 22 : Math.round(r * (isGlow ? 0.36 : 0.65));
+                const bgG = isDarkFeature ? 11 : Math.round(g * (isGlow ? 0.32 : 0.58));
+                const bgB = isDarkFeature ? 19 : Math.round(b * (isGlow ? 0.36 : 0.64));
+                const bgA = isDarkFeature ? 235 : (isGlow ? 168 : 200);
+
+                let chCode;
+                if (fresh > 0.45) {
+                  chCode = 35;
+                } else if (isDarkFeature) {
+                  chCode = edge > 0.2 ? 64 : 111;
+                } else if (edge > 0.28) {
+                  const ax = Math.abs(gx), ay = Math.abs(gy);
+                  chCode = ax > ay * 1.5 ? 124 : ay > ax * 1.5 ? 45 : (gx * gy > 0 ? 47 : 92);
+                } else {
+                  const shimmer = 0.03 * Math.sin(t * 2.8 + x * 0.35 + y * 0.4 + s);
+                  const idx = Math.max(4, Math.min(rampMax, Math.round((0.38 + l * 0.62 + shimmer) * rampMax)));
+                  chCode = ramp.charCodeAt(idx);
+                }
+
+                let inkR, inkG, inkB;
+                if (isDarkFeature) {
+                  inkR = r * 0.7 + 16;
+                  inkG = g * 0.65 + 10;
+                  inkB = b * 0.7 + 14;
+                } else {
+                  const lift = isGlow ? 1.06 : 1.0;
+                  inkR = Math.min(255, r * lift + (WHITE[0] - r) * fresh);
+                  inkG = Math.min(255, g * lift + (WHITE[1] - g) * fresh);
+                  inkB = Math.min(255, b * lift + (WHITE[2] - b) * fresh);
+                }
+
+                const c3 = i * 3;
+                const gAmt = isDarkFeature ? 0 : (isGlow ? 0.24 + 0.16 * l : 0.15) + 0.45 * fresh;
+                glowRaw[c3] = r * gAmt + 160 * fresh;
+                glowRaw[c3 + 1] = g * gAmt + 130 * fresh;
+                glowRaw[c3 + 2] = b * gAmt + 180 * fresh;
+
+                const mBase = chCode * CH * CW;
+                const pyBase = y * CH;
+                const pxBase = x * CW;
+                for (let gyi = 0; gyi < CH; gyi++) {
+                  const dRow = (pyBase + gyi) * pxW;
+                  const mRow = mBase + gyi * CW;
+                  for (let gxi = 0; gxi < CW; gxi++) {
+                    const ma = this.masks[mRow + gxi] / 255;
+                    const di = (dRow + pxBase + gxi) * 4;
+                    fgData[di] = bgR * (1 - ma) + inkR * ma;
+                    fgData[di + 1] = bgG * (1 - ma) + inkG * ma;
+                    fgData[di + 2] = bgB * (1 - ma) + inkB * ma;
+                    fgData[di + 3] = Math.min(255, bgA + (255 - bgA) * ma);
+                  }
+                }
+              }
+            }
+
+            cache.glowOut.fill(0);
+            blurRgbGrid(glowRaw, w, h, this.embedBlurKernel, cache.glowTmp, cache.glowOut);
+            const gData = cache.glowImg.data;
+            for (let i = 0; i < w * h; i++) {
+              const o = i * 4, c3 = i * 3;
+              gData[o] = cache.glowOut[c3] > 255 ? 255 : cache.glowOut[c3];
+              gData[o + 1] = cache.glowOut[c3 + 1] > 255 ? 255 : cache.glowOut[c3 + 1];
+              gData[o + 2] = cache.glowOut[c3 + 2] > 255 ? 255 : cache.glowOut[c3 + 2];
+              gData[o + 3] = 255;
+            }
+            this.embedGlowCanvas.width = w;
+            this.embedGlowCanvas.height = h;
+            this.embedGlowCtx.putImageData(cache.glowImg, 0, 0);
+            sceneCtx.save();
+            sceneCtx.globalCompositeOperation = 'lighter';
+            sceneCtx.imageSmoothingEnabled = true;
+            sceneCtx.drawImage(this.embedGlowCanvas, destX - 4, destY - 4, pxW + 8, pxH + 8);
+            sceneCtx.restore();
+
+            this.embedFgCanvas.width = pxW;
+            this.embedFgCanvas.height = pxH;
+            this.embedFgCtx.putImageData(cache.fgImg, 0, 0);
+            const bobY = Math.round(Math.sin(t * 2.1 + s * 1.4) * 2.2);
+            sceneCtx.drawImage(this.embedFgCanvas, destX, destY + bobY);
+
+            if (age > 1.2) {
+              sceneCtx.save();
+              sceneCtx.font = 'bold 12px "JetBrains Mono", monospace';
+              sceneCtx.textAlign = 'center';
+              sceneCtx.textBaseline = 'middle';
+              const miniSym = slot.key === 'heart' ? '♥' : slot.key === 'star' ? '✦' : '*';
+              const miniCol = slot.key === 'heart' ? '#ff94bd' : slot.key === 'star' ? '#ffe796' : '#ffc4dd';
+              sceneCtx.fillStyle = miniCol;
+              for (let k = 0; k < 3; k++) {
+                const u = modPos(t * 0.45 + k * 0.33 + s * 0.2, 1);
+                sceneCtx.globalAlpha = Math.sin(u * Math.PI) * 0.9;
+                const mx = destX + pxW * (0.2 + 0.3 * k) + Math.sin(t * 3 + k) * 6;
+                const my = destY + 8 - u * 26;
+                sceneCtx.fillText(miniSym, mx, my);
+              }
+              sceneCtx.restore();
+            }
+          }
+        }
+      }
+
+      // =========================================================================
+      // 12. LỚP ChristmasEngine (TỔNG HỢP & KẾT XUẤT KHUNG HÌNH 720x900)
+      // =========================================================================
+      class ChristmasEngine {
+        constructor() {
+          const rng = new SeededRNG(CONFIG.seed);
+          this.snow = new Winter(rng);
+          this.tree = new Pine(rng);
+          this.card = new Postcard();
+          this.masks = buildAlphabetMasks();
+
+          const cells = TOTAL_ROWS * COLS;
+          this.chars = new Uint8Array(cells);
+          this.ink = new Float32Array(cells * 3);
+          this.glow = new Float32Array(cells * 3);
+
+          this.glowTmp = new Float32Array(cells * 3);
+          this.glowOut = new Float32Array(cells * 3);
+          this.kernelWide = makeGaussianKernel(1.65);
+          this.kernelTight = makeGaussianKernel(0.54);
+
+          this.glowSmallCanvas = document.createElement('canvas');
+          this.glowSmallCanvas.width = COLS;
+          this.glowSmallCanvas.height = TOTAL_ROWS;
+          this.glowSmallCtx = this.glowSmallCanvas.getContext('2d');
+          this.glowImg = this.glowSmallCtx.createImageData(COLS, TOTAL_ROWS);
+
+          this.sceneCanvas = document.createElement('canvas');
+          this.sceneCanvas.width = WIDTH;
+          this.sceneCanvas.height = CARD_HEIGHT;
+          this.sceneCtx = this.sceneCanvas.getContext('2d');
+
+          this.fgCanvas = document.createElement('canvas');
+          this.fgCanvas.width = WIDTH;
+          this.fgCanvas.height = CARD_HEIGHT;
+          this.fgCtx = this.fgCanvas.getContext('2d');
+          this.fgImg = this.fgCtx.createImageData(WIDTH, CARD_HEIGHT);
+
+          this.kitty = new KittyAsciiEngine(this.masks);
+        }
+
+        prepareLayers(t) {
+          this.chars.fill(0);
+          this.ink.fill(0);
+          this.glow.fill(0);
+          this.snow.snowfall(t, this.chars, this.ink, this.glow);
+
+          const copyRows = (srcStart, dstStart, count) => {
+            this.chars.copyWithin(dstStart * COLS, srcStart * COLS, (srcStart + count) * COLS);
+            this.ink.copyWithin(dstStart * COLS * 3, srcStart * COLS * 3, (srcStart + count) * COLS * 3);
+            this.glow.copyWithin(dstStart * COLS * 3, srcStart * COLS * 3, (srcStart + count) * COLS * 3);
+          };
+          copyRows(12, 0, PAD_TOP);
+          copyRows(47, PAD_TOP + ROWS, PAD_BOTTOM);
+        }
+
+        drawTrunk(t) {
+          const pad = PAD_TOP * COLS;
+          for (let j = 63; j > 51; j--) {
+            if (t < 0.032 * (63 - j)) continue;
+            const half = j > 61 ? 3 : 2;
+            const bark = half === 3 ? 'H|HH|HH' : 'HH|HH';
+            for (let k = -half; k <= half; k++) {
+              const ci = pad + j * COLS + (CENTER + k);
+              this.chars[ci] = bark.charCodeAt(k + half);
+              const c3 = ci * 3;
+              this.ink[c3] = 221;
+              this.ink[c3 + 1] = 137;
+              this.ink[c3 + 2] = 72;
+              this.glow[c3] = 25;
+              this.glow[c3 + 1] = 11;
+              this.glow[c3 + 2] = 2;
+            }
+          }
+        }
+
+        renderScene() {
+          const sctx = this.sceneCtx;
+          sctx.globalCompositeOperation = 'source-over';
+          sctx.drawImage(this.snow.bgCanvas, 0, 0);
+
+          const gClamp = this.glowTmp;
+          for (let i = 0; i < this.glow.length; i++) {
+            const v = this.glow[i];
+            gClamp[i] = v < 0 ? 0 : v > 255 ? 255 : v;
+          }
+          const glowSrc = new Float32Array(gClamp);
+          this.glowOut.fill(0);
+          blurRgbGrid(glowSrc, COLS, TOTAL_ROWS, this.kernelWide, this.glowTmp, this.glowOut);
+          blurRgbGrid(glowSrc, COLS, TOTAL_ROWS, this.kernelTight, this.glowTmp, this.glowOut);
+
+          const gData = this.glowImg.data;
+          const totalCells = TOTAL_ROWS * COLS;
+          for (let i = 0; i < totalCells; i++) {
+            const o = i * 4;
+            const s = i * 3;
+            gData[o] = this.glowOut[s] > 255 ? 255 : this.glowOut[s];
+            gData[o + 1] = this.glowOut[s + 1] > 255 ? 255 : this.glowOut[s + 1];
+            gData[o + 2] = this.glowOut[s + 2] > 255 ? 255 : this.glowOut[s + 2];
+            gData[o + 3] = 255;
+          }
+          this.glowSmallCtx.putImageData(this.glowImg, 0, 0);
+
+          sctx.save();
+          sctx.globalCompositeOperation = 'lighter';
+          sctx.imageSmoothingEnabled = true;
+          sctx.drawImage(this.glowSmallCanvas, 0, -PAD_TOP, COLS * CW, TOTAL_ROWS * CH);
+          sctx.restore();
+
+          const fgData = this.fgImg.data;
+          fgData.fill(0);
+
+          for (let row = 0; row < TOTAL_ROWS; row++) {
+            const pyBase = row * CH - PAD_TOP;
+            if (pyBase + CH <= 0 || pyBase >= CARD_HEIGHT) continue;
+            const rowCell = row * COLS;
+            for (let col = 0; col < COLS; col++) {
+              const ci = rowCell + col;
+              const ch = this.chars[ci];
+              if (ch <= 32 || ch >= 127) continue;
+
+              const pxBase = col * CW;
+              const c3 = ci * 3;
+              const r = this.ink[c3] < 0 ? 0 : this.ink[c3] > 255 ? 255 : this.ink[c3];
+              const g = this.ink[c3 + 1] < 0 ? 0 : this.ink[c3 + 1] > 255 ? 255 : this.ink[c3 + 1];
+              const b = this.ink[c3 + 2] < 0 ? 0 : this.ink[c3 + 2] > 255 ? 255 : this.ink[c3 + 2];
+
+              const mBase = ch * CH * CW;
+              for (let gy = 0; gy < CH; gy++) {
+                const dy = pyBase + gy;
+                if (dy < 0 || dy >= CARD_HEIGHT) continue;
+                const dRow = dy * WIDTH;
+                const mRow = mBase + gy * CW;
+                for (let gx = 0; gx < CW; gx++) {
+                  const dx = pxBase + gx;
+                  if (dx >= WIDTH) break;
+                  const a = this.masks[mRow + gx];
+                  if (a === 0) continue;
+                  const di = (dRow + dx) * 4;
+                  fgData[di] = r;
+                  fgData[di + 1] = g;
+                  fgData[di + 2] = b;
+                  fgData[di + 3] = a;
+                }
+              }
+            }
+          }
+          this.fgCtx.putImageData(this.fgImg, 0, 0);
+
+          sctx.save();
+          sctx.globalCompositeOperation = 'lighter';
+          sctx.drawImage(this.fgCanvas, 0, 0);
+          sctx.restore();
+        }
+
+        renderFrame(targetCanvas, t, onlySnow = false) {
+          if (targetCanvas.width !== WIDTH || targetCanvas.height !== CARD_HEIGHT) {
+            targetCanvas.width = WIDTH;
+            targetCanvas.height = CARD_HEIGHT;
+          }
+          const ctx = targetCanvas.getContext('2d');
+          if (!ctx) return;
+
+          this.prepareLayers(t);
+          if (!onlySnow) {
+            this.drawTrunk(t);
+            const depth = this.tree.foliage(t, this.chars, this.ink, this.glow);
+            this.tree.lights(t, depth, this.chars, this.ink, this.glow);
+            this.tree.ornaments(t, depth, this.chars, this.ink, this.glow);
+          }
+          this.renderScene();
+
+          if (!onlySnow) {
+            this.kitty.renderEmbeddedKitties(this.sceneCtx, t, 'glow');
+            this.card.draw(this.sceneCtx, t);
+          }
+
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.drawImage(this.sceneCanvas, 0, 0);
+        }
+      }
+
+      // =========================================================================
+      // 13. HỘP NHẠC GIÁNG SINH BẰNG TONE.JS (WE WISH YOU A MERRY CHRISTMAS)
+      // =========================================================================
+      class MusicBox {
+        constructor() {
+          this.ready = false;
+          this.muted = false;
+          this.playing = false;
+          this.masterGain = null;
+          this.synth = null;
+          this.bassSynth = null;
+          this.bellSynth = null;
+          this.loopId = null;
+          this.lastChimeAt = 0;
+        }
+
+        init() {
+          if (this.ready || typeof Tone === 'undefined') return this.ready;
+          try {
+            const reverb = new Tone.Reverb({ decay: 2.8, wet: 0.34 }).toDestination();
+            this.masterGain = new Tone.Gain(0.24).connect(reverb);
+
+            this.synth = new Tone.PolySynth(Tone.Synth, {
+              oscillator: { type: 'sine' },
+              envelope: { attack: 0.008, decay: 0.42, sustain: 0.08, release: 1.2 },
+            }).connect(this.masterGain);
+            this.synth.volume.value = -2;
+
+            this.bassSynth = new Tone.PolySynth(Tone.Synth, {
+              oscillator: { type: 'triangle' },
+              envelope: { attack: 0.03, decay: 0.7, sustain: 0.14, release: 1.8 },
+            }).connect(this.masterGain);
+            this.bassSynth.volume.value = -11;
+
+            this.bellSynth = new Tone.Synth({
+              oscillator: { type: 'sine' },
+              envelope: { attack: 0.005, decay: 0.55, sustain: 0.02, release: 0.9 },
+            }).connect(this.masterGain);
+            this.bellSynth.volume.value = -8;
+
+            const beatSec = 0.56;
+            const score = [
+              ['D4', 1, null],
+              ['G4', 1, ['G3', 'B3']], ['G4', 0.5], ['A4', 0.5], ['G4', 0.5], ['F#4', 0.5],
+              ['E4', 1, ['C3', 'G3']], ['E4', 1], ['E4', 1],
+              ['A4', 1, ['A3', 'C4']], ['A4', 0.5], ['B4', 0.5], ['A4', 0.5], ['G4', 0.5],
+              ['F#4', 1, ['D3', 'A3']], ['D4', 1], ['D4', 1],
+              ['B4', 1, ['B3', 'D4']], ['B4', 0.5], ['C5', 0.5], ['B4', 0.5], ['A4', 0.5],
+              ['G4', 1, ['E3', 'G3']], ['E4', 1], ['D4', 0.5], ['D4', 0.5],
+              ['E4', 1, ['C3', 'G3']], ['A4', 1, ['D3', 'F#3']], ['F#4', 1],
+              ['G4', 2, ['G3', 'B3', 'D4']], ['D4', 1, null],
+              ['G4', 1, ['G3', 'B3']], ['G4', 1], ['G4', 1],
+              ['F#4', 2, ['D3', 'A3']], ['F#4', 1],
+              ['G4', 1, ['E3', 'G3']], ['F#4', 1], ['E4', 1],
+              ['D4', 2, ['D3', 'F#3']], ['A4', 1, null],
+              ['B4', 1, ['G3', 'D4']], ['A4', 1], ['G4', 1],
+              ['D5', 1, ['D3', 'A3']], ['D4', 1], ['D4', 0.5], ['D4', 0.5],
+              ['E4', 1, ['C3', 'G3']], ['A4', 1, ['D3', 'A3']], ['F#4', 1],
+              ['G4', 2, ['G3', 'B3', 'D4']], [null, 1, null],
+            ];
+
+            let totalBeats = 0;
+            const melodyNotes = [];
+            const bassNotes = [];
+            for (const [note, beats, chord] of score) {
+              const tSec = totalBeats * beatSec;
+              if (note) melodyNotes.push({ time: tSec, note, dur: beats * beatSec * 0.94 });
+              if (chord) bassNotes.push({ time: tSec, notes: chord, dur: 2.6 * beatSec });
+              totalBeats += beats;
+            }
+            const totalDuration = totalBeats * beatSec;
+
+            this.schedulePass = (startAt) => {
+              for (const ev of melodyNotes) {
+                Tone.Transport.scheduleOnce((time) => {
+                  if (!this.muted) this.synth.triggerAttackRelease(ev.note, ev.dur, time);
+                }, startAt + ev.time);
+              }
+              for (const ev of bassNotes) {
+                Tone.Transport.scheduleOnce((time) => {
+                  if (!this.muted) this.bassSynth.triggerAttackRelease(ev.notes, ev.dur, time);
+                }, startAt + ev.time);
+              }
+            };
+
+            this.totalDuration = totalDuration;
+            this.ready = true;
+          } catch (err) {
+            this.ready = false;
+          }
+          return this.ready;
+        }
+
+        async start() {
+          try {
+            if (typeof Tone === 'undefined') return false;
+            await Tone.start();
+            if (!this.init()) return false;
+            if (this.playing) return true;
+            Tone.Transport.cancel();
+            Tone.Transport.stop();
+            this.schedulePass(0.08);
+            this.loopId = Tone.Transport.scheduleRepeat(() => {
+              const rel = Tone.Transport.seconds;
+              this.schedulePass(rel + 0.05);
+            }, this.totalDuration, this.totalDuration);
+            Tone.Transport.start();
+            this.playing = true;
+            this.muted = false;
+            return true;
+          } catch (err) {
+            return false;
+          }
+        }
+
+        toggleMute() {
+          if (!this.ready) return false;
+          this.muted = !this.muted;
+          if (this.masterGain) {
+            this.masterGain.gain.rampTo(this.muted ? 0 : 0.24, 0.2);
+          }
+          return !this.muted;
+        }
+
+        playSparkleChime() {
+          if (!this.ready || this.muted || !this.bellSynth) return;
+          const now = performance.now();
+          if (now - this.lastChimeAt < 220) return;
+          this.lastChimeAt = now;
+          try {
+            const notes = ['G5', 'A5', 'B5', 'D6', 'E6'];
+            const pick = notes[Math.floor(Math.random() * notes.length)];
+            this.bellSynth.triggerAttackRelease(pick, 0.45);
+          } catch (err) {
+            // Bỏ qua nếu thiết bị chưa mở khóa audio
+          }
+        }
+      }
+
+      // =========================================================================
+      // 14. LỚP NỀN BẦU TRỜI SAO, TUYẾT BOKEH & HIỆU ỨNG CHẠM THẢ TIM / SAO
+      // =========================================================================
+      class AmbientSky {
+        constructor(canvas) {
+          this.canvas = canvas;
+          this.ctx = canvas.getContext('2d');
+          this.w = 0;
+          this.h = 0;
+          this.dpr = 1;
+          this.stars = [];
+          this.flakes = [];
+          this.bursts = [];
+
+          const rng = new SeededRNG(2026);
+          for (let i = 0; i < 90; i++) {
+            this.stars.push({
+              x: rng.random(),
+              y: rng.random(),
+              r: rng.uniform(0.5, 1.55),
+              phase: rng.random() * TAU,
+              speed: rng.uniform(1.0, 2.8),
+              warm: rng.random() > 0.55,
+            });
+          }
+          for (let i = 0; i < 42; i++) {
+            this.flakes.push({
+              x: rng.random(),
+              y: rng.random(),
+              r: rng.uniform(1.2, 3.8),
+              vy: rng.uniform(0.015, 0.048),
+              drift: rng.uniform(-0.008, 0.012),
+              phase: rng.random() * TAU,
+              alpha: rng.uniform(0.12, 0.36),
+            });
+          }
+          this.resize();
+        }
+
+        resize() {
+          this.dpr = Math.min(2, window.devicePixelRatio || 1);
+          this.w = window.innerWidth;
+          this.h = window.innerHeight;
+          this.canvas.width = Math.round(this.w * this.dpr);
+          this.canvas.height = Math.round(this.h * this.dpr);
+          this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+        }
+
+        spawnBurst(x, y) {
+          const symbols = ['♥', '✦', '★', '·'];
+          const colors = ['#ffb3d1', '#ffe49e', '#fff5f9', '#ffd1e3'];
+          for (let i = 0; i < 14; i++) {
+            const ang = (i / 14) * TAU + (Math.random() - 0.5) * 0.45;
+            const spd = 45 + Math.random() * 88;
+            this.bursts.push({
+              x,
+              y,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd - 28,
+              life: 0,
+              maxLife: 0.9 + Math.random() * 0.6,
+              sym: symbols[i % symbols.length],
+              color: colors[i % colors.length],
+              size: 11 + Math.random() * 9,
+            });
+          }
+        }
+
+        render(tSec, dtSec) {
+          const ctx = this.ctx;
+          ctx.clearRect(0, 0, this.w, this.h);
+
+          for (let i = 0; i < this.stars.length; i++) {
+            const s = this.stars[i];
+            const tw = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(tSec * s.speed + s.phase));
+            ctx.fillStyle = s.warm
+              ? `rgba(255, 236, 198, ${tw * 0.68})`
+              : `rgba(218, 236, 255, ${tw * 0.58})`;
+            ctx.beginPath();
+            ctx.arc(s.x * this.w, s.y * this.h, s.r, 0, TAU);
+            ctx.fill();
+          }
+
+          for (let i = 0; i < this.flakes.length; i++) {
+            const f = this.flakes[i];
+            const py = modPos(f.y + tSec * f.vy, 1.06) - 0.03;
+            const px = modPos(f.x + Math.sin(tSec * 0.7 + f.phase) * 0.02 + tSec * f.drift, 1.06) - 0.03;
+            const x = px * this.w;
+            const y = py * this.h;
+            const g = ctx.createRadialGradient(x, y, 0, x, y, f.r * 1.9);
+            g.addColorStop(0, `rgba(240, 248, 255, ${f.alpha})`);
+            g.addColorStop(1, 'rgba(240, 248, 255, 0)');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(x, y, f.r * 1.9, 0, TAU);
+            ctx.fill();
+          }
+
+          if (this.bursts.length > 0) {
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            for (let i = this.bursts.length - 1; i >= 0; i--) {
+              const p = this.bursts[i];
+              p.life += dtSec;
+              if (p.life >= p.maxLife) {
+                this.bursts.splice(i, 1);
+                continue;
+              }
+              p.x += p.vx * dtSec;
+              p.y += p.vy * dtSec;
+              p.vy += 42 * dtSec;
+              p.vx *= 0.97;
+              const u = p.life / p.maxLife;
+              ctx.save();
+              ctx.globalAlpha = (1 - u) * (1 - u);
+              ctx.fillStyle = p.color;
+              ctx.font = `600 ${Math.round(p.size * (0.85 + 0.35 * (1 - u)))}px "JetBrains Mono", sans-serif`;
+              ctx.fillText(p.sym, p.x, p.y);
+              ctx.restore();
+            }
+          }
+        }
+      }
+
+      // =========================================================================
+      // 15. KHỞI TẠO TRANG QUÀ TẶNG & VÒNG LẶP HIỂN THỊ MƯỢT MÀ
+      // =========================================================================
+      window.addEventListener('load', () => {
+        let giftData = loadGiftData();
+
+        const canvas = document.getElementById('sceneCanvas');
+        const ambientCanvas = document.getElementById('ambientCanvas');
+        const giftOverlay = document.getElementById('gift-overlay');
+        const btnOpenGift = document.getElementById('btn-open-gift');
+        const miniActions = document.getElementById('mini-actions');
+        const dedicationLine = document.getElementById('dedication-line');
+        const btnMusic = document.getElementById('btn-music');
+        const iconSoundOn = document.getElementById('icon-sound-on');
+        const iconSoundOff = document.getElementById('icon-sound-off');
+        const btnReplay = document.getElementById('btn-replay');
+        const hotspots = Array.from(document.querySelectorAll('.gift-hotspot'));
+
+        const giftModal = document.getElementById('gift-modal');
+        const giftModalAccent = document.getElementById('gift-modal-accent');
+        const giftModalDot = document.getElementById('gift-modal-dot');
+        const giftModalTagText = document.getElementById('gift-modal-tag-text');
+        const giftModalFigure = document.getElementById('gift-modal-figure');
+        const giftModalImg = document.getElementById('gift-modal-img');
+        const giftModalCaption = document.getElementById('gift-modal-caption');
+        const giftModalTitle = document.getElementById('gift-modal-title');
+        const giftModalBody = document.getElementById('gift-modal-body');
+        const giftModalDate = document.getElementById('gift-modal-date');
+        const giftModalSignOff = document.getElementById('gift-modal-signoff');
+        const giftModalSender = document.getElementById('gift-modal-sender');
+        const giftModalCounter = document.getElementById('gift-modal-counter');
+        const btnCloseGift = document.getElementById('btn-close-gift');
+        const btnPrevGift = document.getElementById('btn-prev-gift');
+        const btnNextGift = document.getElementById('btn-next-gift');
+        const toastMsg = document.getElementById('toast-msg');
+
+        giftModalImg.addEventListener('error', () => {
+          if (!giftModalImg.dataset.fallbackUsed) {
+            giftModalImg.dataset.fallbackUsed = '1';
+            giftModalImg.src = 'https://placehold.co/640x400/1a1426/ffe0b2?text=Kh%C3%B4ng+t%E1%BA%A3i+%C4%91%C6%B0%E1%BB%A3c+%E1%BA%A3nh';
+          }
+        });
+
+        function applyMetaTexts() {
+          document.getElementById('intro-title').textContent = giftData.meta.introTitle;
+          document.getElementById('intro-subtitle').textContent = giftData.meta.introSubtitle;
+          document.getElementById('open-btn-label').textContent = giftData.meta.openButton;
+          updateBottomLine();
+        }
+
+        function updateBottomLine() {
+          const allOpened = giftState.opened.every(Boolean);
+          dedicationLine.textContent = allOpened
+            ? giftData.meta.dedicationLine
+            : giftData.meta.hintText;
+        }
+
+        applyMetaTexts();
+
+        const engine = new ChristmasEngine();
+        const ambient = new AmbientSky(ambientCanvas);
+        const music = new MusicBox();
+
+        let opened = false;
+        let hotspotsEnabled = false;
+        let activeGiftIdx = 0;
+        let elapsed = 0.0;
+        let snowPreviewTime = 0.0;
+        let lastTime = performance.now();
+        let accumulator = 0;
+        const frameInterval = 1000 / CONFIG.fps;
+        let toastTimer = null;
+
+        function showToast(msg) {
+          if (!toastMsg) return;
+          toastMsg.textContent = msg;
+          toastMsg.classList.remove('opacity-0', 'translate-y-1');
+          toastMsg.classList.add('opacity-100', 'translate-y-0');
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            toastMsg.classList.remove('opacity-100', 'translate-y-0');
+            toastMsg.classList.add('opacity-0', 'translate-y-1');
+          }, 1600);
+        }
+
+        function updateSoundIcon(isOn) {
+          iconSoundOn.classList.toggle('hidden', !isOn);
+          iconSoundOff.classList.toggle('hidden', isOn);
+        }
+
+        function fitCard() {
+          const padX = window.innerWidth < 640 ? 22 : 48;
+          const padY = window.innerWidth < 640 ? 72 : 80;
+          const maxW = Math.min(window.innerWidth - padX, 700);
+          const maxH = Math.max(280, window.innerHeight - padY);
+          const scale = Math.min(1, maxW / WIDTH, maxH / CARD_HEIGHT);
+          canvas.style.width = `${Math.round(WIDTH * scale)}px`;
+          canvas.style.height = `${Math.round(CARD_HEIGHT * scale)}px`;
+        }
+
+        function renderGiftModal(index) {
+          const safeIdx = ((index % 3) + 3) % 3;
+          activeGiftIdx = safeIdx;
+          const gift = giftData.gifts[safeIdx];
+          const accent = gift.accent || '#ffcf6e';
+
+          giftModalAccent.style.background = `linear-gradient(90deg, transparent 0%, ${accent} 50%, transparent 100%)`;
+          giftModalDot.style.backgroundColor = accent;
+          giftModalDot.style.boxShadow = `0 0 10px ${accent}`;
+          giftModalTagText.textContent = gift.tag || `Hộp quà ${safeIdx + 1}`;
+          giftModalTitle.textContent = gift.title || '';
+
+          const imgSrc = (gift.image || '').trim();
+          if (imgSrc) {
+            giftModalImg.dataset.fallbackUsed = '';
+            giftModalImg.src = imgSrc;
+            giftModalImg.className = gift.imageFit === 'contain'
+              ? 'w-full max-h-64 object-contain bg-black/40 block'
+              : 'w-full max-h-60 sm:max-h-64 object-cover block';
+            giftModalFigure.classList.remove('hidden');
+            const cap = (gift.caption || '').trim();
+            giftModalCaption.textContent = cap;
+            giftModalCaption.classList.toggle('hidden', !cap);
+          } else {
+            giftModalImg.removeAttribute('src');
+            giftModalFigure.classList.add('hidden');
+            giftModalCaption.classList.add('hidden');
+          }
+
+          giftModalBody.innerHTML = '';
+          const lines = String(gift.message || '').split(/\n\s*\n/);
+          lines.forEach((block) => {
+            const trimmed = block.trim();
+            if (!trimmed) return;
+            const p = document.createElement('p');
+            p.style.whiteSpace = 'pre-line';
+            p.textContent = trimmed;
+            giftModalBody.appendChild(p);
+          });
+
+          giftModalDate.textContent = giftData.meta.dateLabel || '';
+          giftModalSignOff.textContent = giftData.meta.signOff || '';
+          giftModalSender.textContent = giftData.meta.senderName || '';
+          giftModalCounter.textContent = `${safeIdx + 1}/3`;
+        }
+
+        function openGiftBox(index, sourceEl = null) {
+          giftState.opened[index] = true;
+          updateBottomLine();
+          renderGiftModal(index);
+          giftModal.classList.remove('is-hidden');
+
+          if (sourceEl) {
+            const r = sourceEl.getBoundingClientRect();
+            ambient.spawnBurst(r.left + r.width / 2, r.top + r.height / 2);
+          } else {
+            ambient.spawnBurst(window.innerWidth / 2, window.innerHeight * 0.52);
+          }
+          music.playSparkleChime();
+        }
+
+        function closeGiftModal() {
+          giftModal.classList.add('is-hidden');
+        }
+
+        async function openGift() {
+          if (opened) return;
+          opened = true;
+          elapsed = 0.0;
+          lastTime = performance.now();
+
+          giftOverlay.classList.add('is-hidden');
+          canvas.classList.remove('gift-stage-waiting');
+          miniActions.classList.remove('opacity-0', 'pointer-events-none');
+          dedicationLine.classList.remove('opacity-0');
+
+          ambient.spawnBurst(window.innerWidth / 2, window.innerHeight * 0.46);
+          engine.renderFrame(canvas, 0, false);
+
+          const audioOk = await music.start();
+          updateSoundIcon(audioOk);
+        }
+
+        btnOpenGift.addEventListener('click', openGift);
+
+        hotspots.forEach((btn) => {
+          const idx = Number(btn.dataset.giftIndex);
+          btn.addEventListener('pointerenter', () => {
+            giftState.hovered = idx;
+          });
+          btn.addEventListener('pointerleave', () => {
+            if (giftState.hovered === idx) giftState.hovered = -1;
+          });
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (!opened || !hotspotsEnabled) return;
+            openGiftBox(idx, btn);
+          });
+        });
+
+        btnCloseGift.addEventListener('click', closeGiftModal);
+        giftModal.addEventListener('click', (e) => {
+          if (e.target === giftModal) closeGiftModal();
+        });
+        btnPrevGift.addEventListener('click', () => {
+          const next = (activeGiftIdx + 2) % 3;
+          giftState.opened[next] = true;
+          updateBottomLine();
+          renderGiftModal(next);
+          music.playSparkleChime();
+        });
+        btnNextGift.addEventListener('click', () => {
+          const next = (activeGiftIdx + 1) % 3;
+          giftState.opened[next] = true;
+          updateBottomLine();
+          renderGiftModal(next);
+          music.playSparkleChime();
+        });
+
+        btnMusic.addEventListener('click', async () => {
+          if (!music.ready) {
+            const ok = await music.start();
+            updateSoundIcon(ok);
+            showToast(ok ? 'Đã bật nhạc hộp' : 'Không phát được âm thanh');
+            return;
+          }
+          const isOn = music.toggleMute();
+          updateSoundIcon(isOn);
+          showToast(isOn ? 'Đã bật nhạc hộp' : 'Đã tắt tiếng');
+        });
+
+        btnReplay.addEventListener('click', () => {
+          elapsed = 0.0;
+          hotspotsEnabled = false;
+          hotspots.forEach((b) => b.classList.add('is-hidden'));
+          giftState.hovered = -1;
+          lastTime = performance.now();
+          engine.renderFrame(canvas, 0, false);
+          ambient.spawnBurst(window.innerWidth / 2, window.innerHeight * 0.48);
+          showToast('Đang xem lại từ đầu');
+        });
+
+        canvas.addEventListener('click', (e) => {
+          if (!opened) return;
+          ambient.spawnBurst(e.clientX, e.clientY);
+          music.playSparkleChime();
+        });
+
+        window.addEventListener('keydown', (e) => {
+          if (giftModal.classList.contains('is-hidden')) return;
+          if (e.key === 'Escape') closeGiftModal();
+          else if (e.key === 'ArrowLeft') btnPrevGift.click();
+          else if (e.key === 'ArrowRight') btnNextGift.click();
+        });
+
+        window.addEventListener('storage', (e) => {
+          if (e.key !== STORAGE_KEY) return;
+          giftData = loadGiftData();
+          applyMetaTexts();
+          if (!giftModal.classList.contains('is-hidden')) {
+            renderGiftModal(activeGiftIdx);
+          }
+        });
+
+        window.addEventListener('resize', () => {
+          ambient.resize();
+          fitCard();
+        });
+
+        ambient.resize();
+        fitCard();
+        engine.renderFrame(canvas, 0, true);
+
+        function animate(now) {
+          const dtMs = Math.min(120, now - lastTime);
+          lastTime = now;
+          const dtSec = dtMs / 1000;
+
+          ambient.render(now / 1000, dtSec);
+
+          accumulator += dtMs;
+          if (accumulator >= frameInterval) {
+            const stepSec = Math.min(0.12, accumulator / 1000);
+            accumulator %= frameInterval;
+
+            if (!opened) {
+              snowPreviewTime += stepSec * 0.72;
+              engine.renderFrame(canvas, snowPreviewTime, true);
+            } else {
+              elapsed += stepSec;
+              if (!hotspotsEnabled && elapsed >= 2.2) {
+                hotspotsEnabled = true;
+                hotspots.forEach((b) => b.classList.remove('is-hidden'));
+              }
+              engine.renderFrame(canvas, elapsed, false);
+            }
+          }
+
+          requestAnimationFrame(animate);
+        }
+
+        requestAnimationFrame(animate);
+      });
+    })();
+  </script>
+  <!-- GIFT_MD_JS_START -->
+  <script>window.__GIFT_MD_META__ = {"storageKey": "xmas_gifts_config_v1", "globalVar": "GIFT_DATA", "isRootArray": false, "giftsKey": "gifts", "bodyKey": "message", "titleKey": "title", "labelKey": "tag", "imageKey": "image", "captionKey": "caption", "colorKey": "accent"};</script>
+  <script src="assets/markdown-letter.js"></script>
+  <!-- GIFT_MD_JS_END -->
+</body>
+</html>
