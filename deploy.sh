@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # deploy.sh - Tự động tạo repository GitHub và deploy trang web tĩnh lên
-# GitHub Pages với custom domain: chucbongdangxinh.live
+# GitHub Pages với custom domain: bongzangxinh.live
 #
 # Cách dùng:
 #   chmod +x deploy.sh
@@ -12,7 +12,7 @@
 set -euo pipefail
 
 # Cấu hình cố định
-CUSTOM_DOMAIN="chucbongdangxinh.live"
+CUSTOM_DOMAIN="bongzangxinh.live"
 DEFAULT_REPO_NAME="chucbongdangxinh-web"
 TARGET_BRANCH="main"
 
@@ -117,7 +117,7 @@ if [[ ! -f "index.html" ]]; then
 <body>
   <div class="card">
     <h1>Chúc Bông Đáng Xinh ✨</h1>
-    <p>Trang web đã được deploy thành công lên GitHub Pages với domain <strong>chucbongdangxinh.live</strong>.</p>
+    <p>Trang web đã được deploy thành công lên GitHub Pages với domain <strong>bongzangxinh.live</strong>.</p>
   </div>
 </body>
 </html>
@@ -128,7 +128,7 @@ else
 fi
 
 # ------------------------------------------------------------------------------
-# BƯỚC 4: Tạo file CNAME chứa chính xác domain chucbongdangxinh.live
+# BƯỚC 4: Tạo file CNAME chứa chính xác domain bongzangxinh.live
 # ------------------------------------------------------------------------------
 info "Bước 4/8: Tạo file CNAME cho custom domain '${CUSTOM_DOMAIN}'..."
 printf '%s\n' "$CUSTOM_DOMAIN" > CNAME
