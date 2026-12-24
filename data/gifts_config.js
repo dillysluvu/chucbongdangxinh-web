@@ -1,4 +1,4 @@
-/* data/gifts_config.js — Cấu hình bongzangxinh.live (v2) */
+/* data/gifts_config.js — Cấu hình chucbongdangxinh.vercel.app (v2) */
 window.GIFTS_CONFIG = {
   "version": 2,
   "updatedAt": "2026-12-24T00:00:00.000Z",
