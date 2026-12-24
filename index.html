@@ -412,8 +412,26 @@
       // =========================================================================
       const STORAGE_KEY = 'xmas_gifts_config_v1';
 
+      const DEFAULT_EFFECTS = {
+        showSnow: true,
+        snowCount: 510,
+        snowSpeed: 1.0,
+        showStars: true,
+        showTree: true,
+        showKitty: true,
+        rotation: 0.43,
+        burstOnClick: true,
+      };
+
+      const DEFAULT_MUSIC = {
+        enabled: true,
+        volume: 0.24,
+        chime: true,
+      };
+
       const DEFAULT_GIFT_DATA = {
         meta: {
+          pageTitle: 'Món quà Giáng sinh nhỏ',
           introTitle: 'Merry Christmas',
           introSubtitle: 'Món quà nhỏ gửi riêng đến em',
           openButton: 'Mở quà',
@@ -423,6 +441,8 @@
           signOff: 'Yêu em,',
           senderName: 'Anh',
         },
+        effects: { ...DEFAULT_EFFECTS },
+        music: { ...DEFAULT_MUSIC },
         gifts: [
           {
             id: 'gold',
@@ -472,11 +492,13 @@
         if (!external) return DEFAULT_GIFT_DATA;
 
         const mergedMeta = { ...DEFAULT_GIFT_DATA.meta, ...(external.meta || {}) };
+        const mergedEffects = { ...DEFAULT_EFFECTS, ...(external.effects || {}) };
+        const mergedMusic = { ...DEFAULT_MUSIC, ...(external.music || {}) };
         const mergedGifts = DEFAULT_GIFT_DATA.gifts.map((def, idx) => {
           const incoming = Array.isArray(external.gifts) ? external.gifts[idx] : null;
           return incoming && typeof incoming === 'object' ? { ...def, ...incoming } : { ...def };
         });
-        return { meta: mergedMeta, gifts: mergedGifts };
+        return { meta: mergedMeta, effects: mergedEffects, music: mergedMusic, gifts: mergedGifts };
       }
 
       // Trạng thái tương tác của 3 hộp quà (ánh xạ: present[0]=Đỏ/Giữa, [1]=Vàng/Trái, [2]=Xanh/Phải)
@@ -489,11 +511,21 @@
       // =========================================================================
       // 1. CẤU HÌNH CHUNG (GIỮ ĐÚNG HẰNG SỐ TRONG Christmas.py)
       // =========================================================================
+      const MAX_SNOW = 800;
       const CONFIG = {
         fps: 30,
         showCode: true,
         rotation: 0.43,
         snowCount: 510,
+        snowSpeed: 1.0,
+        showSnow: true,
+        showStars: true,
+        showTree: true,
+        showKitty: true,
+        burstOnClick: true,
+        musicEnabled: true,
+        musicVolume: 0.24,
+        musicChime: true,
         seed: 2412,
       };
 
@@ -1111,13 +1143,13 @@
       // =========================================================================
       class Winter {
         constructor(rng) {
-          this.x = new Float32Array(CONFIG.snowCount);
-          this.y = new Float32Array(CONFIG.snowCount);
-          this.phase = new Float32Array(CONFIG.snowCount);
-          this.speed = new Float32Array(CONFIG.snowCount);
-          this.symbol = new Uint8Array(CONFIG.snowCount);
+          this.x = new Float32Array(MAX_SNOW);
+          this.y = new Float32Array(MAX_SNOW);
+          this.phase = new Float32Array(MAX_SNOW);
+          this.speed = new Float32Array(MAX_SNOW);
+          this.symbol = new Uint8Array(MAX_SNOW);
 
-          for (let i = 0; i < CONFIG.snowCount; i++) {
+          for (let i = 0; i < MAX_SNOW; i++) {
             this.x[i] = rng.random();
             this.y[i] = rng.random();
             this.phase[i] = rng.random();
@@ -1179,12 +1211,15 @@
             ink[c3 + 1] = this.groundG[i];
             ink[c3 + 2] = this.groundB[i];
           }
-          for (let i = 0; i < CONFIG.snowCount; i++) {
+          if (!CONFIG.showSnow) return;
+          const ts = t * CONFIG.snowSpeed;
+          const count = Math.max(0, Math.min(MAX_SNOW, Math.round(CONFIG.snowCount)));
+          for (let i = 0; i < count; i++) {
             const ph = TAU * this.phase[i];
-            const wind = Math.sin(1.1 * t + ph);
-            const x = Math.floor(modPos(COLS * this.x[i] + wind * 1.7 + t * 0.68, COLS));
-            const y = Math.floor(modPos(ROWS * this.y[i] + t * (1.1 + 4 * this.speed[i]), ROWS));
-            const pulse = 0.76 + 0.24 * Math.sin(2 * t + ph);
+            const wind = Math.sin(1.1 * ts + ph);
+            const x = Math.floor(modPos(COLS * this.x[i] + wind * 1.7 + ts * 0.68, COLS));
+            const y = Math.floor(modPos(ROWS * this.y[i] + ts * (1.1 + 4 * this.speed[i]), ROWS));
+            const pulse = 0.76 + 0.24 * Math.sin(2 * ts + ph);
             const shade = (0.32 + 0.64 * this.speed[i]) * pulse;
             const ci = pad + y * COLS + x;
             chars[ci] = this.symbol[i];
@@ -2731,15 +2766,19 @@
 
           this.prepareLayers(t);
           if (!onlySnow) {
-            this.drawTrunk(t);
-            const depth = this.tree.foliage(t, this.chars, this.ink, this.glow);
-            this.tree.lights(t, depth, this.chars, this.ink, this.glow);
-            this.tree.ornaments(t, depth, this.chars, this.ink, this.glow);
+            if (CONFIG.showTree) {
+              this.drawTrunk(t);
+              const depth = this.tree.foliage(t, this.chars, this.ink, this.glow);
+              this.tree.lights(t, depth, this.chars, this.ink, this.glow);
+              this.tree.ornaments(t, depth, this.chars, this.ink, this.glow);
+            }
           }
           this.renderScene();
 
           if (!onlySnow) {
-            this.kitty.renderEmbeddedKitties(this.sceneCtx, t, 'glow');
+            if (CONFIG.showKitty) {
+              this.kitty.renderEmbeddedKitties(this.sceneCtx, t, 'glow');
+            }
             this.card.draw(this.sceneCtx, t);
           }
 
@@ -2768,7 +2807,7 @@
           if (this.ready || typeof Tone === 'undefined') return this.ready;
           try {
             const reverb = new Tone.Reverb({ decay: 2.8, wet: 0.34 }).toDestination();
-            this.masterGain = new Tone.Gain(0.24).connect(reverb);
+            this.masterGain = new Tone.Gain(CONFIG.musicVolume).connect(reverb);
 
             this.synth = new Tone.PolySynth(Tone.Synth, {
               oscillator: { type: 'sine' },
@@ -2863,17 +2902,25 @@
           }
         }
 
+        setVolume(vol) {
+          const safe = Math.max(0, Math.min(0.5, Number(vol) || 0));
+          CONFIG.musicVolume = safe;
+          if (this.masterGain) {
+            this.masterGain.gain.rampTo(this.muted || !CONFIG.musicEnabled ? 0 : safe, 0.15);
+          }
+        }
+
         toggleMute() {
           if (!this.ready) return false;
           this.muted = !this.muted;
           if (this.masterGain) {
-            this.masterGain.gain.rampTo(this.muted ? 0 : 0.24, 0.2);
+            this.masterGain.gain.rampTo(this.muted ? 0 : CONFIG.musicVolume, 0.2);
           }
           return !this.muted;
         }
 
         playSparkleChime() {
-          if (!this.ready || this.muted || !this.bellSynth) return;
+          if (!CONFIG.musicChime || !CONFIG.musicEnabled || !this.ready || this.muted || !this.bellSynth) return;
           const now = performance.now();
           if (now - this.lastChimeAt < 220) return;
           this.lastChimeAt = now;
@@ -2959,30 +3006,35 @@
           const ctx = this.ctx;
           ctx.clearRect(0, 0, this.w, this.h);
 
-          for (let i = 0; i < this.stars.length; i++) {
-            const s = this.stars[i];
-            const tw = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(tSec * s.speed + s.phase));
-            ctx.fillStyle = s.warm
-              ? `rgba(255, 236, 198, ${tw * 0.68})`
-              : `rgba(218, 236, 255, ${tw * 0.58})`;
-            ctx.beginPath();
-            ctx.arc(s.x * this.w, s.y * this.h, s.r, 0, TAU);
-            ctx.fill();
+          if (CONFIG.showStars) {
+            for (let i = 0; i < this.stars.length; i++) {
+              const s = this.stars[i];
+              const tw = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(tSec * s.speed + s.phase));
+              ctx.fillStyle = s.warm
+                ? `rgba(255, 236, 198, ${tw * 0.68})`
+                : `rgba(218, 236, 255, ${tw * 0.58})`;
+              ctx.beginPath();
+              ctx.arc(s.x * this.w, s.y * this.h, s.r, 0, TAU);
+              ctx.fill();
+            }
           }
 
-          for (let i = 0; i < this.flakes.length; i++) {
-            const f = this.flakes[i];
-            const py = modPos(f.y + tSec * f.vy, 1.06) - 0.03;
-            const px = modPos(f.x + Math.sin(tSec * 0.7 + f.phase) * 0.02 + tSec * f.drift, 1.06) - 0.03;
-            const x = px * this.w;
-            const y = py * this.h;
-            const g = ctx.createRadialGradient(x, y, 0, x, y, f.r * 1.9);
-            g.addColorStop(0, `rgba(240, 248, 255, ${f.alpha})`);
-            g.addColorStop(1, 'rgba(240, 248, 255, 0)');
-            ctx.fillStyle = g;
-            ctx.beginPath();
-            ctx.arc(x, y, f.r * 1.9, 0, TAU);
-            ctx.fill();
+          if (CONFIG.showSnow) {
+            const ts = tSec * CONFIG.snowSpeed;
+            for (let i = 0; i < this.flakes.length; i++) {
+              const f = this.flakes[i];
+              const py = modPos(f.y + ts * f.vy, 1.06) - 0.03;
+              const px = modPos(f.x + Math.sin(ts * 0.7 + f.phase) * 0.02 + ts * f.drift, 1.06) - 0.03;
+              const x = px * this.w;
+              const y = py * this.h;
+              const g = ctx.createRadialGradient(x, y, 0, x, y, f.r * 1.9);
+              g.addColorStop(0, `rgba(240, 248, 255, ${f.alpha})`);
+              g.addColorStop(1, 'rgba(240, 248, 255, 0)');
+              ctx.fillStyle = g;
+              ctx.beginPath();
+              ctx.arc(x, y, f.r * 1.9, 0, TAU);
+              ctx.fill();
+            }
           }
 
           if (this.bursts.length > 0) {
@@ -3049,6 +3101,28 @@
           }
         });
 
+        function applyVisualConfig() {
+          const ef = giftData.effects || DEFAULT_EFFECTS;
+          const mu = giftData.music || DEFAULT_MUSIC;
+          CONFIG.showSnow = ef.showSnow !== false;
+          CONFIG.snowCount = Math.max(0, Math.min(MAX_SNOW, Number(ef.snowCount ?? 510)));
+          CONFIG.snowSpeed = Math.max(0.2, Math.min(3.0, Number(ef.snowSpeed ?? 1.0)));
+          CONFIG.showStars = ef.showStars !== false;
+          CONFIG.showTree = ef.showTree !== false;
+          CONFIG.showKitty = ef.showKitty !== false;
+          CONFIG.rotation = Math.max(0, Math.min(1.5, Number(ef.rotation ?? 0.43)));
+          CONFIG.burstOnClick = ef.burstOnClick !== false;
+          CONFIG.musicEnabled = mu.enabled !== false;
+          CONFIG.musicVolume = Math.max(0, Math.min(0.5, Number(mu.volume ?? 0.24)));
+          CONFIG.musicChime = mu.chime !== false;
+          if (giftData.meta && giftData.meta.pageTitle) {
+            document.title = giftData.meta.pageTitle;
+          }
+          if (typeof music !== 'undefined' && music && music.ready) {
+            music.setVolume(CONFIG.musicVolume);
+          }
+        }
+
         function applyMetaTexts() {
           document.getElementById('intro-title').textContent = giftData.meta.introTitle;
           document.getElementById('intro-subtitle').textContent = giftData.meta.introSubtitle;
@@ -3066,6 +3140,7 @@
         const engine = new ChristmasEngine();
         const ambient = new AmbientSky(ambientCanvas);
         const music = new MusicBox();
+        applyVisualConfig();
 
         let opened = false;
         let hotspotsEnabled = false;
@@ -3151,11 +3226,13 @@
           renderGiftModal(index);
           giftModal.classList.remove('is-hidden');
 
-          if (sourceEl) {
-            const r = sourceEl.getBoundingClientRect();
-            ambient.spawnBurst(r.left + r.width / 2, r.top + r.height / 2);
-          } else {
-            ambient.spawnBurst(window.innerWidth / 2, window.innerHeight * 0.52);
+          if (CONFIG.burstOnClick) {
+            if (sourceEl) {
+              const r = sourceEl.getBoundingClientRect();
+              ambient.spawnBurst(r.left + r.width / 2, r.top + r.height / 2);
+            } else {
+              ambient.spawnBurst(window.innerWidth / 2, window.innerHeight * 0.52);
+            }
           }
           music.playSparkleChime();
         }
@@ -3174,10 +3251,14 @@
           canvas.classList.remove('gift-stage-waiting');
           dedicationLine.classList.remove('opacity-0');
 
-          ambient.spawnBurst(window.innerWidth / 2, window.innerHeight * 0.46);
+          if (CONFIG.burstOnClick) {
+            ambient.spawnBurst(window.innerWidth / 2, window.innerHeight * 0.46);
+          }
           engine.renderFrame(canvas, 0, false);
 
-          await music.start();
+          if (CONFIG.musicEnabled) {
+            await music.start();
+          }
         }
 
         btnOpenGift.addEventListener('click', openGift);
@@ -3218,7 +3299,7 @@
 
         canvas.addEventListener('click', (e) => {
           if (!opened) return;
-          ambient.spawnBurst(e.clientX, e.clientY);
+          if (CONFIG.burstOnClick) ambient.spawnBurst(e.clientX, e.clientY);
           music.playSparkleChime();
         });
 
@@ -3233,6 +3314,7 @@
           if (e.key !== STORAGE_KEY) return;
           giftData = loadGiftData();
           applyMetaTexts();
+          applyVisualConfig();
           if (!giftModal.classList.contains('is-hidden')) {
             renderGiftModal(activeGiftIdx);
           }

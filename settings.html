@@ -585,7 +585,276 @@
 
     .inline-assets-strip.show { display: flex; }
 
-    .asset-chip {
+    /* Thanh điều hướng các mục tùy chỉnh */
+    .section-nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .sec-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.16s ease;
+    }
+
+    .sec-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); }
+
+    .sec-btn.active {
+      color: var(--text);
+      background: var(--surface-2);
+      box-shadow: 0 0 0 1px var(--border-strong);
+    }
+
+    .sec-pane { display: none; }
+    .sec-pane.active { display: block; }
+
+    /* Lưới thẻ tùy chỉnh cho các tab mới */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .card-full { grid-column: 1 / -1; }
+
+    .card h2 {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .card-sub {
+      margin: 0 0 16px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 14px;
+    }
+
+    .form-field { display: flex; flex-direction: column; gap: 5px; }
+    .form-field.full { grid-column: 1 / -1; }
+
+    .form-field label {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-field label .val-badge {
+      color: var(--accent);
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 11.5px;
+    }
+
+    .select {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .select:focus { border-color: var(--border-strong); }
+
+    /* Bổ sung meta-bar cho từng hộp quà */
+    .meta-bar {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .gift-extra-row {
+      display: grid;
+      grid-template-columns: minmax(180px, 1.2fr) minmax(160px, 1fr) auto;
+      gap: 12px;
+      align-items: end;
+      grid-column: 1 / -1;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .color-control {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .color-picker {
+      width: 34px;
+      height: 32px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      background: var(--bg);
+      cursor: pointer;
+    }
+
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.12s ease;
+    }
+
+    .swatch:hover { transform: scale(1.12); }
+
+    /* Công tắc toggle */
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .toggle-row:hover { border-color: rgba(255, 255, 255, 0.18); }
+
+    .toggle-info strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .toggle-info span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .switch {
+      position: relative;
+      width: 40px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider-pill {
+      position: absolute;
+      inset: 0;
+      background: #273044;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .slider-pill::before {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      left: 2px;
+      top: 2px;
+      background: #d8dce4;
+      border-radius: 50%;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .switch input:checked + .slider-pill {
+      background: rgba(243, 196, 107, 0.28);
+      border-color: var(--accent);
+    }
+
+    .switch input:checked + .slider-pill::before {
+      transform: translateX(18px);
+      background: var(--accent);
+    }
+
+    /* Thanh trượt range */
+    .range-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .range-wrap input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .range-hints {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .preview-title-opt {
+      margin: 0 0 12px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .preview-wrap.theme-light .preview-title-opt {
+      color: #3a231c;
+    }
+
+    @media (max-width: 960px) {
+      .meta-bar { grid-template-columns: 1fr; }
+      .gift-extra-row { grid-template-columns: 1fr; }
+      .settings-grid, .form-grid { grid-template-columns: 1fr; }
+      .workspace { grid-template-columns: 1fr; }
+      .mobile-mode { display: inline-flex; }
+      .workspace[data-view="edit"] .preview-panel { display: none; }
+      .workspace[data-view="preview"] .editor-panel { display: none; }
+    }
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -631,12 +900,12 @@
       <div class="brand">
         <div class="brand-icon">&#127873;</div>
         <div>
-          <h1>Soạn thư Markdown</h1>
-          <p>Không bắt buộc tiêu đề • tự do gõ chữ to, cách dòng, chèn ảnh</p>
+          <h1>Cài đặt &amp; Soạn thư</h1>
+          <p>Tùy chỉnh 3 hộp quà, lời mở đầu, hiệu ứng nền &amp; âm nhạc</p>
         </div>
       </div>
       <div class="actions">
-        <button class="btn btn-ghost" id="btnGeneral" type="button">Cài đặt chung</button>
+        <button class="btn btn-ghost" id="btnGeneral" type="button">Sao lưu / Khôi phục</button>
         <a class="btn" id="btnOpenSite" href="index.html" target="_blank" rel="noopener">Xem thử</a>
         <button class="btn" id="btnExport" type="button">Xuất gifts_config.js</button>
         <button class="btn btn-primary" id="btnSave" type="button">Lưu thay đổi</button>
@@ -645,34 +914,67 @@
   </header>
 
   <main class="container">
-    <div class="tabs-row">
-      <div class="tabs" id="giftTabs"></div>
-      <div class="mobile-mode" id="mobileMode">
-        <button type="button" data-mode="edit" class="active">Soạn</button>
-        <button type="button" data-mode="preview">Xem trước</button>
-      </div>
-    </div>
+    <nav class="section-nav" id="sectionNav" aria-label="Mục cài đặt">
+      <button class="sec-btn active" type="button" data-section="gifts">🎁 3 Hộp quà</button>
+      <button class="sec-btn" type="button" data-section="page">📝 Nội dung trang</button>
+      <button class="sec-btn" type="button" data-section="effects">❄️ Hiệu ứng &amp; Cảnh</button>
+      <button class="sec-btn" type="button" data-section="music">🎵 Âm nhạc</button>
+    </nav>
 
-    <section class="meta-bar">
-      <div class="field-inline">
-        <label for="inputLabel">Nhãn hộp quà (tùy chọn — có thể bỏ trống)</label>
-        <input id="inputLabel" class="input" type="text" placeholder="Để trống nếu không cần">
-      </div>
-      <div class="field-inline">
-        <label for="inputImage">Ảnh đầu thư (tùy chọn — dán link hoặc chọn file)</label>
-        <div class="cover-controls">
-          <img id="coverThumb" class="cover-thumb" alt="">
-          <input id="inputImage" class="input" style="flex:1; min-width:150px;" type="text" placeholder="assets/images/... hoặc https://...">
-          <input id="inputCaption" class="input" style="flex:0.75; min-width:120px;" type="text" placeholder="Chú thích ảnh (tùy chọn)">
+    <!-- TAB 1: 3 HỘP QUÀ -->
+    <div class="sec-pane active" id="pane-gifts">
+      <div class="tabs-row">
+        <div class="tabs" id="giftTabs"></div>
+        <div class="mobile-mode" id="mobileMode">
+          <button type="button" data-mode="edit" class="active">Soạn</button>
+          <button type="button" data-mode="preview">Xem trước</button>
         </div>
       </div>
-      <div class="cover-controls" style="padding-top:16px;">
-        <button class="btn" id="btnUploadCover" type="button">Chọn ảnh</button>
-        <button class="btn btn-ghost" id="btnClearCover" type="button" title="Xóa ảnh đầu thư">Xóa</button>
-        <input id="fileCover" type="file" accept="image/*" hidden>
-        <input id="fileInlineImg" type="file" accept="image/*" hidden>
-      </div>
-    </section>
+
+      <section class="meta-bar">
+        <div class="field-inline">
+          <label for="inputLabel">Nhãn hộp quà (tùy chọn — có thể bỏ trống)</label>
+          <input id="inputLabel" class="input" type="text" placeholder="Để trống nếu không cần">
+        </div>
+        <div class="field-inline">
+          <label for="inputImage">Ảnh đầu thư (tùy chọn — dán link hoặc chọn file)</label>
+          <div class="cover-controls">
+            <img id="coverThumb" class="cover-thumb" alt="">
+            <input id="inputImage" class="input" style="flex:1; min-width:140px;" type="text" placeholder="assets/images/... hoặc https://...">
+            <input id="inputCaption" class="input" style="flex:0.7; min-width:110px;" type="text" placeholder="Chú thích ảnh">
+            <button class="btn" id="btnUploadCover" type="button">Chọn ảnh</button>
+            <button class="btn btn-ghost" id="btnClearCover" type="button" title="Xóa ảnh đầu thư">Xóa</button>
+            <input id="fileCover" type="file" accept="image/*" hidden>
+            <input id="fileInlineImg" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+
+        <div class="gift-extra-row">
+          <div class="field-inline">
+            <label for="inputTitle">Tiêu đề riêng trên thư (tùy chọn — để trống nếu viết bằng # trong Markdown)</label>
+            <input id="inputTitle" class="input" type="text" placeholder="Ví dụ: Cảm ơn em đã đến bên anh">
+          </div>
+          <div class="field-inline">
+            <label for="inputAccent">Màu nhấn của hộp quà</label>
+            <div class="color-control">
+              <input id="inputAccentPicker" class="color-picker" type="color" value="#ffcf6e" aria-label="Chọn màu nhấn">
+              <input id="inputAccent" class="input" style="width:94px; font-family: 'JetBrains Mono', monospace;" type="text" placeholder="#ffcf6e">
+              <button type="button" class="swatch" data-color="#ffcf6e" style="background:#ffcf6e" title="Vàng ấm"></button>
+              <button type="button" class="swatch" data-color="#ff6f8d" style="background:#ff6f8d" title="Hồng dâu"></button>
+              <button type="button" class="swatch" data-color="#4cd6a7" style="background:#4cd6a7" title="Xanh ngọc"></button>
+              <button type="button" class="swatch" data-color="#9cbfff" style="background:#9cbfff" title="Xanh băng"></button>
+              <button type="button" class="swatch" data-color="#c69cff" style="background:#c69cff" title="Tím pastel"></button>
+            </div>
+          </div>
+          <div class="field-inline" style="min-width:150px;">
+            <label for="inputImageFit">Kiểu hiển thị ảnh</label>
+            <select id="inputImageFit" class="select">
+              <option value="cover">Lấp đầy khung (cover)</option>
+              <option value="contain">Hiện trọn ảnh (contain)</option>
+            </select>
+          </div>
+        </div>
+      </section>
 
     <section class="workspace" id="workspace" data-view="edit">
       <div class="panel editor-panel">
@@ -722,12 +1024,13 @@
           </div>
         </div>
         <div class="preview-wrap" id="previewWrap">
-          <article class="preview-card">
+          <article class="preview-card" id="previewCard">
             <div class="preview-pill" id="previewPill" style="display:none;"></div>
             <figure class="preview-cover" id="previewCover" style="display:none;">
               <img id="previewCoverImg" alt="">
               <figcaption id="previewCoverCap"></figcaption>
             </figure>
+            <h2 class="preview-title-opt" id="previewTitle" style="display:none;"></h2>
             <div id="previewContent"></div>
           </article>
         </div>
@@ -750,14 +1053,180 @@
         <div><code>:::right ... :::</code> Căn phải</div>
       </div>
     </div>
+    </div>
+
+    <!-- TAB 2: NỘI DUNG TRANG -->
+    <div class="sec-pane" id="pane-page">
+      <div class="settings-grid">
+        <div class="card">
+          <h2>Màn hình mở đầu</h2>
+          <p class="card-sub">Chữ xuất hiện trước khi người nhận bấm nút mở hộp quà.</p>
+          <div class="form-grid">
+            <div class="form-field full">
+              <label for="metaPageTitle">Tiêu đề tab trình duyệt</label>
+              <input id="metaPageTitle" class="input" type="text" placeholder="Món quà Giáng sinh nhỏ">
+            </div>
+            <div class="form-field full">
+              <label for="metaIntroTitle">Tiêu đề lớn</label>
+              <input id="metaIntroTitle" class="input" type="text" placeholder="Merry Christmas">
+            </div>
+            <div class="form-field full">
+              <label for="metaIntroSubtitle">Dòng phụ đề</label>
+              <input id="metaIntroSubtitle" class="input" type="text" placeholder="Món quà nhỏ gửi riêng đến em">
+            </div>
+            <div class="form-field full">
+              <label for="metaOpenButton">Chữ trên nút mở quà</label>
+              <input id="metaOpenButton" class="input" type="text" placeholder="Mở quà">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Chữ ký &amp; Dòng đề tặng</h2>
+          <p class="card-sub">Hiển thị ở chân lá thư và phía dưới màn hình sau khi mở đủ 3 hộp quà.</p>
+          <div class="form-grid">
+            <div class="form-field full">
+              <label for="metaDedicationLine">Dòng đề tặng cuối trang</label>
+              <input id="metaDedicationLine" class="input" type="text" placeholder="Gửi tặng em • Giáng sinh 2026">
+            </div>
+            <div class="form-field full">
+              <label for="metaDateLabel">Ngày tháng trên thiệp</label>
+              <input id="metaDateLabel" class="input" type="text" placeholder="24 • 12 • 2026">
+            </div>
+            <div class="form-field">
+              <label for="metaSignOff">Lời ký</label>
+              <input id="metaSignOff" class="input" type="text" placeholder="Yêu em,">
+            </div>
+            <div class="form-field">
+              <label for="metaSenderName">Tên người gửi</label>
+              <input id="metaSenderName" class="input" type="text" placeholder="Anh">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: HIỆU ỨNG & CẢNH -->
+    <div class="sec-pane" id="pane-effects">
+      <div class="settings-grid">
+        <div class="card">
+          <h2>Thành phần hiển thị</h2>
+          <p class="card-sub">Bật hoặc tắt các lớp đồ họa trên nền đêm Giáng sinh. Thay đổi áp dụng ngay khi lưu.</p>
+          <div class="toggle-list">
+            <label class="toggle-row">
+              <div class="toggle-info">
+                <strong>Tuyết rơi</strong>
+                <span>Cả tuyết ASCII trên thiệp và tuyết bokeh mờ ở nền ngoài</span>
+              </div>
+              <span class="switch"><input id="efShowSnow" type="checkbox"><span class="slider-pill"></span></span>
+            </label>
+            <label class="toggle-row">
+              <div class="toggle-info">
+                <strong>Bầu trời sao lấp lánh</strong>
+                <span>Các ngôi sao nhấp nháy phía sau cây thông</span>
+              </div>
+              <span class="switch"><input id="efShowStars" type="checkbox"><span class="slider-pill"></span></span>
+            </label>
+            <label class="toggle-row">
+              <div class="toggle-info">
+                <strong>Cây thông ASCII 3D</strong>
+                <span>Thân cây, tán lá, dây đèn xoắn ốc và quả châu</span>
+              </div>
+              <span class="switch"><input id="efShowTree" type="checkbox"><span class="slider-pill"></span></span>
+            </label>
+            <label class="toggle-row">
+              <div class="toggle-info">
+                <strong>3 bạn Hello Kitty</strong>
+                <span>Hiển thị hoạt ảnh Hello Kitty dễ thương cạnh cây thông</span>
+              </div>
+              <span class="switch"><input id="efShowKitty" type="checkbox"><span class="slider-pill"></span></span>
+            </label>
+            <label class="toggle-row">
+              <div class="toggle-info">
+                <strong>Thả tim &amp; sao khi chạm</strong>
+                <span>Hiệu ứng pháo sáng nhỏ mỗi khi bấm vào màn hình hoặc hộp quà</span>
+              </div>
+              <span class="switch"><input id="efBurstOnClick" type="checkbox"><span class="slider-pill"></span></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Chuyển động &amp; Mật độ</h2>
+          <p class="card-sub">Điều chỉnh cảm giác nhịp điệu của cảnh nền. Bấm lưu rồi mở Xem thử để cảm nhận trực tiếp.</p>
+          <div class="toggle-list">
+            <div class="range-wrap">
+              <div class="form-field">
+                <label for="efSnowCount">Mật độ tuyết <span class="val-badge" id="valSnowCount">510</span></label>
+                <input id="efSnowCount" type="range" min="40" max="800" step="10">
+              </div>
+              <div class="range-hints"><span>Thưa (40)</span><span>Mặc định (510)</span><span>Dày (800)</span></div>
+            </div>
+
+            <div class="range-wrap">
+              <div class="form-field">
+                <label for="efSnowSpeed">Tốc độ tuyết rơi <span class="val-badge" id="valSnowSpeed">1.0x</span></label>
+                <input id="efSnowSpeed" type="range" min="0.3" max="2.5" step="0.1">
+              </div>
+              <div class="range-hints"><span>Chậm (0.3x)</span><span>Vừa (1.0x)</span><span>Nhanh (2.5x)</span></div>
+            </div>
+
+            <div class="range-wrap">
+              <div class="form-field">
+                <label for="efRotation">Tốc độ xoay cây thông <span class="val-badge" id="valRotation">0.43</span></label>
+                <input id="efRotation" type="range" min="0" max="1.2" step="0.01">
+              </div>
+              <div class="range-hints"><span>Đứng yên (0)</span><span>Mặc định (0.43)</span><span>Xoay nhanh (1.2)</span></div>
+            </div>
+
+            <div style="padding-top:4px;">
+              <button class="btn btn-ghost" id="btnResetEffects" type="button">Đặt lại hiệu ứng mặc định</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: ÂM NHẠC -->
+    <div class="sec-pane" id="pane-music">
+      <div class="settings-grid">
+        <div class="card card-full">
+          <h2>Hộp nhạc Giáng sinh</h2>
+          <p class="card-sub">Bản nhạc <em>We Wish You a Merry Christmas</em> tự phát khi người nhận bấm nút mở quà.</p>
+          <div class="toggle-list" style="max-width:640px;">
+            <label class="toggle-row">
+              <div class="toggle-info">
+                <strong>Tự động phát nhạc khi mở quà</strong>
+                <span>Bật nhạc nền hộp nhạc ngay khi bấm nút “Mở quà”</span>
+              </div>
+              <span class="switch"><input id="muEnabled" type="checkbox"><span class="slider-pill"></span></span>
+            </label>
+            <label class="toggle-row">
+              <div class="toggle-info">
+                <strong>Chuông lấp lánh khi chạm</strong>
+                <span>Phát tiếng chuông nhẹ khi mở hộp quà hoặc chạm vào màn hình</span>
+              </div>
+              <span class="switch"><input id="muChime" type="checkbox"><span class="slider-pill"></span></span>
+            </label>
+            <div class="range-wrap">
+              <div class="form-field">
+                <label for="muVolume">Âm lượng hộp nhạc <span class="val-badge" id="valMuVolume">48%</span></label>
+                <input id="muVolume" type="range" min="0" max="0.5" step="0.02">
+              </div>
+              <div class="range-hints"><span>Im lặng (0%)</span><span>Vừa (48%)</span><span>To (100%)</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </main>
 
   <div class="modal-backdrop" id="generalModal">
     <div class="modal-box">
-      <h2>Cài đặt chung &amp; sao lưu</h2>
+      <h2>Sao lưu &amp; khôi phục</h2>
       <p class="sub">
         Chạy <code>python start_web.py</code> để <strong>settings.html</strong> đồng bộ trực tiếp với <strong>index.html</strong>.
-        Trước khi gửi hoặc tải thư mục lên web, hãy bấm <strong>Xuất gifts_config.js</strong> và chép đè vào <code>data/gifts_config.js</code>.
+        Trước khi đẩy lên Vercel hoặc gửi thư mục, hãy bấm <strong>Xuất gifts_config.js</strong> và chép đè vào <code>data/gifts_config.js</code>.
       </p>
       <div id="extraFields"></div>
       <div class="modal-actions">
@@ -797,14 +1266,43 @@
       };
       const DEFAULTS = window.__GIFT_MD_DEFAULTS__ || { gifts: [] };
 
+      const DEFAULT_EFFECTS = {
+        showSnow: true,
+        snowCount: 510,
+        snowSpeed: 1.0,
+        showStars: true,
+        showTree: true,
+        showKitty: true,
+        rotation: 0.43,
+        burstOnClick: true,
+      };
+      const DEFAULT_MUSIC = {
+        enabled: true,
+        volume: 0.24,
+        chime: true,
+      };
+      const DEFAULT_META_EXTRA = {
+        pageTitle: "Món quà Giáng sinh nhỏ",
+      };
+
       const FALLBACK_COLORS = ["#f3c46b", "#fa3857", "#21b48b", "#9cbfff"];
-      let config = loadInitialConfig();
+      let config = ensureConfigShape(loadInitialConfig());
       let activeIdx = 0;
       let previewTheme = "dark";
       let toastTimer = null;
 
       function clone(obj) {
         return JSON.parse(JSON.stringify(obj));
+      }
+
+      function ensureConfigShape(cfg) {
+        if (!cfg || typeof cfg !== "object") cfg = clone(DEFAULTS);
+        if (!META.isRootArray) {
+          cfg.meta = { ...DEFAULT_META_EXTRA, ...(DEFAULTS.meta || {}), ...(cfg.meta || {}) };
+          cfg.effects = { ...DEFAULT_EFFECTS, ...(cfg.effects || {}) };
+          cfg.music = { ...DEFAULT_MUSIC, ...(cfg.music || {}) };
+        }
+        return cfg;
       }
 
       function getGiftsArray(cfg) {
@@ -841,8 +1339,8 @@
       function setGiftBody(g, val) {
         g.markdown = val;
         if (META.bodyKey) g[META.bodyKey] = val;
-        g.mdHideTitle = true;
-        if (META.titleKey) g[META.titleKey] = "";
+        const hasTitle = Boolean((getGiftField(g, META.titleKey) || "").trim());
+        g.mdHideTitle = !hasTitle;
       }
 
       function getGiftField(g, key, fallback) {
@@ -890,12 +1388,52 @@
         const g = gifts[activeIdx];
         if (!g) return;
         document.getElementById("inputLabel").value = getGiftField(g, META.labelKey);
+        document.getElementById("inputTitle").value = getGiftField(g, META.titleKey);
         document.getElementById("inputImage").value = getGiftField(g, META.imageKey);
         document.getElementById("inputCaption").value = getGiftField(g, META.captionKey);
+        const accent = getGiftField(g, META.colorKey) || FALLBACK_COLORS[activeIdx % FALLBACK_COLORS.length];
+        document.getElementById("inputAccent").value = accent;
+        if (/^#[0-9a-fA-F]{6}$/.test(accent)) {
+          document.getElementById("inputAccentPicker").value = accent;
+        }
+        document.getElementById("inputImageFit").value = g.imageFit === "contain" ? "contain" : "cover";
         document.getElementById("mdEditor").value = getGiftBody(g);
         renderCoverThumb();
         renderInlineAssets();
         renderPreview();
+      }
+
+      function syncGlobalForms() {
+        if (META.isRootArray) return;
+        const m = config.meta || {};
+        document.getElementById("metaPageTitle").value = m.pageTitle || "";
+        document.getElementById("metaIntroTitle").value = m.introTitle || "";
+        document.getElementById("metaIntroSubtitle").value = m.introSubtitle || "";
+        document.getElementById("metaOpenButton").value = m.openButton || "";
+        document.getElementById("metaDedicationLine").value = m.dedicationLine || "";
+        document.getElementById("metaDateLabel").value = m.dateLabel || "";
+        document.getElementById("metaSignOff").value = m.signOff || "";
+        document.getElementById("metaSenderName").value = m.senderName || "";
+
+        const ef = config.effects || DEFAULT_EFFECTS;
+        document.getElementById("efShowSnow").checked = ef.showSnow !== false;
+        document.getElementById("efShowStars").checked = ef.showStars !== false;
+        document.getElementById("efShowTree").checked = ef.showTree !== false;
+        document.getElementById("efShowKitty").checked = ef.showKitty !== false;
+        document.getElementById("efBurstOnClick").checked = ef.burstOnClick !== false;
+        document.getElementById("efSnowCount").value = ef.snowCount ?? 510;
+        document.getElementById("valSnowCount").textContent = String(ef.snowCount ?? 510);
+        document.getElementById("efSnowSpeed").value = ef.snowSpeed ?? 1.0;
+        document.getElementById("valSnowSpeed").textContent = Number(ef.snowSpeed ?? 1.0).toFixed(1) + "x";
+        document.getElementById("efRotation").value = ef.rotation ?? 0.43;
+        document.getElementById("valRotation").textContent = Number(ef.rotation ?? 0.43).toFixed(2);
+
+        const mu = config.music || DEFAULT_MUSIC;
+        document.getElementById("muEnabled").checked = mu.enabled !== false;
+        document.getElementById("muChime").checked = mu.chime !== false;
+        const vol = Number(mu.volume ?? 0.24);
+        document.getElementById("muVolume").value = vol;
+        document.getElementById("valMuVolume").textContent = Math.round((vol / 0.5) * 100) + "%";
       }
 
       function renderCoverThumb() {
@@ -956,15 +1494,39 @@
         if (!g) return;
         const body = document.getElementById("mdEditor").value;
         const label = getGiftField(g, META.labelKey).trim();
+        const title = getGiftField(g, META.titleKey).trim();
         const imgUrl = getGiftField(g, META.imageKey).trim();
         const cap = getGiftField(g, META.captionKey).trim();
+        const accent = getGiftField(g, META.colorKey) || FALLBACK_COLORS[activeIdx % FALLBACK_COLORS.length];
+
+        const pCard = document.getElementById("previewCard");
+        if (pCard && /^#[0-9a-fA-F]{6}$/.test(accent)) {
+          pCard.style.borderColor = accent + "55";
+        }
 
         const pill = document.getElementById("previewPill");
         if (label) {
           pill.textContent = label;
           pill.style.display = "inline-block";
+          if (previewTheme === "dark") {
+            pill.style.color = accent;
+            pill.style.borderColor = accent + "44";
+            pill.style.background = accent + "1a";
+          } else {
+            pill.style.color = "";
+            pill.style.borderColor = "";
+            pill.style.background = "";
+          }
         } else {
           pill.style.display = "none";
+        }
+
+        const pTitle = document.getElementById("previewTitle");
+        if (title) {
+          pTitle.textContent = title;
+          pTitle.style.display = "block";
+        } else {
+          pTitle.style.display = "none";
         }
 
         const cover = document.getElementById("previewCover");
@@ -972,6 +1534,8 @@
         const coverCap = document.getElementById("previewCoverCap");
         if (imgUrl) {
           coverImg.src = imgUrl;
+          coverImg.style.objectFit = g.imageFit === "contain" ? "contain" : "cover";
+          coverImg.style.width = g.imageFit === "contain" ? "auto" : "100%";
           coverCap.textContent = cap;
           coverCap.style.display = cap ? "block" : "none";
           cover.style.display = "block";
@@ -1116,13 +1680,139 @@
         });
       }
 
-      // Gắn sự kiện
+      // Điều hướng tab lớn
+      document.getElementById("sectionNav").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-section]");
+        if (!btn) return;
+        const target = btn.dataset.section;
+        Array.from(document.querySelectorAll("#sectionNav .sec-btn")).forEach((b) =>
+          b.classList.toggle("active", b === btn)
+        );
+        Array.from(document.querySelectorAll(".sec-pane")).forEach((p) =>
+          p.classList.toggle("active", p.id === "pane-" + target)
+        );
+      });
+
+      // Gắn sự kiện hộp quà
       document.getElementById("inputLabel").addEventListener("input", (e) => {
         const g = getGiftsArray(config)[activeIdx];
         if (!g) return;
         setGiftField(g, META.labelKey, e.target.value);
         renderTabs();
         renderPreview();
+      });
+
+      document.getElementById("inputTitle").addEventListener("input", (e) => {
+        const g = getGiftsArray(config)[activeIdx];
+        if (!g) return;
+        const val = e.target.value;
+        setGiftField(g, META.titleKey, val);
+        g.mdHideTitle = !val.trim();
+        renderPreview();
+      });
+
+      function applyGiftAccent(hex) {
+        const g = getGiftsArray(config)[activeIdx];
+        if (!g) return;
+        setGiftField(g, META.colorKey, hex);
+        document.getElementById("inputAccent").value = hex;
+        if (/^#[0-9a-fA-F]{6}$/.test(hex)) {
+          document.getElementById("inputAccentPicker").value = hex;
+        }
+        renderTabs();
+        renderPreview();
+      }
+
+      document.getElementById("inputAccentPicker").addEventListener("input", (e) => {
+        applyGiftAccent(e.target.value);
+      });
+
+      document.getElementById("inputAccent").addEventListener("input", (e) => {
+        const v = e.target.value.trim();
+        if (v) applyGiftAccent(v);
+      });
+
+      Array.from(document.querySelectorAll(".swatch[data-color]")).forEach((sw) => {
+        sw.addEventListener("click", () => applyGiftAccent(sw.dataset.color));
+      });
+
+      document.getElementById("inputImageFit").addEventListener("change", (e) => {
+        const g = getGiftsArray(config)[activeIdx];
+        if (!g) return;
+        g.imageFit = e.target.value === "contain" ? "contain" : "cover";
+        renderPreview();
+      });
+
+      // Gắn sự kiện nội dung trang (meta)
+      const metaBindings = [
+        ["metaPageTitle", "pageTitle"],
+        ["metaIntroTitle", "introTitle"],
+        ["metaIntroSubtitle", "introSubtitle"],
+        ["metaOpenButton", "openButton"],
+        ["metaDedicationLine", "dedicationLine"],
+        ["metaDateLabel", "dateLabel"],
+        ["metaSignOff", "signOff"],
+        ["metaSenderName", "senderName"],
+      ];
+      metaBindings.forEach(([elId, key]) => {
+        document.getElementById(elId).addEventListener("input", (e) => {
+          if (!config.meta) config.meta = {};
+          config.meta[key] = e.target.value;
+        });
+      });
+
+      // Gắn sự kiện hiệu ứng
+      const efToggleBindings = [
+        ["efShowSnow", "showSnow"],
+        ["efShowStars", "showStars"],
+        ["efShowTree", "showTree"],
+        ["efShowKitty", "showKitty"],
+        ["efBurstOnClick", "burstOnClick"],
+      ];
+      efToggleBindings.forEach(([elId, key]) => {
+        document.getElementById(elId).addEventListener("change", (e) => {
+          if (!config.effects) config.effects = { ...DEFAULT_EFFECTS };
+          config.effects[key] = e.target.checked;
+        });
+      });
+
+      document.getElementById("efSnowCount").addEventListener("input", (e) => {
+        const v = Number(e.target.value);
+        config.effects.snowCount = v;
+        document.getElementById("valSnowCount").textContent = String(v);
+      });
+
+      document.getElementById("efSnowSpeed").addEventListener("input", (e) => {
+        const v = Number(e.target.value);
+        config.effects.snowSpeed = v;
+        document.getElementById("valSnowSpeed").textContent = v.toFixed(1) + "x";
+      });
+
+      document.getElementById("efRotation").addEventListener("input", (e) => {
+        const v = Number(e.target.value);
+        config.effects.rotation = v;
+        document.getElementById("valRotation").textContent = v.toFixed(2);
+      });
+
+      document.getElementById("btnResetEffects").addEventListener("click", () => {
+        config.effects = { ...DEFAULT_EFFECTS };
+        syncGlobalForms();
+        showToast("Đã đặt lại hiệu ứng về mặc định.");
+      });
+
+      // Gắn sự kiện âm nhạc
+      document.getElementById("muEnabled").addEventListener("change", (e) => {
+        if (!config.music) config.music = { ...DEFAULT_MUSIC };
+        config.music.enabled = e.target.checked;
+      });
+      document.getElementById("muChime").addEventListener("change", (e) => {
+        if (!config.music) config.music = { ...DEFAULT_MUSIC };
+        config.music.chime = e.target.checked;
+      });
+      document.getElementById("muVolume").addEventListener("input", (e) => {
+        const v = Number(e.target.value);
+        config.music.volume = v;
+        document.getElementById("valMuVolume").textContent = Math.round((v / 0.5) * 100) + "%";
       });
 
       document.getElementById("inputImage").addEventListener("input", (e) => {
@@ -1263,10 +1953,11 @@
         const reader = new FileReader();
         reader.onload = () => {
           try {
-            config = parseImportedText(String(reader.result || ""));
+            config = ensureConfigShape(parseImportedText(String(reader.result || "")));
             activeIdx = 0;
             renderTabs();
             syncFormFromActive();
+            syncGlobalForms();
             showToast("Đã nhập dữ liệu backup.");
           } catch (err) {
             showToast("Lỗi nhập file: " + err.message);
@@ -1278,11 +1969,12 @@
 
       document.getElementById("btnReset").addEventListener("click", () => {
         if (!confirm("Khôi phục lại nội dung gốc lúc vừa nâng cấp?")) return;
-        config = clone(DEFAULTS);
+        config = ensureConfigShape(clone(DEFAULTS));
         localStorage.removeItem(META.storageKey);
         activeIdx = 0;
         renderTabs();
         syncFormFromActive();
+        syncGlobalForms();
         document.getElementById("generalModal").classList.remove("open");
         showToast("Đã khôi phục nội dung gốc.");
       });
@@ -1296,6 +1988,7 @@
 
       renderTabs();
       syncFormFromActive();
+      syncGlobalForms();
     })();
   </script>
 </body>
