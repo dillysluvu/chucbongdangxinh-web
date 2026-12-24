@@ -239,44 +239,6 @@
   <!-- Lớp nền tuyết bokeh, sao lấp lánh và hạt trái tim/sao khi chạm -->
   <canvas id="ambientCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
-  <!-- 2 nút icon kính mờ tối giản góc trên phải (nhạc & xem lại) -->
-  <nav id="mini-actions" class="fixed top-3.5 right-3.5 sm:top-5 sm:right-5 z-30 flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-1000">
-    <!-- Bật / tắt nhạc hộp -->
-    <button
-      id="btn-music"
-      type="button"
-      class="glass-icon-btn w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center"
-      aria-label="Bật hoặc tắt nhạc Giáng sinh"
-      title="Nhạc hộp Giáng sinh"
-    >
-      <svg id="icon-sound-on" class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M9 18V5l12-2v13"></path>
-        <circle cx="6" cy="18" r="3"></circle>
-        <circle cx="18" cy="16" r="3"></circle>
-      </svg>
-      <svg id="icon-sound-off" class="w-4 h-4 sm:w-[18px] sm:h-[18px] hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M9 18V5l12-2v13"></path>
-        <circle cx="6" cy="18" r="3"></circle>
-        <circle cx="18" cy="16" r="3"></circle>
-        <line x1="3" y1="3" x2="21" y2="21"></line>
-      </svg>
-    </button>
-
-    <!-- Xem lại từ đầu -->
-    <button
-      id="btn-replay"
-      type="button"
-      class="glass-icon-btn w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center"
-      aria-label="Xem lại từ đầu"
-      title="Xem lại"
-    >
-      <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
-        <path d="M3 3v5h5"></path>
-      </svg>
-    </button>
-  </nav>
-
   <!-- Không gian trình diễn chính: cây thông + 3 Hello Kitty + 3 hộp quà mở được -->
   <main class="relative z-10 flex flex-col items-center justify-center w-full h-full px-3 py-4 sm:px-6 sm:py-5 gap-2.5">
     <div id="stage-wrapper" class="relative inline-block leading-none">
@@ -318,7 +280,6 @@
       id="dedication-line"
       class="serif-font italic text-[13px] sm:text-sm tracking-[0.10em] text-amber-100/60 opacity-0 transition-opacity duration-1000 text-center"
     >
-      Chạm vào 3 hộp quà dưới gốc cây để mở
     </p>
   </main>
 
@@ -3060,12 +3021,7 @@
         const ambientCanvas = document.getElementById('ambientCanvas');
         const giftOverlay = document.getElementById('gift-overlay');
         const btnOpenGift = document.getElementById('btn-open-gift');
-        const miniActions = document.getElementById('mini-actions');
         const dedicationLine = document.getElementById('dedication-line');
-        const btnMusic = document.getElementById('btn-music');
-        const iconSoundOn = document.getElementById('icon-sound-on');
-        const iconSoundOff = document.getElementById('icon-sound-off');
-        const btnReplay = document.getElementById('btn-replay');
         const hotspots = Array.from(document.querySelectorAll('.gift-hotspot'));
 
         const giftModal = document.getElementById('gift-modal');
@@ -3102,9 +3058,7 @@
 
         function updateBottomLine() {
           const allOpened = giftState.opened.every(Boolean);
-          dedicationLine.textContent = allOpened
-            ? giftData.meta.dedicationLine
-            : giftData.meta.hintText;
+          dedicationLine.textContent = allOpened ? giftData.meta.dedicationLine : '';
         }
 
         applyMetaTexts();
@@ -3133,11 +3087,6 @@
             toastMsg.classList.remove('opacity-100', 'translate-y-0');
             toastMsg.classList.add('opacity-0', 'translate-y-1');
           }, 1600);
-        }
-
-        function updateSoundIcon(isOn) {
-          iconSoundOn.classList.toggle('hidden', !isOn);
-          iconSoundOff.classList.toggle('hidden', isOn);
         }
 
         function fitCard() {
@@ -3223,14 +3172,12 @@
 
           giftOverlay.classList.add('is-hidden');
           canvas.classList.remove('gift-stage-waiting');
-          miniActions.classList.remove('opacity-0', 'pointer-events-none');
           dedicationLine.classList.remove('opacity-0');
 
           ambient.spawnBurst(window.innerWidth / 2, window.innerHeight * 0.46);
           engine.renderFrame(canvas, 0, false);
 
-          const audioOk = await music.start();
-          updateSoundIcon(audioOk);
+          await music.start();
         }
 
         btnOpenGift.addEventListener('click', openGift);
@@ -3267,29 +3214,6 @@
           updateBottomLine();
           renderGiftModal(next);
           music.playSparkleChime();
-        });
-
-        btnMusic.addEventListener('click', async () => {
-          if (!music.ready) {
-            const ok = await music.start();
-            updateSoundIcon(ok);
-            showToast(ok ? 'Đã bật nhạc hộp' : 'Không phát được âm thanh');
-            return;
-          }
-          const isOn = music.toggleMute();
-          updateSoundIcon(isOn);
-          showToast(isOn ? 'Đã bật nhạc hộp' : 'Đã tắt tiếng');
-        });
-
-        btnReplay.addEventListener('click', () => {
-          elapsed = 0.0;
-          hotspotsEnabled = false;
-          hotspots.forEach((b) => b.classList.add('is-hidden'));
-          giftState.hovered = -1;
-          lastTime = performance.now();
-          engine.renderFrame(canvas, 0, false);
-          ambient.spawnBurst(window.innerWidth / 2, window.innerHeight * 0.48);
-          showToast('Đang xem lại từ đầu');
         });
 
         canvas.addEventListener('click', (e) => {
