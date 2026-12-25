@@ -23,59 +23,59 @@
       width: 100%;
       height: 100%;
       min-height: 100vh;
-      background-color: #f7efe4;
-      color: #2e2520;
+      background-color: #03050a;
+      color: #f8fafc;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       overflow: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Nền giấy kem ấm với ánh hồng - vàng dịu mắt */
+    /* Nền bầu trời đêm mùa đông với ánh cực quang xanh - hồng dịu mắt */
     .winter-backdrop {
       background:
-        radial-gradient(ellipse at 20% 10%, rgba(255, 255, 255, 0.95) 0%, transparent 55%),
-        radial-gradient(ellipse at 85% 20%, rgba(247, 224, 212, 0.5) 0%, transparent 52%),
-        radial-gradient(ellipse at 50% 105%, rgba(246, 214, 205, 0.45) 0%, transparent 60%),
-        linear-gradient(175deg, #fffdf9 0%, #f7ecdf 60%, #f1e2d2 100%);
+        radial-gradient(ellipse 68% 48% at 50% 42%, rgba(21, 74, 88, 0.28) 0%, transparent 70%),
+        radial-gradient(ellipse 52% 40% at 18% 82%, rgba(168, 52, 98, 0.16) 0%, transparent 65%),
+        radial-gradient(ellipse 52% 38% at 84% 18%, rgba(212, 160, 82, 0.10) 0%, transparent 65%),
+        linear-gradient(180deg, #02040a 0%, #050914 55%, #070510 100%);
     }
 
     .serif-font {
       font-family: 'Cormorant Garamond', Georgia, serif;
     }
 
-    /* Khung thiệp chính nổi bật êm ái trên nền giấy kem */
+    /* Khung thiệp chính nổi bật êm ái, hòa vào không gian đêm */
     .gift-stage {
       border-radius: 28px;
-      border: 1px solid rgba(213, 190, 160, 0.65);
-      background-color: #fdf6ec;
+      border: 1px solid rgba(255, 224, 178, 0.18);
       box-shadow:
-        0 28px 65px rgba(72, 49, 25, 0.16),
-        0 4px 16px rgba(72, 49, 25, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        0 28px 80px rgba(0, 0, 0, 0.88),
+        0 0 60px rgba(24, 92, 102, 0.22),
+        0 0 90px rgba(244, 114, 182, 0.08),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.05);
       transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.0s ease, filter 1.0s ease;
     }
 
     .gift-stage-waiting {
-      filter: brightness(0.985) saturate(0.92);
+      filter: brightness(0.72) saturate(0.92);
       transform: scale(0.97);
     }
 
-    /* Nút icon nổi tối giản */
+    /* Nút icon nổi tối giản góc trên phải */
     .glass-icon-btn {
-      background: rgba(255, 252, 247, 0.72);
-      border: 1px solid rgba(196, 168, 133, 0.45);
+      background: rgba(15, 23, 42, 0.42);
+      border: 1px solid rgba(255, 232, 200, 0.18);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      color: #7a6152;
+      color: rgba(255, 244, 224, 0.82);
       transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.25s ease, box-shadow 0.2s ease;
       -webkit-tap-highlight-color: transparent;
     }
 
     .glass-icon-btn:hover {
-      background: #fffaf3;
-      border-color: rgba(184, 134, 53, 0.55);
-      color: #4a3224;
-      box-shadow: 0 4px 14px rgba(184, 134, 53, 0.16);
+      background: rgba(30, 41, 59, 0.68);
+      border-color: rgba(255, 214, 150, 0.45);
+      color: #fff6df;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.22);
       transform: translateY(-1px);
     }
 
@@ -83,16 +83,16 @@
       transform: scale(0.93);
     }
 
-    /* Lớp mở quà lãng mạn dạng giấy kem mờ */
+    /* Lớp mở quà lãng mạn dạng kính mờ */
     .gift-envelope {
-      background: linear-gradient(155deg, rgba(255, 252, 247, 0.96) 0%, rgba(253, 244, 236, 0.94) 100%);
-      border: 1px solid rgba(222, 198, 168, 0.85);
+      background: linear-gradient(155deg, rgba(16, 20, 34, 0.72) 0%, rgba(28, 13, 25, 0.68) 100%);
+      border: 1px solid rgba(255, 222, 173, 0.28);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       box-shadow:
-        0 24px 60px rgba(72, 49, 25, 0.18),
-        0 0 48px rgba(231, 164, 176, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        0 24px 70px rgba(0, 0, 0, 0.68),
+        0 0 48px rgba(244, 114, 182, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
 
     .open-btn {
@@ -153,7 +153,7 @@
     }
 
     .gift-hotspot:focus-visible {
-      box-shadow: 0 0 0 2px rgba(184, 134, 53, 0.6);
+      box-shadow: 0 0 0 2px rgba(255, 224, 160, 0.75);
     }
 
     .gift-hotspot.is-hidden {
@@ -161,21 +161,19 @@
       opacity: 0;
     }
 
-    /* Thẻ nội dung mở ra từ mỗi hộp quà (giấy kem ấm, hỗ trợ kèm ảnh kỉ niệm) */
+    /* Thẻ nội dung mở ra từ mỗi hộp quà (tối giản, hỗ trợ kèm ảnh kỉ niệm) */
     .gift-modal-card {
-      background-color: #fffaf3;
-      background-image: linear-gradient(168deg, rgba(255, 252, 247, 0.98) 0%, rgba(253, 244, 236, 0.98) 100%);
-      border: 1px solid rgba(222, 198, 168, 0.85);
+      background: linear-gradient(168deg, rgba(16, 17, 29, 0.95) 0%, rgba(28, 15, 26, 0.95) 100%);
+      border: 1px solid rgba(255, 228, 190, 0.24);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       box-shadow:
-        0 28px 70px rgba(72, 49, 25, 0.22),
-        0 4px 16px rgba(72, 49, 25, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        0 28px 80px rgba(0, 0, 0, 0.86),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
       max-height: 88vh;
       overflow-y: auto;
       scrollbar-width: thin;
-      scrollbar-color: rgba(184, 134, 53, 0.35) transparent;
+      scrollbar-color: rgba(255, 214, 165, 0.28) transparent;
     }
 
     .gift-modal-card::-webkit-scrollbar {
@@ -183,13 +181,13 @@
     }
 
     .gift-modal-card::-webkit-scrollbar-thumb {
-      background: rgba(184, 134, 53, 0.35);
+      background: rgba(255, 214, 165, 0.28);
       border-radius: 999px;
     }
 
     .gift-photo-frame {
-      background: rgba(247, 238, 226, 0.8);
-      border: 1px solid rgba(222, 198, 168, 0.7);
+      background: rgba(6, 8, 16, 0.65);
+      border: 1px solid rgba(255, 232, 200, 0.16);
     }
 
     /* Hiệu ứng mở / đóng mượt cho overlay */
@@ -246,7 +244,7 @@
     <div id="stage-wrapper" class="relative inline-block leading-none">
       <canvas
         id="sceneCanvas"
-        class="gift-stage gift-stage-waiting block bg-[#fdf6ec] cursor-pointer"
+        class="gift-stage gift-stage-waiting block bg-[#03050a] cursor-pointer"
         aria-label="Cây thông Giáng sinh ASCII 3D"
       ></canvas>
 
@@ -280,7 +278,7 @@
     <!-- Dòng gợi ý mảnh mai bên dưới thiệp -->
     <p
       id="dedication-line"
-      class="serif-font italic text-[13px] sm:text-sm tracking-[0.10em] text-[#8a6a52]/80 opacity-0 transition-opacity duration-1000 text-center"
+      class="serif-font italic text-[13px] sm:text-sm tracking-[0.10em] text-amber-100/60 opacity-0 transition-opacity duration-1000 text-center"
     >
     </p>
   </main>
@@ -290,14 +288,14 @@
     id="toast-msg"
     role="status"
     aria-live="polite"
-    class="pointer-events-none opacity-0 translate-y-1 fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-1.5 rounded-full bg-[#fffaf4]/95 border border-[#e5d7c3] text-[#5a4638] text-xs font-medium shadow-xl backdrop-blur-md"
+    class="pointer-events-none opacity-0 translate-y-1 fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-1.5 rounded-full bg-slate-900/90 border border-amber-200/25 text-amber-100 text-xs font-medium shadow-xl backdrop-blur-md"
   ></div>
 
   <!-- Màn hình mở quà tinh giản (giữ bất ngờ và mở khóa âm thanh hộp nhạc) -->
-  <div id="gift-overlay" class="fade-layer fixed inset-0 z-40 flex items-center justify-center px-5 bg-[#fbf3e8]/55 backdrop-blur-[5px]">
+  <div id="gift-overlay" class="fade-layer fixed inset-0 z-40 flex items-center justify-center px-5 bg-[#03050a]/30 backdrop-blur-[4px]">
     <div class="gift-envelope w-full max-w-[330px] rounded-[28px] px-7 py-8 sm:py-9 flex flex-col items-center text-center">
-      <div class="float-soft mb-4 flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-br from-rose-200/50 to-amber-100/70 border border-[#e2c8a6]">
-        <svg class="w-7 h-7 text-[#b88635]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <div class="float-soft mb-4 flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-br from-rose-300/20 to-amber-200/20 border border-amber-200/30">
+        <svg class="w-7 h-7 text-amber-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="8" width="18" height="4" rx="1"></rect>
           <path d="M12 8v13"></path>
           <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
@@ -305,10 +303,10 @@
         </svg>
       </div>
 
-      <h1 id="intro-title" class="serif-font text-[38px] sm:text-[42px] font-semibold leading-tight text-[#3a2a20]">
+      <h1 id="intro-title" class="serif-font text-[38px] sm:text-[42px] font-semibold leading-tight text-amber-50">
         Merry Christmas
       </h1>
-      <p id="intro-subtitle" class="mt-2 mb-6 text-sm font-light text-[#7a6b60] leading-relaxed">
+      <p id="intro-subtitle" class="mt-2 mb-6 text-sm font-light text-slate-200/80 leading-relaxed">
         Món quà nhỏ gửi riêng đến em
       </p>
 
@@ -324,7 +322,7 @@
   </div>
 
   <!-- Hộp nội dung mở ra từ từng hộp quà (thư + ảnh kỉ niệm tùy chọn) -->
-  <div id="gift-modal" class="modal-layer is-hidden fixed inset-0 z-50 flex items-center justify-center px-4 py-6 bg-[#f5e8d8]/60 backdrop-blur-md">
+  <div id="gift-modal" class="modal-layer is-hidden fixed inset-0 z-50 flex items-center justify-center px-4 py-6 bg-[#02040a]/70 backdrop-blur-md">
     <div id="gift-modal-card" class="gift-modal-card relative w-full max-w-[440px] rounded-[26px] overflow-hidden">
       <!-- Dải màu nhỏ trên đỉnh thẻ đổi theo đúng màu hộp quà (Vàng / Đỏ / Xanh) -->
       <div id="gift-modal-accent" class="h-1 w-full bg-gradient-to-r from-amber-300 via-rose-300 to-amber-300"></div>
@@ -332,14 +330,14 @@
       <div class="px-6 py-6 sm:px-8 sm:py-7 text-left">
         <!-- Header nhỏ: nhãn hộp quà + nút đóng -->
         <div class="flex items-center justify-between gap-3 mb-4">
-          <span id="gift-modal-tag" class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[#8a6a52]">
+          <span id="gift-modal-tag" class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-amber-100/70">
             <span id="gift-modal-dot" class="w-2 h-2 rounded-full bg-amber-300"></span>
             <span id="gift-modal-tag-text">Món quà 1</span>
           </span>
           <button
             id="btn-close-gift"
             type="button"
-            class="w-8 h-8 rounded-full flex items-center justify-center text-[#8a6a52] hover:text-[#3a2a20] hover:bg-black/5 transition-colors"
+            class="w-8 h-8 rounded-full flex items-center justify-center text-amber-100/60 hover:text-amber-100 hover:bg-white/10 transition-colors"
             aria-label="Đóng hộp quà"
           >
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -356,20 +354,20 @@
             alt="Ảnh kỉ niệm Giáng sinh"
             class="w-full max-h-60 sm:max-h-64 object-cover block"
           />
-          <figcaption id="gift-modal-caption" class="hidden px-3.5 py-2 text-xs italic text-[#7a6b60] text-center bg-[#f3e6d6]/70"></figcaption>
+          <figcaption id="gift-modal-caption" class="hidden px-3.5 py-2 text-xs italic text-amber-100/70 text-center bg-black/25"></figcaption>
         </figure>
 
         <!-- Tiêu đề & nội dung bức thư -->
-        <h2 id="gift-modal-title" class="serif-font text-2xl sm:text-[27px] font-semibold text-[#3a2a20] leading-snug mb-3"></h2>
-        <div id="gift-modal-body" class="serif-font text-[18px] sm:text-[19px] leading-[1.68] text-[#4b3a30] space-y-3"></div>
+        <h2 id="gift-modal-title" class="serif-font text-2xl sm:text-[27px] font-semibold text-amber-50 leading-snug mb-3"></h2>
+        <div id="gift-modal-body" class="serif-font text-[18px] sm:text-[19px] leading-[1.68] text-slate-100/90 space-y-3"></div>
 
         <!-- Chữ ký & chuyển nhanh giữa 3 hộp quà -->
-        <div class="mt-6 pt-4 border-t border-[#e8d6c0] flex items-center justify-between gap-3">
+        <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
           <div>
-            <p id="gift-modal-date" class="text-[10px] uppercase tracking-[0.2em] text-[#a08a76]"></p>
-            <p class="serif-font text-base sm:text-lg text-[#7a6152] leading-tight mt-0.5">
-              <span id="gift-modal-signoff" class="italic text-[#8a6a52]"></span>
-              <span id="gift-modal-sender" class="font-semibold text-[#b05b3e] ml-1"></span>
+            <p id="gift-modal-date" class="text-[10px] uppercase tracking-[0.2em] text-amber-100/45"></p>
+            <p class="serif-font text-base sm:text-lg text-amber-100/85 leading-tight mt-0.5">
+              <span id="gift-modal-signoff" class="italic text-amber-100/65"></span>
+              <span id="gift-modal-sender" class="font-semibold text-amber-200 ml-1"></span>
             </p>
           </div>
 
@@ -385,7 +383,7 @@
                 <path d="m15 18-6-6 6-6"></path>
               </svg>
             </button>
-            <span id="gift-modal-counter" class="text-[11px] text-[#8a6a52] min-w-[2.2rem] text-center">1/3</span>
+            <span id="gift-modal-counter" class="text-[11px] text-amber-100/60 min-w-[2.2rem] text-center">1/3</span>
             <button
               id="btn-next-gift"
               type="button"
@@ -1043,13 +1041,13 @@
         if (age < 0.34) {
           sceneCtx.globalAlpha = smooth(age / 0.34);
         }
-        sceneCtx.fillStyle = 'rgba(132, 92, 80, 0.2)';
+        sceneCtx.fillStyle = '#17283d';
         sceneCtx.beginPath();
         sceneCtx.ellipse(cx, cy, Math.max(1, rx), Math.max(1, ry), 0, 0, TAU);
         sceneCtx.fill();
 
         const midY = (top + bottom) / 2;
-        sceneCtx.strokeStyle = 'rgba(132, 92, 80, 0.3)';
+        sceneCtx.strokeStyle = '#495f7a';
         sceneCtx.lineWidth = 2;
         sceneCtx.beginPath();
         sceneCtx.moveTo(left + 8, midY);
@@ -1137,7 +1135,7 @@
 
         for (let i = 0; i < sparkles.length; i++) {
           const [px, py, lit] = sparkles[i];
-          sceneCtx.fillStyle = lit ? '#f2c14e' : '#e7a4b0';
+          sceneCtx.fillStyle = lit ? '#f1fcff' : '#91b7d0';
           sceneCtx.fillRect(px - 1, py - 3, 1, 7);
           sceneCtx.fillRect(px + 1, py - 3, 1, 7);
           sceneCtx.fillRect(px - 2, py - 1, 5, 1);
@@ -1164,41 +1162,40 @@
             this.symbol[i] = rng.choiceChar('..+**+..*');
           }
 
+          const skySmall = document.createElement('canvas');
+          skySmall.width = COLS;
+          skySmall.height = ROWS;
+          const sctx = skySmall.getContext('2d');
+          const img = sctx.createImageData(COLS, ROWS);
+          for (let yy = 0; yy < ROWS; yy++) {
+            for (let xx = 0; xx < COLS; xx++) {
+              const sky = Math.exp(-(((xx - CENTER) / 40) ** 2) - (((yy - 37) / 35) ** 2));
+              const idx = (yy * COLS + xx) * 4;
+              img.data[idx] = Math.min(255, Math.floor(3 + sky * 2));
+              img.data[idx + 1] = Math.min(255, Math.floor(5 + sky * 10));
+              img.data[idx + 2] = Math.min(255, Math.floor(10 + sky * 13));
+              img.data[idx + 3] = 255;
+            }
+          }
+          sctx.putImageData(img, 0, 0);
+
           this.bgCanvas = document.createElement('canvas');
           this.bgCanvas.width = WIDTH;
           this.bgCanvas.height = CARD_HEIGHT;
           const bctx = this.bgCanvas.getContext('2d');
           bctx.imageSmoothingEnabled = true;
-          const base = bctx.createLinearGradient(0, 0, 0, CARD_HEIGHT);
-          base.addColorStop(0, '#fffdf9');
-          base.addColorStop(0.55, '#fbf2e6');
-          base.addColorStop(1, '#f3e4d3');
-          bctx.fillStyle = base;
-          bctx.fillRect(0, 0, WIDTH, CARD_HEIGHT);
-
-          const glows = [
-            [WIDTH * 0.5, CARD_HEIGHT * 0.36, WIDTH * 0.58, 'rgba(255, 255, 255, 0.92)', 'rgba(255, 246, 236, 0)'],
-            [WIDTH * 0.16, CARD_HEIGHT * 0.84, WIDTH * 0.52, 'rgba(244, 196, 196, 0.34)', 'rgba(244, 196, 196, 0)'],
-            [WIDTH * 0.86, CARD_HEIGHT * 0.16, WIDTH * 0.5, 'rgba(244, 210, 160, 0.3)', 'rgba(244, 210, 160, 0)'],
-          ];
-          for (const [gx, gy, gr, c0, c1] of glows) {
-            const rg = bctx.createRadialGradient(gx, gy, 8, gx, gy, gr);
-            rg.addColorStop(0, c0);
-            rg.addColorStop(1, c1);
-            bctx.fillStyle = rg;
-            bctx.fillRect(0, 0, WIDTH, CARD_HEIGHT);
-          }
+          bctx.drawImage(skySmall, 0, 0, WIDTH, CARD_HEIGHT);
 
           const gx = [], gy = [], gr = [], gg = [], gb = [];
           for (let yy = 0; yy < ROWS; yy++) {
             for (let xx = 0; xx < COLS; xx++) {
-              if (yy >= 36 && rng.random() > 0.38) {
+              if (yy >= 36 && rng.random() > 0.10) {
                 const ice = rng.uniform(0.17, 0.64);
                 gy.push(yy);
                 gx.push(xx);
-                gr.push(218 + ice * 30);
-                gg.push(182 + ice * 38);
-                gb.push(170 + ice * 38);
+                gr.push(ice * 91);
+                gg.push(ice * 131);
+                gb.push(ice * 179);
               }
             }
           }
@@ -1230,21 +1227,14 @@
             const pulse = 0.76 + 0.24 * Math.sin(2 * ts + ph);
             const shade = (0.32 + 0.64 * this.speed[i]) * pulse;
             const ci = pad + y * COLS + x;
-            const sym = this.symbol[i];
-            chars[ci] = sym;
+            chars[ci] = this.symbol[i];
             const c3 = ci * 3;
-            if (sym === 42 || sym === 43) {
-              ink[c3] = 196 + shade * 50;
-              ink[c3 + 1] = 146 + shade * 45;
-              ink[c3 + 2] = 76 + shade * 40;
-            } else {
-              ink[c3] = 198 + shade * 46;
-              ink[c3 + 1] = 128 + shade * 46;
-              ink[c3 + 2] = 146 + shade * 44;
-            }
-            glow[c3] = shade * 16;
-            glow[c3 + 1] = shade * 9;
-            glow[c3 + 2] = shade * 10;
+            ink[c3] = shade * 222;
+            ink[c3 + 1] = shade * 237;
+            ink[c3 + 2] = shade * 255;
+            glow[c3] = shade * 12;
+            glow[c3 + 1] = shade * 17;
+            glow[c3 + 2] = shade * 23;
           }
         }
       }
@@ -1315,10 +1305,10 @@
           }
 
           this.ornamentColors = [
-            [225, 42, 72],
-            [236, 162, 44],
-            [126, 176, 220],
-            [226, 86, 106],
+            [255, 37, 75],
+            [255, 191, 55],
+            [205, 235, 255],
+            [255, 87, 99],
           ];
           this.baubles = [];
           const layers = [[18, 4], [24, 6], [30, 8], [36, 10], [42, 12], [49, 14]];
@@ -1384,12 +1374,12 @@
             const shade = (0.51 + 0.58 * light) * this.tint[id];
             const fresh = 1 - smooth(age / 0.52);
 
-            let cr = 20 + shade * 60;
-            let cg = 92 + shade * 104;
-            let cb = 48 + shade * 58;
-            cr += (246 - cr) * fresh * 0.7;
-            cg += (236 - cg) * fresh * 0.7;
-            cb += (178 - cb) * fresh * 0.7;
+            let cr = shade * 63 + 3;
+            let cg = shade * 201 + 21;
+            let cb = shade * 109 + 12;
+            cr += (WHITE[0] - cr) * fresh;
+            cg += (WHITE[1] - cg) * fresh;
+            cb += (WHITE[2] - cb) * fresh;
 
             const ci = pad + cell;
             chars[ci] = fresh > 0.45 ? 35 : this.letters[id];
@@ -1397,7 +1387,7 @@
             ink[c3] = cr;
             ink[c3 + 1] = cg;
             ink[c3 + 2] = cb;
-            const gmul = 0.04 + 0.1 * fresh;
+            const gmul = 0.067 + 0.23 * fresh;
             glow[c3] = cr * gmul;
             glow[c3 + 1] = cg * gmul;
             glow[c3 + 2] = cb * gmul;
@@ -1425,20 +1415,15 @@
               const p = Math.pow(0.5 + 0.5 * Math.cos(4.2 * t + this.lag[i]), 3);
               const ci = pad + cell;
               chars[ci] = lit ? (p > 0.52 ? 64 : 111) : (i % 3 ? 43 : 42);
-              const halo = lit ? 0.08 + p * 0.2 : 0.015;
+              const tone = lit * 0.38 + 0.61 + 0.28 * p;
+              const halo = 0.13 + lit * (0.26 + p * 1.46);
               const c3 = ci * 3;
-              if (lit) {
-                ink[c3] = 214 + p * 41;
-                ink[c3 + 1] = 132 + p * 62;
-                ink[c3 + 2] = 38 + p * 30;
-              } else {
-                ink[c3] = 190;
-                ink[c3 + 1] = 148;
-                ink[c3 + 2] = 96;
-              }
+              ink[c3] = tone * 255;
+              ink[c3 + 1] = tone * 232;
+              ink[c3 + 2] = tone * 159;
               glow[c3] = halo * 255;
-              glow[c3 + 1] = halo * 180;
-              glow[c3 + 2] = halo * 70;
+              glow[c3 + 1] = halo * 189;
+              glow[c3 + 2] = halo * 89;
             }
           }
         }
@@ -1476,9 +1461,9 @@
               ink[c3] = br0 + br * (WHITE[0] - br0);
               ink[c3 + 1] = br1 + br * (WHITE[1] - br1);
               ink[c3 + 2] = br2 + br * (WHITE[2] - br2);
-              glow[c3] = br0 * 0.1;
-              glow[c3 + 1] = br1 * 0.1;
-              glow[c3 + 2] = br2 * 0.1;
+              glow[c3] = br0 * 0.24;
+              glow[c3 + 1] = br1 * 0.24;
+              glow[c3 + 2] = br2 * 0.24;
             }
           }
         }
@@ -2569,60 +2554,54 @@
                     if ((dx2 || dy2) && !occ(x + dx2, y + dy2)) emptyN++;
                   }
                 }
-                const boundary = emptyN >= 2 || cv < 0.55;
+                const boundary = (emptyN >= 2 || cv < 0.55) && cv > 0.35;
                 const dk = dark[i], md = mid[i], pk = pink[i], yl = yellow[i], gr = green[i];
 
-                let fillR = 255, fillG = 253, fillB = 250, fillA = 0;
-                if (pk > 0.26) { fillR = 250; fillG = 208; fillB = 224; fillA = 232; }
-                else if (yl > 0.2) { fillR = 252; fillG = 233; fillB = 170; fillA = 232; }
-                else if (gr > 0.18) { fillR = 216; fillG = 238; fillB = 208; fillA = 232; }
-                else if (cv > 0.2) { fillA = Math.min(255, Math.round(cv * 600)); }
-
-                let chCode = 32, inkR = 92, inkG = 68, inkB = 72;
+                // Nét viền phát sáng trên nền tối: thân tối mờ che cây phía sau, viền + chi tiết màu nổi lên
+                let chCode = 32, inkR = 255, inkG = 255, inkB = 255;
+                let fillR = 26, fillG = 18, fillB = 32, fillA = 248;
+                let glowR = 0, glowG = 0, glowB = 0;
                 if (fresh > 0.45) {
                   chCode = 42;
-                  fillR = 255; fillG = 250; fillB = 250; fillA = Math.max(fillA, 190);
-                  inkR = 232; inkG = 132; inkB = 166;
-                } else if (dk > 0.52) {
-                  chCode = 64;
-                  inkR = 84; inkG = 60; inkB = 64;
-                } else if (dk > 0.24) {
-                  chCode = 120;
-                  inkR = 116; inkG = 86; inkB = 90;
-                } else if (dk > 0.08) {
-                  chCode = 43; inkR = 132; inkG = 100; inkB = 104;
-                } else if (dk > 0.02) {
-                  chCode = 58; inkR = 152; inkG = 120; inkB = 124;
-                } else if (pk > 0.26) {
-                  chCode = pk > 0.4 ? 111 : 43;
-                  inkR = 200; inkG = 92; inkB = 134;
-                } else if (yl > 0.2) {
-                  chCode = 42;
-                  inkR = 196; inkG = 146; inkB = 40;
-                } else if (gr > 0.18) {
+                  inkR = 255; inkG = 196; inkB = 224;
+                  fillR = 255; fillG = 140; fillB = 185; fillA = 190;
+                  glowR = 120; glowG = 65; glowB = 92;
+                } else if (pk > 0.2) {
+                  chCode = pk > 0.45 ? 111 : 58;
+                  inkR = 255; inkG = 160; inkB = 202;
+                  fillR = 150; fillG = 36; fillB = 86; fillA = 200;
+                  glowR = 135; glowG = 56; glowB = 98;
+                } else if (yl > 0.15) {
+                  chCode = 43;
+                  inkR = 255; inkG = 230; inkB = 130;
+                  fillR = 140; fillG = 104; fillB = 26; fillA = 200;
+                  glowR = 130; glowG = 102; glowB = 45;
+                } else if (gr > 0.14) {
                   chCode = 118;
-                  inkR = 86; inkG = 144; inkB = 84;
-                } else if (!boundary && md > 0.1 && peak[i] < 0.76) {
-                  chCode = 120;
-                  inkR = 96; inkG = 72; inkB = 76;
-                } else if (md > 0.34) {
-                  chCode = boundary ? 120 : 43;
-                  inkR = 140; inkG = 110; inkB = 114;
-                } else if (md > 0.18) {
-                  chCode = boundary || md > 0.25 ? 43 : 58;
-                  inkR = 148; inkG = 118; inkB = 122;
-                } else if (boundary && cv > 0.32) {
-                  chCode = 58;
-                  inkR = 178; inkG = 146; inkB = 146;
+                  inkR = 140; inkG = 235; inkB = 175;
+                  fillR = 30; fillG = 96; fillB = 60; fillA = 200;
+                  glowR = 50; glowG = 106; glowB = 72;
+                } else if (boundary) {
+                  chCode = cv > 0.45 ? 35 : 43;
+                  inkR = 255; inkG = 244; inkB = 235;
+                  glowR = 86; glowG = 74; glowB = 78;
+                } else if (dk > 0.1) {
+                  chCode = dk > 0.45 ? 64 : 120;
+                  inkR = 255; inkG = 232; inkB = 226;
+                  glowR = 105; glowG = 82; glowB = 72;
+                } else if (md > 0.16 && peak[i] < 0.84) {
+                  chCode = md > 0.36 ? 43 : 58;
+                  inkR = 255; inkG = 190; inkB = 214;
+                  glowR = 90; glowG = 52; glowB = 72;
                 } else if (cv < 0.4) {
                   chCode = 46;
-                  inkR = 205; inkG = 175; inkB = 165;
+                  inkR = 220; inkG = 170; inkB = 195;
+                  fillA = 180;
+                  glowR = 24; glowG = 14; glowB = 20;
                 }
 
                 const c3 = i * 3;
-                if (cv > 0.25) {
-                  glowRaw[c3] = 1; glowRaw[c3 + 1] = 1; glowRaw[c3 + 2] = 1;
-                }
+                glowRaw[c3] = glowR; glowRaw[c3 + 1] = glowG; glowRaw[c3 + 2] = glowB;
 
                 if (chCode === 32 && fillA === 0) continue;
 
@@ -2649,17 +2628,18 @@
             const gData = cache.glowImg.data;
             for (let i = 0; i < w * h; i++) {
               const o = i * 4, c3 = i * 3;
-              const sh = cache.glowOut[c3] * 255 * 0.36;
-              gData[o] = 92; gData[o + 1] = 64; gData[o + 2] = 52;
-              gData[o + 3] = sh > 255 ? 255 : sh;
+              gData[o] = cache.glowOut[c3] > 255 ? 255 : cache.glowOut[c3];
+              gData[o + 1] = cache.glowOut[c3 + 1] > 255 ? 255 : cache.glowOut[c3 + 1];
+              gData[o + 2] = cache.glowOut[c3 + 2] > 255 ? 255 : cache.glowOut[c3 + 2];
+              gData[o + 3] = 230;
             }
             this.embedGlowCanvas.width = w;
             this.embedGlowCanvas.height = h;
             this.embedGlowCtx.putImageData(cache.glowImg, 0, 0);
             sceneCtx.save();
-            sceneCtx.globalCompositeOperation = 'source-over';
+            sceneCtx.globalCompositeOperation = 'lighter';
             sceneCtx.imageSmoothingEnabled = true;
-            sceneCtx.drawImage(this.embedGlowCanvas, destX - 2, destY + 3, pxW + 8, pxH + 9);
+            sceneCtx.drawImage(this.embedGlowCanvas, destX - 4, destY - 4, pxW + 8, pxH + 8);
             sceneCtx.restore();
 
             this.embedFgCanvas.width = pxW;
@@ -2755,12 +2735,12 @@
               const ci = pad + j * COLS + (CENTER + k);
               this.chars[ci] = bark.charCodeAt(k + half);
               const c3 = ci * 3;
-              this.ink[c3] = 146;
-              this.ink[c3 + 1] = 96;
-              this.ink[c3 + 2] = 58;
-              this.glow[c3] = 4;
-              this.glow[c3 + 1] = 2;
-              this.glow[c3 + 2] = 1;
+              this.ink[c3] = 221;
+              this.ink[c3 + 1] = 137;
+              this.ink[c3 + 2] = 72;
+              this.glow[c3] = 25;
+              this.glow[c3 + 1] = 11;
+              this.glow[c3 + 2] = 2;
             }
           }
         }
@@ -2839,7 +2819,7 @@
           this.fgCtx.putImageData(this.fgImg, 0, 0);
 
           sctx.save();
-          sctx.globalCompositeOperation = 'source-over';
+          sctx.globalCompositeOperation = 'lighter';
           sctx.drawImage(this.fgCanvas, 0, 0);
           sctx.restore();
         }
@@ -3232,7 +3212,7 @@
 
         spawnBurst(x, y) {
           const symbols = ['♥', '✦', '★', '·'];
-          const colors = ['#e78fae', '#d6a24e', '#f3c56b', '#eaa6b8'];
+          const colors = ['#ffb3d1', '#ffe49e', '#fff5f9', '#ffd1e3'];
           for (let i = 0; i < 14; i++) {
             const ang = (i / 14) * TAU + (Math.random() - 0.5) * 0.45;
             const spd = 45 + Math.random() * 88;
@@ -3259,8 +3239,8 @@
               const s = this.stars[i];
               const tw = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(tSec * s.speed + s.phase));
               ctx.fillStyle = s.warm
-                ? `rgba(210, 158, 82, ${tw * 0.48})`
-                : `rgba(226, 150, 172, ${tw * 0.44})`;
+                ? `rgba(255, 236, 198, ${tw * 0.68})`
+                : `rgba(218, 236, 255, ${tw * 0.58})`;
               ctx.beginPath();
               ctx.arc(s.x * this.w, s.y * this.h, s.r, 0, TAU);
               ctx.fill();
@@ -3275,32 +3255,13 @@
               const px = modPos(f.x + Math.sin(ts * 0.7 + f.phase) * 0.02 + ts * f.drift, 1.06) - 0.03;
               const x = px * this.w;
               const y = py * this.h;
-              ctx.save();
-              if (i % 5 === 0) {
-                ctx.translate(x, y);
-                ctx.rotate(tSec * 0.8 + f.phase);
-                ctx.globalAlpha = 0.42;
-                ctx.fillStyle = '#e7a4b0';
-                ctx.beginPath();
-                ctx.ellipse(0, 0, f.r * 1.2, f.r * 0.62, 0, 0, TAU);
-                ctx.fill();
-              } else if (i % 5 === 1) {
-                ctx.globalAlpha = 0.55;
-                ctx.fillStyle = '#c9973f';
-                ctx.font = `${Math.round(f.r * 3.4)}px serif`;
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText('✦', x, y);
-              } else {
-                ctx.globalAlpha = Math.min(1, f.alpha * 1.5);
-                ctx.shadowColor = 'rgba(184, 134, 53, 0.35)';
-                ctx.shadowBlur = 4;
-                ctx.fillStyle = '#ffffff';
-                ctx.beginPath();
-                ctx.arc(x, y, f.r, 0, TAU);
-                ctx.fill();
-              }
-              ctx.restore();
+              const g = ctx.createRadialGradient(x, y, 0, x, y, f.r * 1.9);
+              g.addColorStop(0, `rgba(240, 248, 255, ${f.alpha})`);
+              g.addColorStop(1, 'rgba(240, 248, 255, 0)');
+              ctx.fillStyle = g;
+              ctx.beginPath();
+              ctx.arc(x, y, f.r * 1.9, 0, TAU);
+              ctx.fill();
             }
           }
 
@@ -3461,7 +3422,7 @@
             giftModalImg.dataset.fallbackUsed = '';
             giftModalImg.src = imgSrc;
             giftModalImg.className = gift.imageFit === 'contain'
-              ? 'w-full max-h-64 object-contain bg-[#f3e6d6]/70 block'
+              ? 'w-full max-h-64 object-contain bg-black/40 block'
               : 'w-full max-h-60 sm:max-h-64 object-cover block';
             giftModalFigure.classList.remove('hidden');
             const cap = (gift.caption || '').trim();
