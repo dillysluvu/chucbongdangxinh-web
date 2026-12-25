@@ -30,28 +30,28 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Nền bầu trời đêm mùa đông với ánh cực quang xanh - hồng dịu mắt */
+    /* Nền bầu trời đêm Giáng sinh ấm áp: xanh thông đậm, vàng ánh nến và đỏ nhung */
     .winter-backdrop {
       background:
-        radial-gradient(ellipse 68% 48% at 50% 42%, rgba(21, 74, 88, 0.28) 0%, transparent 70%),
-        radial-gradient(ellipse 52% 40% at 18% 82%, rgba(168, 52, 98, 0.16) 0%, transparent 65%),
-        radial-gradient(ellipse 52% 38% at 84% 18%, rgba(212, 160, 82, 0.10) 0%, transparent 65%),
-        linear-gradient(180deg, #02040a 0%, #050914 55%, #070510 100%);
+        radial-gradient(ellipse 64% 46% at 50% 44%, rgba(255, 198, 118, 0.10) 0%, rgba(22, 68, 56, 0.22) 38%, transparent 72%),
+        radial-gradient(ellipse 52% 40% at 16% 84%, rgba(138, 28, 48, 0.18) 0%, transparent 65%),
+        radial-gradient(ellipse 52% 38% at 84% 18%, rgba(212, 162, 82, 0.12) 0%, transparent 65%),
+        linear-gradient(180deg, #060b16 0%, #091722 46%, #0d1f26 74%, #150b12 100%);
     }
 
     .serif-font {
       font-family: 'Cormorant Garamond', Georgia, serif;
     }
 
-    /* Khung thiệp chính nổi bật êm ái, hòa vào không gian đêm */
+    /* Khung thiệp chính nổi bật êm ái, hòa vào không gian đêm Giáng sinh */
     .gift-stage {
       border-radius: 28px;
-      border: 1px solid rgba(255, 224, 178, 0.18);
+      border: 1px solid rgba(255, 224, 178, 0.22);
       box-shadow:
         0 28px 80px rgba(0, 0, 0, 0.88),
-        0 0 60px rgba(24, 92, 102, 0.22),
-        0 0 90px rgba(244, 114, 182, 0.08),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+        0 0 65px rgba(24, 88, 68, 0.24),
+        0 0 95px rgba(196, 62, 84, 0.10),
+        inset 0 0 0 1px rgba(255, 240, 214, 0.06);
       transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.0s ease, filter 1.0s ease;
     }
 
@@ -1153,49 +1153,191 @@
           this.phase = new Float32Array(MAX_SNOW);
           this.speed = new Float32Array(MAX_SNOW);
           this.symbol = new Uint8Array(MAX_SNOW);
+          this.depth = new Float32Array(MAX_SNOW);
 
           for (let i = 0; i < MAX_SNOW; i++) {
             this.x[i] = rng.random();
             this.y[i] = rng.random();
             this.phase[i] = rng.random();
             this.speed[i] = rng.random();
-            this.symbol[i] = rng.choiceChar('..+**+..*');
+            this.depth[i] = rng.random();
+            this.symbol[i] = rng.choiceChar('...++**.*');
           }
 
-          const skySmall = document.createElement('canvas');
-          skySmall.width = COLS;
-          skySmall.height = ROWS;
-          const sctx = skySmall.getContext('2d');
-          const img = sctx.createImageData(COLS, ROWS);
-          for (let yy = 0; yy < ROWS; yy++) {
-            for (let xx = 0; xx < COLS; xx++) {
-              const sky = Math.exp(-(((xx - CENTER) / 40) ** 2) - (((yy - 37) / 35) ** 2));
-              const idx = (yy * COLS + xx) * 4;
-              img.data[idx] = Math.min(255, Math.floor(3 + sky * 2));
-              img.data[idx + 1] = Math.min(255, Math.floor(5 + sky * 10));
-              img.data[idx + 2] = Math.min(255, Math.floor(10 + sky * 13));
-              img.data[idx + 3] = 255;
-            }
-          }
-          sctx.putImageData(img, 0, 0);
-
+          // Nền trời đêm Giáng sinh có chiều sâu: xanh đêm đậm → xanh thông chạng vạng → đồi tuyết ánh trăng
           this.bgCanvas = document.createElement('canvas');
           this.bgCanvas.width = WIDTH;
           this.bgCanvas.height = CARD_HEIGHT;
           const bctx = this.bgCanvas.getContext('2d');
-          bctx.imageSmoothingEnabled = true;
-          bctx.drawImage(skySmall, 0, 0, WIDTH, CARD_HEIGHT);
 
+          const skyGrad = bctx.createLinearGradient(0, 0, 0, CARD_HEIGHT);
+          skyGrad.addColorStop(0.0, '#060c1a');
+          skyGrad.addColorStop(0.32, '#0a1829');
+          skyGrad.addColorStop(0.60, '#0e2430');
+          skyGrad.addColorStop(0.76, '#142d37');
+          skyGrad.addColorStop(0.90, '#132433');
+          skyGrad.addColorStop(1.0, '#0c1824');
+          bctx.fillStyle = skyGrad;
+          bctx.fillRect(0, 0, WIDTH, CARD_HEIGHT);
+
+          // Ánh vàng ấm dịu phía sau cây thông để nổi bật không khí Noel
+          const treeHalo = bctx.createRadialGradient(WIDTH * 0.5, CARD_HEIGHT * 0.44, 30, WIDTH * 0.5, CARD_HEIGHT * 0.46, 360);
+          treeHalo.addColorStop(0.0, 'rgba(255, 206, 132, 0.14)');
+          treeHalo.addColorStop(0.35, 'rgba(28, 92, 74, 0.18)');
+          treeHalo.addColorStop(0.72, 'rgba(128, 34, 54, 0.08)');
+          treeHalo.addColorStop(1.0, 'rgba(0, 0, 0, 0)');
+          bctx.fillStyle = treeHalo;
+          bctx.fillRect(0, 0, WIDTH, CARD_HEIGHT);
+
+          // Rừng sao đêm nhỏ li ti (tập trung ở nửa trên bầu trời)
+          this.bgStars = [];
+          for (let i = 0; i < 64; i++) {
+            const sx = rng.uniform(18, WIDTH - 18);
+            const sy = rng.uniform(54, CARD_HEIGHT * 0.72);
+            const sr = rng.uniform(0.7, 2.0);
+            const warm = rng.random() > 0.35;
+            const alpha = rng.uniform(0.28, 0.85);
+            this.bgStars.push({ x: sx, y: sy, r: sr, warm, alpha, phase: rng.random() * TAU });
+            const sg = bctx.createRadialGradient(sx, sy, 0, sx, sy, sr * 3.2);
+            sg.addColorStop(0, warm ? `rgba(255, 240, 200, ${alpha})` : `rgba(210, 234, 255, ${alpha})`);
+            sg.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            bctx.fillStyle = sg;
+            bctx.beginPath();
+            bctx.arc(sx, sy, sr * 3.2, 0, TAU);
+            bctx.fill();
+          }
+
+          // Vầng trăng bạc dịu góc trên trái (vẽ lưỡi liềm trên canvas phụ để ánh hào quang xuyên mượt)
+          const moonX = 112, moonY = 128;
+          const moonHalo = bctx.createRadialGradient(moonX, moonY, 10, moonX, moonY, 104);
+          moonHalo.addColorStop(0, 'rgba(255, 244, 214, 0.22)');
+          moonHalo.addColorStop(0.42, 'rgba(186, 218, 246, 0.08)');
+          moonHalo.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          bctx.fillStyle = moonHalo;
+          bctx.beginPath();
+          bctx.arc(moonX, moonY, 104, 0, TAU);
+          bctx.fill();
+          const moonC = document.createElement('canvas');
+          moonC.width = 64; moonC.height = 64;
+          const mctx = moonC.getContext('2d');
+          mctx.beginPath();
+          mctx.arc(32, 32, 22, 0, TAU);
+          mctx.fillStyle = 'rgba(255, 246, 222, 0.90)';
+          mctx.fill();
+          mctx.globalCompositeOperation = 'destination-out';
+          mctx.beginPath();
+          mctx.arc(42, 27, 19, 0, TAU);
+          mctx.fill();
+          bctx.drawImage(moonC, moonX - 32, moonY - 32);
+
+          // Rừng thông xa mờ dưới chân trời
+          bctx.fillStyle = 'rgba(10, 30, 36, 0.72)';
+          const silhouettes = [38, 72, 118, 165, 558, 604, 650, 688];
+          for (let i = 0; i < silhouettes.length; i++) {
+            const tx = silhouettes[i];
+            const th = 58 + (i % 3) * 20;
+            const ty = 748 + (i % 2) * 8;
+            for (let tier = 0; tier < 3; tier++) {
+              const tw = 16 + tier * 9;
+              const topY = ty - th + tier * (th * 0.24);
+              const botY = topY + th * 0.44;
+              bctx.beginPath();
+              bctx.moveTo(tx, topY);
+              bctx.lineTo(tx - tw, botY);
+              bctx.lineTo(tx + tw, botY);
+              bctx.closePath();
+              bctx.fill();
+            }
+          }
+
+          // Hai lớp đồi tuyết ánh trăng dưới chân cây thông, hộp quà, thỏ & ông già Noel
+          const drawHill = (points, fillTop, fillBot, rimColor) => {
+            bctx.save();
+            bctx.beginPath();
+            bctx.moveTo(0, CARD_HEIGHT);
+            bctx.lineTo(points[0][0], points[0][1]);
+            for (let i = 1; i < points.length; i++) {
+              const [px, py] = points[i - 1];
+              const [nx, ny] = points[i];
+              const mx = (px + nx) * 0.5;
+              bctx.quadraticCurveTo(px, py, mx, (py + ny) * 0.5);
+            }
+            const last = points[points.length - 1];
+            bctx.lineTo(last[0], last[1]);
+            bctx.lineTo(WIDTH, CARD_HEIGHT);
+            bctx.closePath();
+            const hg = bctx.createLinearGradient(0, 720, 0, CARD_HEIGHT);
+            hg.addColorStop(0, fillTop);
+            hg.addColorStop(1, fillBot);
+            bctx.fillStyle = hg;
+            bctx.fill();
+            bctx.restore();
+
+            bctx.save();
+            bctx.beginPath();
+            bctx.moveTo(points[0][0], points[0][1]);
+            for (let i = 1; i < points.length; i++) {
+              const [px, py] = points[i - 1];
+              const [nx, ny] = points[i];
+              const mx = (px + nx) * 0.5;
+              bctx.quadraticCurveTo(px, py, mx, (py + ny) * 0.5);
+            }
+            bctx.lineTo(last[0], last[1]);
+            bctx.strokeStyle = rimColor;
+            bctx.lineWidth = 2.5;
+            bctx.stroke();
+            bctx.restore();
+          };
+
+          drawHill(
+            [[0, 756], [140, 726], [310, 748], [460, 732], [610, 722], [720, 748]],
+            'rgba(48, 76, 102, 0.85)',
+            'rgba(22, 38, 56, 0.96)',
+            'rgba(216, 236, 255, 0.34)'
+          );
+          drawHill(
+            [[0, 810], [180, 790], [360, 804], [540, 788], [720, 808]],
+            'rgba(196, 220, 240, 0.28)',
+            'rgba(32, 54, 76, 0.94)',
+            'rgba(242, 248, 255, 0.52)'
+          );
+
+          // Vệt ánh sáng vàng dịu phản chiếu trên tuyết dưới gốc cây thông & 3 hộp quà
+          const floorGlow = bctx.createRadialGradient(WIDTH * 0.5, 845, 24, WIDTH * 0.5, 848, 265);
+          floorGlow.addColorStop(0, 'rgba(255, 222, 166, 0.20)');
+          floorGlow.addColorStop(0.5, 'rgba(182, 218, 244, 0.10)');
+          floorGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          bctx.fillStyle = floorGlow;
+          bctx.fillRect(0, 760, WIDTH, 140);
+
+          // Các bông tuyết bokeh mềm cho lớp tuyết rơi có chiều sâu
+          this.softFlakes = [];
+          for (let i = 0; i < 34; i++) {
+            this.softFlakes.push({
+              x: rng.random() * WIDTH,
+              y: rng.random() * CARD_HEIGHT,
+              r: rng.uniform(1.8, 4.6),
+              spd: rng.uniform(22, 56),
+              sway: rng.uniform(12, 30),
+              phase: rng.random() * TAU,
+              alpha: rng.uniform(0.18, 0.55),
+              warm: rng.random() > 0.72,
+            });
+          }
+
+          // Lấp lánh tuyết ASCII chỉ nằm trên vùng mặt tuyết phía dưới
           const gx = [], gy = [], gr = [], gg = [], gb = [];
-          for (let yy = 0; yy < ROWS; yy++) {
+          for (let yy = 54; yy < ROWS; yy++) {
             for (let xx = 0; xx < COLS; xx++) {
-              if (yy >= 36 && rng.random() > 0.10) {
-                const ice = rng.uniform(0.17, 0.64);
+              const prob = yy < 59 ? 0.22 : 0.48;
+              if (rng.random() < prob) {
+                const sparkle = rng.uniform(0.32, 0.92);
+                const nearCenter = Math.abs(xx - CENTER) < 22 && rng.random() > 0.65;
                 gy.push(yy);
                 gx.push(xx);
-                gr.push(ice * 91);
-                gg.push(ice * 131);
-                gb.push(ice * 179);
+                gr.push(nearCenter ? sparkle * 245 : sparkle * 175);
+                gg.push(nearCenter ? sparkle * 226 : sparkle * 208);
+                gb.push(nearCenter ? sparkle * 178 : sparkle * 242);
               }
             }
           }
@@ -1204,6 +1346,47 @@
           this.groundR = new Float32Array(gr);
           this.groundG = new Float32Array(gg);
           this.groundB = new Float32Array(gb);
+        }
+
+        drawSoftSnow(sceneCtx, t) {
+          if (!CONFIG.showSnow) return;
+          const ts = t * CONFIG.snowSpeed;
+          sceneCtx.save();
+          // Sao đêm nhấp nháy nhẹ ở nửa trên
+          if (CONFIG.showStars) {
+            for (let i = 0; i < this.bgStars.length; i += 2) {
+              const st = this.bgStars[i];
+              const tw = 0.5 + 0.5 * Math.sin(t * 2.1 + st.phase);
+              if (tw < 0.35) continue;
+              sceneCtx.globalAlpha = st.alpha * tw * 0.85;
+              sceneCtx.fillStyle = st.warm ? '#ffe9b8' : '#d8eeff';
+              sceneCtx.beginPath();
+              sceneCtx.arc(st.x, st.y, st.r * (0.85 + 0.35 * tw), 0, TAU);
+              sceneCtx.fill();
+            }
+          }
+          // Tuyết mềm bokeh rơi lơ lửng tạo cảm giác mùa đông ấm áp
+          for (let i = 0; i < this.softFlakes.length; i++) {
+            const f = this.softFlakes[i];
+            const fx = modPos(f.x + Math.sin(ts * 0.7 + f.phase) * f.sway + ts * 10, WIDTH);
+            const fy = modPos(f.y + ts * f.spd, CARD_HEIGHT);
+            sceneCtx.globalAlpha = f.alpha;
+            const g = sceneCtx.createRadialGradient(fx, fy, 0, fx, fy, f.r);
+            if (f.warm) {
+              g.addColorStop(0, 'rgba(255, 245, 224, 0.95)');
+              g.addColorStop(0.55, 'rgba(255, 228, 190, 0.35)');
+              g.addColorStop(1, 'rgba(255, 228, 190, 0)');
+            } else {
+              g.addColorStop(0, 'rgba(244, 250, 255, 0.95)');
+              g.addColorStop(0.55, 'rgba(202, 228, 255, 0.38)');
+              g.addColorStop(1, 'rgba(202, 228, 255, 0)');
+            }
+            sceneCtx.fillStyle = g;
+            sceneCtx.beginPath();
+            sceneCtx.arc(fx, fy, f.r, 0, TAU);
+            sceneCtx.fill();
+          }
+          sceneCtx.restore();
         }
 
         snowfall(t, chars, ink, glow) {
@@ -1218,23 +1401,25 @@
           }
           if (!CONFIG.showSnow) return;
           const ts = t * CONFIG.snowSpeed;
-          const count = Math.max(0, Math.min(MAX_SNOW, Math.round(CONFIG.snowCount)));
+          const count = Math.max(0, Math.min(MAX_SNOW, Math.round(CONFIG.snowCount * 0.78)));
           for (let i = 0; i < count; i++) {
             const ph = TAU * this.phase[i];
-            const wind = Math.sin(1.1 * ts + ph);
-            const x = Math.floor(modPos(COLS * this.x[i] + wind * 1.7 + ts * 0.68, COLS));
-            const y = Math.floor(modPos(ROWS * this.y[i] + ts * (1.1 + 4 * this.speed[i]), ROWS));
-            const pulse = 0.76 + 0.24 * Math.sin(2 * ts + ph);
-            const shade = (0.32 + 0.64 * this.speed[i]) * pulse;
+            const dp = this.depth[i];
+            const wind = Math.sin(0.95 * ts + ph) * (1.2 + dp * 1.6);
+            const x = Math.floor(modPos(COLS * this.x[i] + wind + ts * (0.35 + dp * 0.55), COLS));
+            const y = Math.floor(modPos(ROWS * this.y[i] + ts * (0.9 + 3.2 * this.speed[i]), ROWS));
+            const pulse = 0.74 + 0.26 * Math.sin(1.9 * ts + ph);
+            const shade = (0.28 + 0.62 * dp) * pulse;
+            const warmTint = this.symbol[i] === 42 && dp > 0.72;
             const ci = pad + y * COLS + x;
             chars[ci] = this.symbol[i];
             const c3 = ci * 3;
-            ink[c3] = shade * 222;
-            ink[c3 + 1] = shade * 237;
-            ink[c3 + 2] = shade * 255;
-            glow[c3] = shade * 12;
-            glow[c3 + 1] = shade * 17;
-            glow[c3 + 2] = shade * 23;
+            ink[c3] = shade * (warmTint ? 255 : 228);
+            ink[c3 + 1] = shade * (warmTint ? 240 : 240);
+            ink[c3 + 2] = shade * (warmTint ? 204 : 255);
+            glow[c3] = shade * (warmTint ? 26 : 14);
+            glow[c3 + 1] = shade * (warmTint ? 22 : 19);
+            glow[c3 + 2] = shade * (warmTint ? 14 : 26);
           }
         }
       }
@@ -1505,104 +1690,311 @@
           const key = `${blink ? 1 : 0},${ears},${rise},${floating ? 1 : 0}`;
           if (this.poses.has(key)) return this.poses.get(key);
 
-          const pen = new PixelCanvas(48, 60);
-          const edge = '#24213b';
+          // Vẽ mượt dạng storybook vector trên canvas đúng kích thước cũ (96x120)
+          const w = 48 * this.scale;
+          const hPx = 60 * this.scale;
+          const c = document.createElement('canvas');
+          c.width = w;
+          c.height = hPx;
+          const ctx = c.getContext('2d');
+          ctx.save();
+          if (this.flip) {
+            ctx.translate(w, 0);
+            ctx.scale(-1, 1);
+          }
+          ctx.scale(this.scale, this.scale);
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+
+          const edge = '#3a2330';
           const [fur, shadow, red, ruby, trim] = this.palette;
-          const rose = '#ff91a5', pink = '#ffb6bf', gold = '#ffce50';
-          const oval = (x, y, rx, ry, fill, line = edge) =>
-            pen.ellipse([x - rx, y - ry, x + rx, y + ry], fill, line);
-
-          oval(36, 48, 4, 4, shadow);
-          oval(36, 47, 3, 3, fur, null);
-          oval(24, 46, 11, 10, shadow);
-          oval(22, 46, 9, 9, fur, null);
-          for (const x of [17, 30]) {
-            const y = 54 + (floating ? 1 : 0);
-            oval(x, y, 5, 3, shadow);
-            oval(x, y - 1, 4, 2, fur, null);
-            pen.line([x - 2, y + 1, x, y + 1], pink);
-          }
-
-          pen.polygon([[29, 40], [39, 43], [37, 48], [29, 45]], red, edge);
-          pen.line([35, 43, 34, 46], gold);
-          pen.roundedRect([12, 36, 34, 42], 3, ruby, edge);
-          pen.roundedRect([13, 37, 33, 40], 2, red);
-          oval(21, 42, 2, 2, gold, ruby);
-          pen.point([20, 41], fur);
-          for (const x of [16, 29]) {
-            if (floating) {
-              oval(x + (x < 20 ? -6 : 6), 41, 3, 4, fur);
-            } else {
-              oval(x, 46, 3, 3, fur);
-            }
-          }
-
+          const rose = '#f69ab0', pink = '#ffc4d4', gold = '#f8cb62';
           const h = rise;
+
+          // Đuôi bông tròn phía sau
+          ctx.beginPath();
+          ctx.arc(35.5, 47, 4.8, 0, TAU);
+          ctx.fillStyle = shadow;
+          ctx.fill();
+          ctx.strokeStyle = edge;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(34.6, 46.1, 3.2, 0, TAU);
+          ctx.fillStyle = fur;
+          ctx.fill();
+
+          // Chân tròn mềm mại
+          for (const fx of [16.5, 29.5]) {
+            const fy = 53.5 + (floating ? 1.5 : 0);
+            ctx.beginPath();
+            ctx.ellipse(fx, fy, 5.2, 3.4, 0, 0, TAU);
+            ctx.fillStyle = shadow;
+            ctx.fill();
+            ctx.strokeStyle = edge;
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.ellipse(fx - 0.5, fy - 0.7, 3.8, 2.3, 0, 0, TAU);
+            ctx.fillStyle = fur;
+            ctx.fill();
+          }
+
+          // Thân thỏ tròn trịa mũm mĩm
+          ctx.beginPath();
+          ctx.ellipse(22.5, 45.5, 11.2, 10.2, 0, 0, TAU);
+          const bodyGrad = ctx.createRadialGradient(19, 41, 2, 22.5, 45.5, 13);
+          bodyGrad.addColorStop(0, fur);
+          bodyGrad.addColorStop(0.75, fur);
+          bodyGrad.addColorStop(1, shadow);
+          ctx.fillStyle = bodyGrad;
+          ctx.fill();
+          ctx.strokeStyle = edge;
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+
+          // Bụng kem sáng dịu
+          ctx.beginPath();
+          ctx.ellipse(21.8, 46.5, 6.2, 6.0, 0, 0, TAU);
+          ctx.fillStyle = 'rgba(255, 252, 246, 0.58)';
+          ctx.fill();
+
+          // Khăn quàng cổ len Giáng sinh có đuôi khăn bay nhẹ
+          ctx.beginPath();
+          ctx.moveTo(28, 39.5);
+          ctx.quadraticCurveTo(36, 40.5, 39.5, 45.5);
+          ctx.quadraticCurveTo(36, 49.5, 31.5, 48.5);
+          ctx.lineTo(27.5, 43.5);
+          ctx.closePath();
+          ctx.fillStyle = red;
+          ctx.fill();
+          ctx.strokeStyle = edge;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          // Tua rua khăn
+          ctx.strokeStyle = trim;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(35.5, 43.8); ctx.lineTo(38.2, 46.2);
+          ctx.moveTo(33.2, 45.2); ctx.lineTo(35.5, 47.8);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.roundRect(11.5, 35.8, 23, 6.2, 3.2);
+          const scarfGrad = ctx.createLinearGradient(11.5, 36, 11.5, 42);
+          scarfGrad.addColorStop(0, red);
+          scarfGrad.addColorStop(1, ruby);
+          ctx.fillStyle = scarfGrad;
+          ctx.fill();
+          ctx.strokeStyle = edge;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          ctx.strokeStyle = trim;
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(14.5, 37.8); ctx.lineTo(31.5, 37.8);
+          ctx.stroke();
+
+          // Chuông vàng nhỏ trước cổ
+          ctx.beginPath();
+          ctx.arc(21.8, 42.2, 2.5, 0, TAU);
+          ctx.fillStyle = gold;
+          ctx.fill();
+          ctx.strokeStyle = '#995c1e';
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(21.0, 41.4, 0.8, 0, TAU);
+          ctx.fillStyle = '#fff9d8';
+          ctx.fill();
+
+          // Đôi tay ngắn xinh xắn
+          for (const [hx, hy, rot] of (floating ? [[10.5, 41, -0.5], [33.5, 41, 0.5]] : [[14.8, 45.5, -0.2], [29.2, 45.5, 0.2]])) {
+            ctx.save();
+            ctx.translate(hx, hy);
+            ctx.rotate(rot);
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 2.9, 3.8, 0, 0, TAU);
+            ctx.fillStyle = fur;
+            ctx.fill();
+            ctx.strokeStyle = edge;
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // Hai tai thỏ dài cong mềm mại
           for (const sign of [-1, 1]) {
-            const x = 22 + sign * 6;
-            const lean = sign * (4 + ears);
-            const y = h + (sign === 1 ? 1 : 0);
-            const passes = [[4, edge, 0], [3, fur, 1], [1, pink, 4]];
-            for (const [width, color, inset] of passes) {
-              for (let j = inset; j < 20; j++) {
-                const cx = x + Math.round(lean * (1 - j / 20));
-                const w = width > 1 ? width - Math.max(0, 2 - (j - inset)) : width;
-                pen.line([cx - w, y + j, cx + w, y + j], color);
-              }
-            }
+            ctx.save();
+            ctx.translate(22 + sign * 6.5, 20.5 + h);
+            ctx.rotate(sign * (0.20 + ears * 0.08));
+            ctx.beginPath();
+            ctx.ellipse(0, -8.5, 4.4, 11.2, 0, 0, TAU);
+            const earGrad = ctx.createLinearGradient(-4, -18, 4, 2);
+            earGrad.addColorStop(0, fur);
+            earGrad.addColorStop(1, shadow);
+            ctx.fillStyle = earGrad;
+            ctx.fill();
+            ctx.strokeStyle = edge;
+            ctx.lineWidth = 1.7;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.ellipse(0, -7.8, 2.1, 7.6, 0, 0, TAU);
+            ctx.fillStyle = pink;
+            ctx.fill();
+            ctx.restore();
           }
 
-          let y = 29 + h;
-          oval(22, y, 14, 11, shadow);
-          oval(21, y - 1, 12, 10, fur, null);
-          for (const x of [15, 26]) {
+          // Đầu thỏ bầu bĩnh
+          const hy = 28.5 + h;
+          ctx.beginPath();
+          ctx.ellipse(21.8, hy, 13.8, 11.2, 0, 0, TAU);
+          const headGrad = ctx.createRadialGradient(18, hy - 4, 2, 21.8, hy, 15);
+          headGrad.addColorStop(0, fur);
+          headGrad.addColorStop(0.76, fur);
+          headGrad.addColorStop(1, shadow);
+          ctx.fillStyle = headGrad;
+          ctx.fill();
+          ctx.strokeStyle = edge;
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+
+          // Má hồng phấn mềm
+          for (const bx of [13.2, 29.8]) {
+            ctx.beginPath();
+            ctx.ellipse(bx, hy + 2.8, 3.0, 1.8, 0, 0, TAU);
+            ctx.fillStyle = 'rgba(255, 148, 174, 0.58)';
+            ctx.fill();
+          }
+
+          // Mắt long lanh có điểm sáng đôi
+          for (const ex of [16.2, 26.8]) {
             if (blink) {
-              pen.line([x - 1, y + 1, x + 1, y + 1], edge);
+              ctx.strokeStyle = edge;
+              ctx.lineWidth = 1.7;
+              ctx.beginPath();
+              ctx.arc(ex, hy + 0.6, 2.1, 0.15 * Math.PI, 0.85 * Math.PI);
+              ctx.stroke();
             } else {
-              oval(x, y, 1, 2, edge);
-              pen.point([x, y - 1], 'white');
+              ctx.beginPath();
+              ctx.ellipse(ex, hy - 0.3, 1.9, 2.5, 0, 0, TAU);
+              ctx.fillStyle = '#281722';
+              ctx.fill();
+              ctx.beginPath();
+              ctx.arc(ex - 0.6, hy - 1.2, 0.8, 0, TAU);
+              ctx.fillStyle = '#ffffff';
+              ctx.fill();
+              ctx.beginPath();
+              ctx.arc(ex + 0.6, hy + 0.7, 0.4, 0, TAU);
+              ctx.fillStyle = '#ffdce8';
+              ctx.fill();
             }
           }
-          for (const x of [12, 29]) {
-            oval(x, y + 3, 2, 1, rose, null);
-            pen.point([x - 1, y + 3], pink);
-          }
-          pen.line([19, y + 1, 21, y + 1], '#c45369');
-          pen.point([20, y + 2], '#c45369');
-          pen.line([[18, y + 3], [19, y + 4], [20, y + 3], [21, y + 4], [22, y + 3]], edge);
 
-          y = 19 + h;
+          // Mũi hồng nhỏ & miệng cười hình chữ w
+          ctx.beginPath();
+          ctx.ellipse(21.5, hy + 1.5, 1.7, 1.2, 0, 0, TAU);
+          ctx.fillStyle = '#e06c88';
+          ctx.fill();
+          ctx.strokeStyle = edge;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(19.0, hy + 3.4);
+          ctx.quadraticCurveTo(20.2, hy + 5.0, 21.5, hy + 3.3);
+          ctx.quadraticCurveTo(22.8, hy + 5.0, 24.0, hy + 3.4);
+          ctx.stroke();
+
+          // Phụ kiện Giáng sinh riêng cho từng bạn thỏ
           if (this.style === 'santa') {
-            pen.polygon([
-              [14, y], [19, y - 7], [26, y - 10], [33, y - 9],
-              [38, y - 4], [40, y + 1], [33, y], [33, y + 3],
-            ], ruby, edge);
-            pen.polygon([
-              [16, y], [21, y - 7], [27, y - 9], [33, y - 8],
-              [36, y - 5], [30, y - 6], [32, y + 1],
-            ], red);
-            pen.line([20, y - 4, 24, y - 7], trim);
-            pen.roundedRect([11, y - 2, 35, y + 3], 2, shadow, edge);
-            pen.roundedRect([12, y - 1, 34, y + 1], 1, fur);
-            oval(39, y + 1, 3, 3, shadow);
-            oval(38, y, 2, 2, fur, null);
+            const my = 18.8 + h;
+            ctx.beginPath();
+            ctx.moveTo(12.5, my);
+            ctx.quadraticCurveTo(18, my - 11.5, 29, my - 10.5);
+            ctx.quadraticCurveTo(37, my - 9, 40.5, my + 0.5);
+            ctx.quadraticCurveTo(35, my + 2.5, 33, my);
+            ctx.quadraticCurveTo(24, my - 1.5, 12.5, my);
+            ctx.closePath();
+            const hatGrad = ctx.createLinearGradient(14, my - 11, 36, my + 2);
+            hatGrad.addColorStop(0, '#f44358');
+            hatGrad.addColorStop(1, '#ab1634');
+            ctx.fillStyle = hatGrad;
+            ctx.fill();
+            ctx.strokeStyle = edge;
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+            // Viền lông trắng mịn
+            ctx.beginPath();
+            ctx.roundRect(10.5, my - 2.2, 24.5, 5.2, 2.6);
+            ctx.fillStyle = '#fffaf2';
+            ctx.fill();
+            ctx.strokeStyle = edge;
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+            // Quả bông đầu mũ
+            ctx.beginPath();
+            ctx.arc(40.2, my + 1.2, 3.3, 0, TAU);
+            ctx.fillStyle = '#fffaf2';
+            ctx.fill();
+            ctx.strokeStyle = edge;
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
           } else if (this.style === 'bow') {
-            for (const sign of [-1, 1]) {
-              oval(28 + sign * 4, 16 + h, 4, 4, red);
-              pen.line([28 + sign * 3, 15 + h, 28 + sign * 5, 14 + h], trim);
+            const bx = 28.5, by = 17.5 + h;
+            ctx.save();
+            ctx.translate(bx, by);
+            ctx.rotate(0.28);
+            for (const sgn of [-1, 1]) {
+              ctx.beginPath();
+              ctx.ellipse(sgn * 4.8, 0, 4.6, 3.5, sgn * 0.15, 0, TAU);
+              ctx.fillStyle = red;
+              ctx.fill();
+              ctx.strokeStyle = edge;
+              ctx.lineWidth = 1.4;
+              ctx.stroke();
+              ctx.beginPath();
+              ctx.ellipse(sgn * 4.2, -0.8, 1.8, 1.0, 0, 0, TAU);
+              ctx.fillStyle = trim;
+              ctx.fill();
             }
-            oval(28, 16 + h, 2, 2, gold);
+            ctx.beginPath();
+            ctx.arc(0, 0, 2.3, 0, TAU);
+            ctx.fillStyle = gold;
+            ctx.fill();
+            ctx.strokeStyle = edge;
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+            ctx.restore();
           } else if (this.style === 'winter') {
-            pen.arc([7, 14 + h, 37, 39 + h], 180, 359, edge, 3);
-            pen.arc([8, 15 + h, 36, 38 + h], 180, 359, red, 2);
-            for (const x of [8, 36]) {
-              oval(x, 28 + h, 4, 5, ruby);
-              oval(x, 27 + h, 3, 4, red, null);
-              pen.line([x - 1, 25 + h, x, 25 + h], trim);
+            // Chụp tai len mùa đông siêu ấm áp
+            ctx.strokeStyle = edge;
+            ctx.lineWidth = 4.4;
+            ctx.beginPath();
+            ctx.arc(21.8, 28 + h, 14.2, Math.PI * 1.06, Math.PI * 1.94);
+            ctx.stroke();
+            ctx.strokeStyle = red;
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            ctx.arc(21.8, 28 + h, 14.2, Math.PI * 1.06, Math.PI * 1.94);
+            ctx.stroke();
+            for (const ex of [7.8, 35.8]) {
+              ctx.beginPath();
+              ctx.ellipse(ex, 28.2 + h, 4.2, 5.2, 0, 0, TAU);
+              ctx.fillStyle = '#fff9f0';
+              ctx.fill();
+              ctx.strokeStyle = edge;
+              ctx.lineWidth = 1.5;
+              ctx.stroke();
+              ctx.beginPath();
+              ctx.ellipse(ex, 28.2 + h, 2.7, 3.6, 0, 0, TAU);
+              ctx.fillStyle = red;
+              ctx.fill();
             }
           }
 
-          const sprite = pen.toScaledSprite(this.scale, this.flip);
+          ctx.restore();
+          const img = ctx.getImageData(0, 0, w, hPx);
+          const sprite = { canvas: c, w, h: hPx, data: img.data };
           this.poses.set(key, sprite);
           return sprite;
         }
@@ -1670,79 +2062,323 @@
           const key = `${wave},${blink ? 1 : 0},${bob}`;
           if (this.frames.has(key)) return this.frames.get(key);
 
-          const d = new PixelCanvas(68, 74);
-          const dark = '#221d38', red = '#fb3046', wine = '#ac1738';
-          const cream = '#fffdf1', ice = '#c9dbef', gold = '#ffd05a', skin = '#ffc495';
-          const oval = (x, y, rx, ry, color, border = dark) =>
-            d.ellipse([x - rx, y - ry, x + rx, y + ry], color, border);
-          const box = (x, y, w, h, color, r = 2, border = dark) =>
-            d.roundedRect([x, y, x + w - 1, y + h - 1], r, color, border);
+          // Vẽ mượt Ông già Noel kiểu storybook ấm áp, đúng kích thước cũ (136x148)
+          const w = 136, hPx = 148;
+          const c = document.createElement('canvas');
+          c.width = w;
+          c.height = hPx;
+          const ctx = c.getContext('2d');
+          ctx.save();
+          ctx.scale(2, 2);
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
 
-          oval(53, 51, 12, 14, '#b9693f');
-          d.polygon([[48, 40], [49, 33], [60, 35], [56, 42]], '#d08b4a', dark);
-          box(47, 38, 11, 4, gold);
-          for (const x of [23, 39]) {
-            box(x, 59, 11, 10, wine);
-            box(x - 2, 65, 15, 7, dark);
-            box(x, 66, 9, 2, '#68526b', 1, null);
+          const edge = '#3a2029';
+          const red = '#e63348', wine = '#a21834';
+          const cream = '#fffaf0', ice = '#d5e3f0', gold = '#f6c858', skin = '#ffd0b0';
+          const green = '#1d8a6e', greenHi = '#32b38f';
+
+          // Túi quà vải bố vàng ấm vác trên vai phải
+          ctx.save();
+          const sackGrad = ctx.createRadialGradient(50, 48, 3, 53, 52, 16);
+          sackGrad.addColorStop(0, '#d89b5a');
+          sackGrad.addColorStop(1, '#9d6232');
+          ctx.beginPath();
+          ctx.ellipse(53.5, 51.5, 11.5, 13.5, 0.14, 0, TAU);
+          ctx.fillStyle = sackGrad;
+          ctx.fill();
+          ctx.strokeStyle = edge;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          // Miệng túi quà buộc nơ đỏ/vàng
+          ctx.beginPath();
+          ctx.moveTo(47.5, 40.5);
+          ctx.quadraticCurveTo(47.5, 33.5, 51.5, 34.0);
+          ctx.quadraticCurveTo(56.5, 32.5, 59.5, 36.2);
+          ctx.lineTo(55.8, 41.8);
+          ctx.closePath();
+          ctx.fillStyle = '#cf8f50';
+          ctx.fill();
+          ctx.strokeStyle = edge;
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.roundRect(47.2, 38.2, 10.2, 3.2, 1.6);
+          ctx.fillStyle = gold;
+          ctx.fill();
+          ctx.strokeStyle = '#8b571d';
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+          ctx.restore();
+
+          // Ủng da đen tròn trịa có ánh bóng
+          for (const bx of [22.5, 39.0]) {
+            ctx.beginPath();
+            ctx.roundRect(bx + 1, 58.5, 10.5, 9.5, 3);
+            ctx.fillStyle = wine;
+            ctx.fill();
+            ctx.strokeStyle = edge;
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.ellipse(bx + 5.8, 67.8, 7.6, 4.2, 0, 0, TAU);
+            ctx.fillStyle = '#2d1e28';
+            ctx.fill();
+            ctx.strokeStyle = edge;
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.ellipse(bx + 3.6, 66.2, 3.2, 1.1, -0.15, 0, TAU);
+            ctx.fillStyle = 'rgba(255,255,255,0.28)';
+            ctx.fill();
           }
 
+          // Thân áo đỏ nhung tròn mũm mĩm
           let y = 37 + bob;
-          box(19, y, 33, 28, wine, 8);
-          box(21, y + 1, 27, 25, red, 7, null);
-          box(19, y + 23, 33, 5, cream);
-          box(20, y + 15, 31, 6, dark, 1);
-          box(30, y + 14, 10, 8, gold, 1);
-          box(33, y + 16, 4, 4, dark, 0);
-          oval(51, y + 10, 5, 8, wine);
-          oval(51, y + 15, 5, 4, cream);
-          oval(51, y + 18, 4, 4, '#178d77');
+          const coatGrad = ctx.createRadialGradient(30, y + 6, 4, 35, y + 14, 22);
+          coatGrad.addColorStop(0, '#f4475b');
+          coatGrad.addColorStop(0.65, red);
+          coatGrad.addColorStop(1, wine);
+          ctx.beginPath();
+          ctx.roundRect(18.5, y, 33, 27.5, 10.5);
+          ctx.fillStyle = coatGrad;
+          ctx.fill();
+          ctx.strokeStyle = edge;
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
 
-          const x0 = 23, y0 = y + 9;
-          const x1 = 11 + wave, y1 = y - 2 + Math.floor(Math.abs(wave) / 2);
-          d.line([x0, y0, x1, y1], dark, 11);
-          d.line([x0, y0, x1, y1], red, 9);
-          oval(x1 + 1, y1 + 1, 5, 4, cream);
-          oval(x1 - 1, y1 - 4, 5, 6, '#178d77');
-          oval(x1 + 3, y1 - 3, 2, 3, '#21b391', null);
-          d.line([x1 - 3, y1 - 7, x1 - 1, y1 - 8], '#6be2ba');
+          // Dải lông trắng chạy giữa áo và viền gấu áo
+          ctx.fillStyle = cream;
+          ctx.beginPath();
+          ctx.roundRect(31.8, y + 1, 6.4, 23, 3);
+          ctx.fill();
+          ctx.strokeStyle = ice;
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
 
-          y = 29 + bob;
-          oval(35, y + 3, 17, 16, ice);
-          oval(34, y + 4, 15, 15, cream, null);
-          oval(34, y - 2, 14, 11, skin);
-          for (const x of [25, 42]) oval(x, y + 2, 3, 2, '#ff8f83', null);
-          for (const x of [28, 39]) {
-            box(x - 3, y - 5, 6, 2, cream, 1, null);
+          ctx.beginPath();
+          ctx.roundRect(17.5, y + 22.8, 35, 5.6, 2.8);
+          ctx.fillStyle = cream;
+          ctx.fill();
+          ctx.strokeStyle = edge;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          // Thắt lưng da + khóa vàng óng
+          ctx.beginPath();
+          ctx.roundRect(19.0, y + 14.5, 32, 5.6, 2.0);
+          ctx.fillStyle = '#2d1c24';
+          ctx.fill();
+          ctx.strokeStyle = edge;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.roundRect(30.2, y + 13.6, 9.6, 7.4, 1.8);
+          ctx.fillStyle = gold;
+          ctx.fill();
+          ctx.strokeStyle = '#8b571d';
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.roundRect(32.8, y + 15.6, 4.4, 3.4, 0.8);
+          ctx.fillStyle = '#2d1c24';
+          ctx.fill();
+
+          // Tay phải cầm quai túi quà
+          ctx.beginPath();
+          ctx.ellipse(50.5, y + 9.5, 4.6, 7.2, -0.25, 0, TAU);
+          ctx.fillStyle = wine;
+          ctx.fill();
+          ctx.strokeStyle = edge;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.ellipse(50.8, y + 14.5, 4.8, 3.0, 0, 0, TAU);
+          ctx.fillStyle = cream;
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(50.8, y + 17.8, 3.6, 0, TAU);
+          ctx.fillStyle = green;
+          ctx.fill();
+          ctx.stroke();
+
+          // Tay trái vẫy chào vui vẻ
+          const x0 = 22.0, y0 = y + 9.2;
+          const x1 = 10.5 + wave, y1 = y - 1.5 + Math.floor(Math.abs(wave) / 2);
+          ctx.strokeStyle = edge;
+          ctx.lineWidth = 11.2;
+          ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+          ctx.strokeStyle = red;
+          ctx.lineWidth = 8.0;
+          ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+          // Cổ tay lông trắng
+          ctx.beginPath();
+          ctx.ellipse(x1 + 0.8, y1 + 0.8, 4.9, 3.4, -0.45, 0, TAU);
+          ctx.fillStyle = cream;
+          ctx.fill();
+          ctx.strokeStyle = edge;
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+          // Găng tay len xanh thông
+          ctx.beginPath();
+          ctx.ellipse(x1 - 0.8, y1 - 3.8, 4.4, 5.2, -0.25, 0, TAU);
+          ctx.fillStyle = green;
+          ctx.fill();
+          ctx.strokeStyle = edge;
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.ellipse(x1 + 2.8, y1 - 3.2, 2.0, 2.6, 0.35, 0, TAU);
+          ctx.fillStyle = greenHi;
+          ctx.fill();
+
+          // Khuôn mặt phúc hậu & râu trắng bồng bềnh
+          y = 28.5 + bob;
+          // Nền đầu
+          ctx.beginPath();
+          ctx.ellipse(34.5, y - 0.5, 13.8, 11.6, 0, 0, TAU);
+          ctx.fillStyle = skin;
+          ctx.fill();
+          ctx.strokeStyle = edge;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+
+          // Bộ râu trắng bồng bềnh uốn sóng
+          ctx.beginPath();
+          ctx.moveTo(19.5, y + 0.5);
+          ctx.quadraticCurveTo(18.5, y + 12.5, 25.5, y + 15.8);
+          ctx.quadraticCurveTo(34.5, y + 20.5, 43.5, y + 15.8);
+          ctx.quadraticCurveTo(50.5, y + 12.5, 49.5, y + 0.5);
+          ctx.quadraticCurveTo(44.5, y + 4.8, 34.5, y + 4.0);
+          ctx.quadraticCurveTo(24.5, y + 4.8, 19.5, y + 0.5);
+          ctx.closePath();
+          const beardGrad = ctx.createLinearGradient(20, y + 2, 20, y + 20);
+          beardGrad.addColorStop(0, cream);
+          beardGrad.addColorStop(1, ice);
+          ctx.fillStyle = beardGrad;
+          ctx.fill();
+          ctx.strokeStyle = edge;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          // Má hồng ấm áp
+          for (const cx of [24.8, 44.0]) {
+            ctx.beginPath();
+            ctx.ellipse(cx, y + 1.8, 3.0, 1.9, 0, 0, TAU);
+            ctx.fillStyle = 'rgba(255, 128, 132, 0.55)';
+            ctx.fill();
+          }
+
+          // Lông mày & đôi mắt hiền cười
+          for (const ex of [28.4, 40.6]) {
+            ctx.beginPath();
+            ctx.roundRect(ex - 3.2, y - 5.6, 6.4, 2.3, 1.2);
+            ctx.fillStyle = cream;
+            ctx.fill();
+            ctx.strokeStyle = '#c8d6e4';
+            ctx.lineWidth = 0.7;
+            ctx.stroke();
+
             if (blink) {
-              d.line([x - 1, y, x + 1, y], dark);
+              ctx.strokeStyle = edge;
+              ctx.lineWidth = 1.6;
+              ctx.beginPath();
+              ctx.arc(ex, y - 0.5, 2.0, 0.1 * Math.PI, 0.9 * Math.PI);
+              ctx.stroke();
             } else {
-              oval(x, y - 1, 1, 2, dark);
-              d.point([x, y - 2], 'white');
+              ctx.beginPath();
+              ctx.ellipse(ex, y - 1.2, 1.6, 2.2, 0, 0, TAU);
+              ctx.fillStyle = '#281722';
+              ctx.fill();
+              ctx.beginPath();
+              ctx.arc(ex - 0.5, y - 2.0, 0.65, 0, TAU);
+              ctx.fillStyle = '#ffffff';
+              ctx.fill();
             }
           }
-          oval(34, y + 8, 4, 3, wine);
-          d.line([32, y + 9, 36, y + 9], '#ff8086');
-          for (const x of [28, 40]) oval(x, y + 6, 6, 3, cream, ice);
-          oval(34, y + 3, 3, 2, '#f48870', '#cf5250');
-          d.point([33, y + 2], cream);
 
-          y = 17 + bob;
-          d.polygon([
-            [18, y + 1], [22, y - 8], [30, y - 14], [40, y - 15],
-            [50, y - 11], [56, y - 1], [50, y + 1], [44, y - 4], [49, y + 2],
-          ], wine, dark);
-          d.polygon([
-            [20, y], [24, y - 8], [31, y - 13], [40, y - 14],
-            [49, y - 10], [51, y - 6], [43, y - 9], [42, y - 4], [45, y + 1],
-          ], red);
-          d.line([25, y - 7, 31, y - 11], '#ff9892', 2);
-          box(16, y - 2, 36, 8, ice, 3);
-          box(17, y - 1, 34, 5, cream, 2, null);
-          oval(55, y + 1, 4, 4, ice);
-          oval(54, y, 3, 3, cream, null);
+          // Ria mép cong tròn & mũi đỏ hồng xinh xắn
+          ctx.beginPath();
+          ctx.ellipse(34.5, y + 8.6, 3.4, 2.2, 0, 0, TAU);
+          ctx.fillStyle = wine;
+          ctx.fill();
+          ctx.beginPath();
+          ctx.ellipse(34.5, y + 9.2, 2.0, 1.0, 0, 0, TAU);
+          ctx.fillStyle = '#ff8a92';
+          ctx.fill();
 
-          const sprite = d.toScaledSprite(2, false);
+          for (const [mx, rot] of [[29.2, -0.22], [39.8, 0.22]]) {
+            ctx.save();
+            ctx.translate(mx, y + 5.6);
+            ctx.rotate(rot);
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 5.8, 2.9, 0, 0, TAU);
+            ctx.fillStyle = cream;
+            ctx.fill();
+            ctx.strokeStyle = '#b9cadb';
+            ctx.lineWidth = 1.0;
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          ctx.beginPath();
+          ctx.ellipse(34.5, y + 2.8, 3.1, 2.3, 0, 0, TAU);
+          ctx.fillStyle = '#f28270';
+          ctx.fill();
+          ctx.strokeStyle = '#b84b49';
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(33.4, y + 2.0, 0.8, 0, TAU);
+          ctx.fillStyle = '#fff5ea';
+          ctx.fill();
+
+          // Mũ Noel mềm rủ tự nhiên với viền lông trắng & quả bông
+          y = 17.0 + bob;
+          const hatGrad = ctx.createLinearGradient(18, y - 15, 52, y + 2);
+          hatGrad.addColorStop(0, '#f4475b');
+          hatGrad.addColorStop(1, wine);
+          ctx.beginPath();
+          ctx.moveTo(17.5, y + 0.5);
+          ctx.quadraticCurveTo(22, y - 14.5, 36.5, y - 14.8);
+          ctx.quadraticCurveTo(49, y - 14.2, 55.5, y - 1.5);
+          ctx.quadraticCurveTo(50, y + 2.2, 46.5, y - 2.2);
+          ctx.quadraticCurveTo(41, y - 6.2, 34, y - 1.5);
+          ctx.closePath();
+          ctx.fillStyle = hatGrad;
+          ctx.fill();
+          ctx.strokeStyle = edge;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          // Ánh sáng trên chóp mũ
+          ctx.strokeStyle = 'rgba(255, 196, 190, 0.65)';
+          ctx.lineWidth = 2.0;
+          ctx.beginPath();
+          ctx.moveTo(25, y - 7.5);
+          ctx.quadraticCurveTo(32, y - 12.2, 39, y - 11.2);
+          ctx.stroke();
+          // Viền lông trắng mũ
+          ctx.beginPath();
+          ctx.roundRect(15.5, y - 2.2, 37.5, 7.6, 3.8);
+          ctx.fillStyle = cream;
+          ctx.fill();
+          ctx.strokeStyle = edge;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          // Quả bông tròn đầu mũ
+          ctx.beginPath();
+          ctx.arc(56.0, y + 0.5, 4.4, 0, TAU);
+          ctx.fillStyle = cream;
+          ctx.fill();
+          ctx.strokeStyle = edge;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          ctx.restore();
+          const img = ctx.getImageData(0, 0, w, hPx);
+          const sprite = { canvas: c, w, h: hPx, data: img.data };
           this.frames.set(key, sprite);
           return sprite;
         }
@@ -2056,8 +2692,8 @@
           // Vị trí 3 Hello Kitty bên trong cây thông (Star trên đỉnh, Heart trái, Glasses phải)
           this.treeKitties = [
             { key: 'star',    src: 'assets/images/kitty_star.png',    col: 37, row: 7,  cols: 30, rows: 19, start: 2.8, crop: [8, 18, 344, 316] },
-            { key: 'heart',   src: 'assets/images/kitty_heart.png',   col: 20, row: 30, cols: 32, rows: 22, start: 1.4, crop: [12, 12, 340, 336] },
-            { key: 'glasses', src: 'assets/images/kitty_glasses.png', col: 52, row: 30, cols: 32, rows: 22, start: 2.1, crop: [10, 14, 342, 334] },
+            { key: 'heart',   src: 'assets/images/kitty_heart.png',   col: 18, row: 30, cols: 31, rows: 21, start: 1.4, crop: [12, 12, 340, 336] },
+            { key: 'glasses', src: 'assets/images/kitty_glasses.png', col: 54, row: 30, cols: 31, rows: 21, start: 2.1, crop: [10, 14, 342, 334] },
           ];
           this.spriteImgs = this.treeKitties.map((slot) => {
             const img = new Image();
@@ -2554,50 +3190,84 @@
                     if ((dx2 || dy2) && !occ(x + dx2, y + dy2)) emptyN++;
                   }
                 }
-                const boundary = (emptyN >= 2 || cv < 0.55) && cv > 0.35;
+                const boundary = emptyN >= 2 || cv < 0.55;
                 const dk = dark[i], md = mid[i], pk = pink[i], yl = yellow[i], gr = green[i];
 
-                // Nét viền phát sáng trên nền tối: thân tối mờ che cây phía sau, viền + chi tiết màu nổi lên
-                let chCode = 32, inkR = 255, inkG = 255, inkB = 255;
-                let fillR = 26, fillG = 18, fillB = 32, fillA = 248;
+                // Thân kem trăng ấm áp (cân độ sáng vừa khít nền đêm Giáng sinh, không chói & không răng cưa vuông)
+                let fillR = 216, fillG = 203, fillB = 195, fillA = 0;
+                let chCode = 32, inkR = 72, inkG = 50, inkB = 54;
                 let glowR = 0, glowG = 0, glowB = 0;
+
+                if (pk > 0.24) {
+                  fillR = 228; fillG = 172; fillB = 192;
+                  fillA = Math.min(228, Math.round(cv * 320));
+                  glowR = 68; glowG = 28; glowB = 46;
+                } else if (yl > 0.18) {
+                  fillR = 232; fillG = 202; fillB = 132;
+                  fillA = Math.min(228, Math.round(cv * 320));
+                  glowR = 72; glowG = 54; glowB = 22;
+                } else if (gr > 0.16) {
+                  fillR = 172; fillG = 206; fillB = 168;
+                  fillA = Math.min(228, Math.round(cv * 320));
+                  glowR = 28; glowG = 58; glowB = 36;
+                } else if (cv > 0.28) {
+                  // Viền ngoài dịu và trong hơn để ôm mượt vào tán thông tối
+                  if (boundary && cv < 0.62) {
+                    fillR = 186; fillG = 173; fillB = 168;
+                    fillA = Math.min(188, Math.round(cv * 255));
+                  } else {
+                    fillR = 216; fillG = 203; fillB = 195;
+                    fillA = Math.min(226, Math.round(cv * 330));
+                  }
+                }
+
                 if (fresh > 0.45) {
                   chCode = 42;
-                  inkR = 255; inkG = 196; inkB = 224;
-                  fillR = 255; fillG = 140; fillB = 185; fillA = 190;
-                  glowR = 120; glowG = 65; glowB = 92;
-                } else if (pk > 0.2) {
-                  chCode = pk > 0.45 ? 111 : 58;
-                  inkR = 255; inkG = 160; inkB = 202;
-                  fillR = 150; fillG = 36; fillB = 86; fillA = 200;
-                  glowR = 135; glowG = 56; glowB = 98;
-                } else if (yl > 0.15) {
+                  fillR = 236; fillG = 214; fillB = 206; fillA = Math.max(fillA, 185);
+                  inkR = 210; inkG = 104; inkB = 140;
+                  glowR = 84; glowG = 48; glowB = 64;
+                } else if (dk > 0.5) {
+                  chCode = 64;
+                  inkR = 62; inkG = 42; inkB = 46;
+                } else if (dk > 0.22) {
+                  chCode = 120;
+                  inkR = 84; inkG = 58; inkB = 62;
+                } else if (dk > 0.08) {
                   chCode = 43;
-                  inkR = 255; inkG = 230; inkB = 130;
-                  fillR = 140; fillG = 104; fillB = 26; fillA = 200;
-                  glowR = 130; glowG = 102; glowB = 45;
-                } else if (gr > 0.14) {
+                  inkR = 102; inkG = 72; inkB = 76;
+                } else if (dk > 0.02) {
+                  chCode = 58;
+                  inkR = 124; inkG = 92; inkB = 96;
+                } else if (pk > 0.24) {
+                  chCode = pk > 0.42 ? 111 : 43;
+                  inkR = 162; inkG = 56; inkB = 96;
+                } else if (yl > 0.18) {
+                  chCode = 42;
+                  inkR = 158; inkG = 106; inkB = 20;
+                } else if (gr > 0.16) {
                   chCode = 118;
-                  inkR = 140; inkG = 235; inkB = 175;
-                  fillR = 30; fillG = 96; fillB = 60; fillA = 200;
-                  glowR = 50; glowG = 106; glowB = 72;
-                } else if (boundary) {
-                  chCode = cv > 0.45 ? 35 : 43;
-                  inkR = 255; inkG = 244; inkB = 235;
-                  glowR = 86; glowG = 74; glowB = 78;
-                } else if (dk > 0.1) {
-                  chCode = dk > 0.45 ? 64 : 120;
-                  inkR = 255; inkG = 232; inkB = 226;
-                  glowR = 105; glowG = 82; glowB = 72;
-                } else if (md > 0.16 && peak[i] < 0.84) {
-                  chCode = md > 0.36 ? 43 : 58;
-                  inkR = 255; inkG = 190; inkB = 214;
-                  glowR = 90; glowG = 52; glowB = 72;
-                } else if (cv < 0.4) {
+                  inkR = 48; inkG = 104; inkB = 56;
+                } else if (!boundary && md > 0.1 && peak[i] < 0.78) {
+                  chCode = 120;
+                  inkR = 76; inkG = 54; inkB = 58;
+                } else if (md > 0.34) {
+                  chCode = boundary ? 120 : 43;
+                  inkR = 114; inkG = 86; inkB = 90;
+                } else if (md > 0.18) {
+                  chCode = boundary || md > 0.25 ? 43 : 58;
+                  inkR = 124; inkG = 94; inkB = 98;
+                } else if (boundary && cv > 0.36) {
+                  chCode = 58;
+                  inkR = 138; inkG = 108; inkB = 108;
+                  glowR = 32; glowG = 26; glowB = 26;
+                } else if (cv < 0.42) {
                   chCode = 46;
-                  inkR = 220; inkG = 170; inkB = 195;
-                  fillA = 180;
-                  glowR = 24; glowG = 14; glowB = 20;
+                  inkR = 164; inkG = 138; inkB = 132;
+                }
+
+                // Hào quang ấm thật nhẹ để Kitty hòa vào ánh đèn cây thông mà không chói gắt
+                if (cv > 0.42 && glowR === 0 && glowG === 0 && glowB === 0) {
+                  glowR = 18; glowG = 14; glowB = 13;
                 }
 
                 const c3 = i * 3;
@@ -2638,6 +3308,7 @@
             this.embedGlowCtx.putImageData(cache.glowImg, 0, 0);
             sceneCtx.save();
             sceneCtx.globalCompositeOperation = 'lighter';
+            sceneCtx.globalAlpha = 0.62;
             sceneCtx.imageSmoothingEnabled = true;
             sceneCtx.drawImage(this.embedGlowCanvas, destX - 4, destY - 4, pxW + 8, pxH + 8);
             sceneCtx.restore();
@@ -2727,19 +3398,20 @@
 
         drawTrunk(t) {
           const pad = PAD_TOP * COLS;
-          for (let j = 63; j > 51; j--) {
-            if (t < 0.032 * (63 - j)) continue;
-            const half = j > 61 ? 3 : 2;
+          for (let j = 69; j > 51; j--) {
+            if (t < 0.028 * (69 - j)) continue;
+            const half = j > 65 ? 3 : 2;
             const bark = half === 3 ? 'H|HH|HH' : 'HH|HH';
             for (let k = -half; k <= half; k++) {
               const ci = pad + j * COLS + (CENTER + k);
+              if (ci >= this.chars.length) continue;
               this.chars[ci] = bark.charCodeAt(k + half);
               const c3 = ci * 3;
-              this.ink[c3] = 221;
-              this.ink[c3 + 1] = 137;
-              this.ink[c3 + 2] = 72;
-              this.glow[c3] = 25;
-              this.glow[c3 + 1] = 11;
+              this.ink[c3] = 206;
+              this.ink[c3 + 1] = 128;
+              this.ink[c3 + 2] = 68;
+              this.glow[c3] = 18;
+              this.glow[c3 + 1] = 9;
               this.glow[c3 + 2] = 2;
             }
           }
@@ -2842,6 +3514,7 @@
             }
           }
           this.renderScene();
+          this.snow.drawSoftSnow(this.sceneCtx, t);
 
           if (!onlySnow) {
             if (CONFIG.showKitty) {
